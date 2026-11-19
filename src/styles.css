@@ -1,0 +1,178 @@
+:root {
+  --void: #07090c;
+  --mist: #12181f;
+  --signal: #c8d2c4;
+  --ember: #d98b5a;
+  --mute: #6d7870;
+  --line: rgba(200, 210, 196, 0.12);
+  --channel-w: min(22rem, 38vw);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--void);
+  color: var(--signal);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 300;
+  overflow: hidden;
+}
+
+#world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+}
+
+#field {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  z-index: 0;
+  touch-action: none;
+}
+
+#channel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--channel-w);
+  padding: 1.4rem 1.25rem 1.5rem;
+  background: linear-gradient(90deg, rgba(7, 9, 12, 0.92), rgba(7, 9, 12, 0.55) 70%, transparent);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#channel header,
+#channel .hint,
+#channel form,
+#channel #trace {
+  pointer-events: auto;
+}
+
+.name {
+  margin: 0;
+  font-family: Syne, sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.phase {
+  margin: 0.35rem 0 0;
+  color: var(--ember);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hint {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  max-width: 18rem;
+}
+
+#signal-form {
+  display: flex;
+  gap: 0.45rem;
+}
+
+#signal {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--signal);
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.45rem 0;
+  outline: none;
+}
+
+#signal::placeholder {
+  color: color-mix(in oklab, var(--mute) 80%, transparent);
+}
+
+#signal:focus {
+  border-bottom-color: color-mix(in oklab, var(--ember) 70%, var(--line));
+}
+
+#signal-form button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+#signal-form button:hover {
+  color: var(--signal);
+  border-color: color-mix(in oklab, var(--signal) 35%, transparent);
+}
+
+#trace {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0;
+  overflow: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+}
+
+#trace li {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--mute);
+  border-left: 1px solid var(--line);
+  padding-left: 0.65rem;
+}
+
+#trace li em {
+  font-style: normal;
+  color: color-mix(in oklab, var(--ember) 85%, white);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --channel-w: 100%;
+  }
+
+  #channel {
+    inset: auto 0 0 0;
+    height: auto;
+    max-height: 42%;
+    background: linear-gradient(0deg, rgba(7, 9, 12, 0.96), rgba(7, 9, 12, 0.72) 75%, transparent);
+    border-right: none;
+    border-top: 1px solid var(--line);
+  }
+
+  #trace {
+    max-height: 7rem;
+  }
+}

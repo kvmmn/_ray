@@ -1,0 +1,17 @@
+# deps & build
+node_modules
+dist
+
+# local / generated
+tmp
+output
+genesis_test
+*.local
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+*.swp
+.idea
+.vscode

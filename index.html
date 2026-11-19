@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Syne:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="world">
+      <canvas id="field"></canvas>
+      <aside id="channel" aria-label="Human channel">
+        <header>
+          <p class="name">Ray</p>
+          <p class="phase" id="phase">germ</p>
+        </header>
+        <p class="hint">presence only — touch the field, or type a soft signal</p>
+        <form id="signal-form">
+          <input
+            id="signal"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="a word, a pressure, a weather…"
+          />
+          <button type="submit">send</button>
+        </form>
+        <ul id="trace" aria-live="polite"></ul>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
