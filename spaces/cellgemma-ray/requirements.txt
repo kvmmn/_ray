@@ -1,0 +1,7 @@
+torch
+transformers>=4.50.0
+accelerate
+safetensors
+huggingface_hub
+gradio>=4.44.0
+spaces
