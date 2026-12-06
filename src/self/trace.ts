@@ -1,9 +1,18 @@
 import type { TraceEntry } from "./types";
 
-const MAX_TRACE = 48;
+export const MAX_TRACE = 48;
 
-export function createTrace(now: () => number = () => performance.now()) {
-  const entries: TraceEntry[] = [];
+export function createTrace(
+  now: () => number = () => performance.now(),
+  initialEntries?: readonly TraceEntry[],
+) {
+  const entries: TraceEntry[] = initialEntries
+    ? initialEntries.slice(0, MAX_TRACE).map((entry) => ({
+        at: entry.at,
+        note: entry.note,
+        source: entry.source,
+      }))
+    : [];
   const listeners = new Set<(entry: TraceEntry, all: TraceEntry[]) => void>();
 
   return {

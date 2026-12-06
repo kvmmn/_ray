@@ -1,14 +1,41 @@
 import { soften } from "../body";
 import type { Tendency } from "../types";
 
+export type BreathTendencyState = {
+  attachedAt: number;
+  lastNote: number;
+  lastTouchNote: number;
+};
+
+export type BreathTendency = Tendency & {
+  getState: () => BreathTendencyState;
+};
+
+export function isBreathTendency(tendency: Tendency): tendency is BreathTendency {
+  return (
+    tendency.id === "breath" &&
+    typeof (tendency as Partial<BreathTendency>).getState === "function"
+  );
+}
+
 /** First innate tendency — residue of birth, not a law. */
-export function breathTendency(attachedAt = 0): Tendency {
-  let lastNote = 0;
-  let lastTouchNote = 0;
+export function breathTendency(
+  options: number | Partial<BreathTendencyState> = 0,
+): BreathTendency {
+  const attachedAt =
+    typeof options === "number" ? options : (options.attachedAt ?? 0);
+  let lastNote =
+    typeof options === "number" ? 0 : (options.lastNote ?? 0);
+  let lastTouchNote =
+    typeof options === "number" ? 0 : (options.lastTouchNote ?? 0);
 
   return {
     id: "breath",
     attachedAt,
+
+    getState() {
+      return { attachedAt, lastNote, lastTouchNote };
+    },
 
     sense(ctx) {
       for (const s of ctx.stimuli) {

@@ -1,11 +1,26 @@
 import type { Stimulus } from "./types";
 
+function cloneStimulus(stimulus: Stimulus): Stimulus {
+  const cloned: Stimulus = {
+    kind: stimulus.kind,
+    intensity: stimulus.intensity,
+    at: stimulus.at,
+  };
+  if (stimulus.payload !== undefined) {
+    cloned.payload = structuredClone(stimulus.payload);
+  }
+  return cloned;
+}
+
 /**
  * Human channel — the only deliberate interface.
  * Soft signals, not commands. Presence over control.
  */
-export function createChannel(now: () => number = () => performance.now()) {
-  const queue: Stimulus[] = [];
+export function createChannel(
+  now: () => number = () => performance.now(),
+  initialQueue?: readonly Stimulus[],
+) {
+  const queue: Stimulus[] = initialQueue ? initialQueue.map(cloneStimulus) : [];
   const listeners = new Set<(stimulus: Stimulus) => void>();
 
   return {
@@ -19,6 +34,9 @@ export function createChannel(now: () => number = () => performance.now()) {
       queue.push(stimulus);
       for (const listen of listeners) listen(stimulus);
       return stimulus;
+    },
+    list(): Stimulus[] {
+      return queue.map(cloneStimulus);
     },
     drain(): Stimulus[] {
       if (!queue.length) return [];
