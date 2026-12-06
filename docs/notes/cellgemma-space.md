@@ -4,6 +4,16 @@
 
 تاریخ: ۲۰۲۶-۱۲-۰۶ · **هنوز کامل نیست:** زمان واقعی generate روی Space اندازه‌گیری نشده.
 
+## URL شناخته‌شدهٔ Space (کاوه)
+
+| فیلد | مقدار |
+| --- | --- |
+| Space id | `kvmmn/CELLGEMMA_SPACE` |
+| URL | https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE |
+| Clone | `git clone https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` |
+
+کاوه این آدرس را اعلام کرد. منبع اپ همچنان در ریپو: `spaces/cellgemma-ray/`.
+
 ## آنچه در ریپو آماده است
 
 | مسیر | نقش |
@@ -15,31 +25,44 @@
 
 Stage 1 فقط (`+/-GENE`). ExpressionDecoder نیست (P4-6).
 
-## چرا زمان‌سنجی انجام نشد (بازبینی پس از «انجام شد»)
+## پروب این Agent (۲۰۲۶-۱۲-۰۶)
 
-Agent این محیط (۲۰۲۶-۱۲-۰۶، پس از اعلام کاوه که کارها انجام شد):
+| چک | نتیجه |
+| --- | --- |
+| `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` در env | **unset** (مقدار چاپ نشد؛ فقط حضور) |
+| `CELLGEMMA_SPACE` در Cursor Secrets | unset؛ برای همین نشست دستی set شد به URL بالا |
+| HTTP صفحهٔ Space بدون توکن | **401** |
+| `huggingface_hub.space_info("kvmmn/CELLGEMMA_SPACE")` | **401** / RepositoryNotFound (معمولاً یعنی خصوصی یا نیاز به توکن) |
+| هاست Gradio عمومی `*.hf.space` | 404 بدون توکن |
+| `git clone` بدون توکن | ناموفق (prompt غیرفعال) |
+| cold/warm `call_cellgemma_space.py` | **اجرا نشد** — بدون `HF_TOKEN` |
 
-- `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` هنوز در env این Cloud Agent **نیست** (مقادیر چاپ نمی‌شوند؛ فقط حضور چک شد).
-- `CELLGEMMA_SPACE` هم نیست؛ بدون توکن، جست‌وجوی عمومی HF برای `cellgemma-ray` هم Space متعلق به کاوه را نشان نداد.
-- بدون این دو، نمی‌توان Space را لیست کرد یا `tools/call_cellgemma_space.py` را برای cold/warm اجرا کرد.
-- CUDA محلی هم نیست (P4-2).
+نتیجه: Space وجود دارد و URL معلوم است، ولی از این Cloud Agent بدون توکن قابل خواندن/صدا زدن نیست (احتمالاً private). هیچ `wall_sec` جعلی نوشته نمی‌شود.
 
-بنابراین **P4-3 تیک نمی‌خورد** و هیچ `wall_sec` جعلی نوشته نمی‌شود تا: (۱) `HF_TOKEN` واقعاً در Cursor Secrets این محیط تزریق شود، (۲) Space صفر‌جی‌پی‌یو Deploy شده و URL در `CELLGEMMA_SPACE` باشد، (۳) یک `respond` موفق زمان‌دار ثبت شود.
+## چرا P4-3 هنوز بدون تیک است
 
-Setup-action دوباره برای هر دو Secret ثبت شد. چیدمان: [`secrets-layout.md`](secrets-layout.md).
+1. `HF_TOKEN` باید در **Runtime secrets همین محیط Cursor** تزریق شود (نه فقط GitHub / Vercel / HF Space secrets).
+2. Agent فعلی توکن تازه‌اضافه‌شده را نمی‌بیند → کاوه باید Secret را Save کند و یک **Agent جدید** روی `_ray` شروع کند.
+3. آن Agent با `CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` (یا id `kvmmn/CELLGEMMA_SPACE`) cold سپس warm را اجرا می‌کند و اعداد را اینجا می‌نویسد.
 
-## کار کاوه (کوتاه)
+چیدمان اسرار: [`secrets-layout.md`](secrets-layout.md).
+
+## کار کاوه (باقی‌مانده)
 
 1. **Q-02:** حساب HF ≥ ۳۰ روز + ایمیل تأییدشده؟
-2. در داشبورد Cursor Secrets همین محیط، `HF_TOKEN` را ذخیره کن (نه چت). اگر قبلاً گذاشتی ولی Agent نمی‌بیند، دوباره Save / bind کن.
-3. از پوشه‌ی `spaces/cellgemma-ray/` یک Space با سخت‌افزار **ZeroGPU** بساز (اگر هنوز ساخته نشده).
-4. URL را در Secret با نام `CELLGEMMA_SPACE` بگذار — شکل نمونه:
+2. در داشبورد Cursor → Runtime secrets همین محیط: نام دقیق `HF_TOKEN` را بگذار (هرگز در چت).
+3. اختیاری ولی مفید: `CELLGEMMA_SPACE` = `https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE`.
+4. Agent **جدید** شروع کن (این run env قدیمی را نگه می‌دارد).
+5. Agent بعدی: `python3 tools/call_cellgemma_space.py` (cold + warm) و پر کردن جدول زمان‌ها.
 
-```text
-https://huggingface.co/spaces/<user>/cellgemma-ray
-```
+## جدول زمان‌ها (خالی تا تماس موفق)
 
-5. Agent بعدی اجرا می‌کند: cold سپس warm با `python3 tools/call_cellgemma_space.py` و اعداد را اینجا می‌نویسد.
+| اجرا | `wall_sec` | یادداشت |
+| --- | --- | --- |
+| cold | — | منتظر توکن + تماس |
+| warm | — | منتظر توکن + تماس |
+| برآورد GPU-sec | — | از خروجی Space / لاگ |
+| تماس امن / روز (≤۵ دقیقه) | — | بعد از اندازه‌گیری |
 
 ## بودجهٔ روزانه (برآورد تا قبل از اندازه‌گیری)
 
@@ -49,10 +72,9 @@ https://huggingface.co/spaces/<user>/cellgemma-ray
 | `duration=180` در decorator | سقف رزرو هر تماس؛ مصرف واقعی معمولاً کمتر است اگر generate زود تمام شود |
 | هدف ری | چند تماس کم در هر روز (نه ده‌ها) |
 
-تا `wall_sec` واقعی نیاید، تعداد تماسِ امن در روز حدس است نه عدد.
-
 ## پیوندها
 
+- Space: [kvmmn/CELLGEMMA_SPACE](https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE)
 - کارت مدل: [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b)
 - ZeroGPU: [Spaces ZeroGPU docs](https://huggingface.co/docs/hub/spaces-zerogpu)
 - پروب محلی: `docs/notes/cellgemma-load.md` (P4-2)
