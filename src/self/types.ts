@@ -45,6 +45,7 @@ export type PulseContext = {
   body: Body;
   field: Field;
   stimuli: Stimulus[];
+  rng: () => number;
   trace: (note: string, source?: string) => void;
   ask: (kind: string) => Stimulus[];
 };

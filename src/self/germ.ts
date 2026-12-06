@@ -1,12 +1,7 @@
-import { birthBody } from "./body";
-import { createChannel } from "./channel";
 import { createExpression } from "./express";
-import { createField, resizeField } from "./field";
-import { createMembrane } from "./membrane";
+import { resizeField } from "./field";
 import { createPulse } from "./pulse";
-import { createTrace } from "./trace";
-import { breathTendency } from "./tendencies/breath";
-import { echoTendency } from "./tendencies/echo";
+import { createSelfState } from "./step";
 
 export type Ray = ReturnType<typeof germinate>;
 
@@ -15,15 +10,12 @@ export type Ray = ReturnType<typeof germinate>;
  * Ray exists, pulses, leaves trace, and can grow tendencies through the membrane.
  */
 export function germinate(canvas: HTMLCanvasElement) {
-  const body = birthBody();
-  const field = createField(canvas.clientWidth || 1, canvas.clientHeight || 1);
-  const membrane = createMembrane();
-  const channel = createChannel();
-  const trace = createTrace();
+  const state = createSelfState({
+    width: canvas.clientWidth || 1,
+    height: canvas.clientHeight || 1,
+  });
+  const { body, field, membrane, channel, trace } = state;
   const expression = createExpression(canvas, membrane);
-
-  membrane.attach(breathTendency());
-  membrane.attach(echoTendency());
 
   const syncSize = () => {
     const { w, h } = expression.resize();
@@ -35,11 +27,7 @@ export function germinate(canvas: HTMLCanvasElement) {
   };
 
   const pulse = createPulse({
-    body,
-    field,
-    membrane,
-    channel,
-    trace,
+    state,
     onFrame: expression.render,
   });
 
@@ -73,8 +61,6 @@ export function germinate(canvas: HTMLCanvasElement) {
       lastTouchSignal = now;
     }
   });
-
-  trace.push("Ray germinates", "germ");
 
   return {
     body,
