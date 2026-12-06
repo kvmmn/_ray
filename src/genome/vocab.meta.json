@@ -1,0 +1,10 @@
+{
+  "source": "google/cellgemma-e4b tokenizer added_tokens",
+  "modelCard": "https://huggingface.co/google/cellgemma-e4b",
+  "modelCardAlt": "https://gemma.ai/models/cellgemma/model-card/",
+  "extractedFrom": "tokenizer.json added_tokens matching /^[A-Z][A-Z0-9-]*$/",
+  "reportedGeneCount": 19881,
+  "extractedGeneCount": 19879,
+  "vocabularySize": 282240,
+  "notes": "CellGemma extends Gemma 4 E4B with ~20K human protein-coding gene symbols (HGNC uppercase). Each gene is one token. Genes outside this set are unknown to the model."
+}
