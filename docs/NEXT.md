@@ -1,45 +1,44 @@
-# Next task: P2-8 — outer-strand mutation and selection
+# Next task: P3-4 — auto-effect rules from manifest forces / image stats
 
-> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for the next unticked task (likely **P3-4** auto-effect rules — Phase 2 will then be complete).
+> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for **P3-5** (niches on crimson-reef).
 
-**Phase:** 2, Genome  ·  **Depends on:** P2-5 (outer NCA) — done  ·  **Size:** medium
+**Phase:** 3, World & survey  ·  **Depends on:** P3-1 (loader), P3-2 (signals) — done  ·  **Size:** medium
 
 ## Why
 
-The outer NCA can hold today’s shape. Life needs **variation**: mutate NCA weights/seed across generations, keep candidates that stay in the gate “not empty, not exploding”, and show that after several generations the body form (and/or bridged traits if you wire them) has changed in a controlled way.
+When Ray enters a Medium, the system must turn world data into `MediumRules` / `Perturbation`s (section 2.1) without Kawe writing every mapping by hand. Model worlds expose normalized forces in `manifest.json`; image worlds need stats from `surface.png`. Kawe’s `medium.json` → `rules.overrides` must always win.
 
 ## Current state
 
 ```
-src/genome/nca.ts            ncaStep, ncaRun, readoutForm, createStabilizingWeights
-src/genome/nca-initial.ts    createInitialOuterStrand() — matches birthBody.form (MAE ≤ 0.05)
-src/genome/distance.ts       outerStrandDistance / genomeDistance / isLargeGenomeChange
-src/self/body.ts             birthBody().form
+src/world/loader.ts          loadWorld(), LoadedWorld { medium, surface, manifest }
+src/world/types.ts           WorldForces, MediumRulesConfig.overrides
+src/agents/types.ts          SignalKind, Perturbation, MediumRules
+src/agents/surveyor/         classic scanner → SignalMap
+worlds/crimson-reef/         kind: "model", manifest.forces, rules.overrides: {}
 ```
 
-No mutator or selection loop yet.
+No auto rule builder yet.
 
 ## Target state
 
 ```
-src/genome/
-  nca-evolve.ts          mutateOuterStrand(outer, rng), selectOuterStrand(...), evolveOuter(...)
-  nca-evolve.test.ts     after G generations form differs; rejects empty/exploded; deterministic with seeded rng
-docs/notes/outer-nca-evolve.md   Persian note: mutation ops, fitness gate, generation count
+src/world/
+  rules.ts                 buildMediumRules(world, options?) → MediumRules
+  rules.test.ts            crimson-reef from forces; image-world from surface stats;
+                           overrides win; deterministic
+docs/notes/medium-rules.md Persian note: force→perturbation map, image stats, override merge
+src/world/index.ts         re-exports
 ```
 
 ## Steps
 
-1. Define mutation operators on `OuterStrand` (pure, RNG-injected via `() => number` in `[0,1)` — reuse `src/self/rng.ts`):
-   - Small Gaussian-like / uniform noise on a subset of `nca` weights (clipped to a safe range).
-   - Occasional seed bit/byte flips or soft blob nudges.
-2. Define a **fitness / gate** after `NCA_DEFAULT_STEPS`:
-   - “Empty”: too little alive mass or form radii all near zero.
-   - “Exploded”: alive mass fills the grid or form radii all near max.
-   - Prefer candidates whose form MAE vs parent is moderate, or whose `outerStrandDistance` is above a small floor and below a chaos ceiling.
-3. `evolveOuter(parent, generations, rng)` returns the last accepted child; assert across tests that form changed vs the initial outer strand while still passing the gate.
-4. Persian note + exports from `src/genome/index.ts`.
-5. Do not change section 2.1 contracts.
+1. For `kind: "model"` with a manifest: map `WorldForces` (`vitality`, `warmth`, `tension`, `erosion`, `coherence`) into `MediumRules` keyed by `SignalKind` with clear, documented `Perturbation.name` + `intensity` in `[0, 1]` (e.g. high tension → stronger `"sharp-edge"` / stress-like perturbation).
+2. For `kind: "image"` (or model without forces): derive intensities from surface stats (mean warmth/chroma, edge energy, calm fraction — may reuse surveyor grids or lightweight reductions on `WorldSurface`).
+3. Apply `medium.rules.overrides` last (Kawe wins). Support overriding by `SignalKind` and/or perturbation fields; ignore unknown keys safely or error clearly — document the choice.
+4. If `medium.rules.auto === false`, return only overrides (no auto fill) or empty+overrides — document and test.
+5. Vitest: load `crimson-reef`; build rules; assert deterministic keys/intensities; temp image world without manifest; override changes intensity; `auto: false` behavior.
+6. Persian note. No section 2.1 contract changes. Glossary names only for worlds.
 
 ## Acceptance
 
@@ -52,10 +51,9 @@ CI green.
 
 ## Out of scope
 
-- CellGemma / inner-strand evolution via model (**P4-x**).
-- Full life graph (**P5-x**).
+- Niches (**P3-5**), second test world (**P3-6**), CellGemma (**P4-x**).
 
 ## When done
 
-- Tick **P2-8**, set phase 2 progress to **۸/۸** (Phase 2 complete), section 8 line.
-- Rewrite this file for **P3-4: auto-effect rules from manifest forces / image stats**.
+- Tick **P3-4**, phase 3 → **۴/۶**, section 8 line.
+- Rewrite this file for **P3-5: niches (region division) on crimson-reef**.
