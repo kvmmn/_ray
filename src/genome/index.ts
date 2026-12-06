@@ -100,3 +100,19 @@ export {
   createInitialOuterStrand,
   initialOuterForm,
 } from "./nca-initial";
+export {
+  OUTER_EMPTY_ALIVE_MAX,
+  OUTER_EMPTY_FORM_MAX,
+  OUTER_EXPLODED_ALIVE_MIN,
+  OUTER_EXPLODED_FORM_MIN,
+  OUTER_WEIGHT_CLIP,
+  evaluateOuterGate,
+  evolveOuter,
+  mutateOuterStrand,
+  selectOuterStrand,
+  type EvolveOuterOptions,
+  type EvolveOuterResult,
+  type MutateOuterOptions,
+  type OuterGateReason,
+  type OuterGateResult,
+} from "./nca-evolve";
