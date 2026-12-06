@@ -105,7 +105,13 @@ export function createExpression(
   membrane: Membrane,
 ): {
   resize: () => { w: number; h: number };
-  render: (frame: { dt: number; body: Body; field: Field; stimuli: Stimulus[] }) => void;
+  render: (frame: {
+    dt: number;
+    body: Body;
+    field: Field;
+    stimuli: Stimulus[];
+    rng?: () => number;
+  }) => void;
 } {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("canvas unavailable");
@@ -122,7 +128,7 @@ export function createExpression(
 
   return {
     resize,
-    render({ dt, body, field, stimuli }) {
+    render({ dt, body, field, stimuli, rng = Math.random }) {
       // Keep field metrics aligned with the drawable surface every frame
       if (field.width < 2 || field.height < 2) {
         const size = resize();
@@ -136,6 +142,7 @@ export function createExpression(
         body,
         field,
         stimuli,
+        rng,
         ctx2d: ctx,
         trace: () => undefined,
         ask: (kind) => stimuli.filter((s) => s.kind === kind),
