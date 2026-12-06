@@ -51,6 +51,17 @@ export {
   type InitialCellProfile,
 } from "./initial-inner";
 export {
+  BRIDGE_BODY_ERROR_BUDGET,
+  bridgeBody,
+  bridgeBodyErrorAgainstBirth,
+  bridgedTraitKeys,
+  DEFAULT_BRIDGE,
+  PROGRAM_MARKER_GENES,
+  programScores,
+  type BridgedBodyTraits,
+  type ProgramScores,
+} from "./bridge";
+export {
   geneVocabularySize,
   getGeneVocabulary,
   getGeneVocabularyMeta,
