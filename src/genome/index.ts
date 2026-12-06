@@ -20,3 +20,13 @@ export {
   type InnerStrand,
   type OuterStrand,
 } from "./types";
+export {
+  genomeDistance,
+  innerStrandDistance,
+  isLargeGenomeChange,
+  LARGE_GENOME_DISTANCE_THRESHOLD,
+  outerStrandDistance,
+  type GenomeDistance,
+  type GenomeDistanceOptions,
+  type StrandDistance,
+} from "./distance";
