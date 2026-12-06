@@ -20,6 +20,9 @@
 2. [پشته‌ی فنی و هزینه](architecture/02-stack.md)
 3. [ناظر، دفترچه و مانیتورینگ](architecture/03-observer-journal.md)
 4. [چیدمان کد](architecture/04-code-layout.md)
+5. [زندگی خودکار روزانه](architecture/05-daily-life.md)
+6. [ورود دنیای تازه](architecture/06-world-intake.md)
+7. [کیفیت و تست](architecture/07-quality.md)
 
 ## مرجع
 

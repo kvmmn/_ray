@@ -6,6 +6,7 @@ dist
 tmp
 output
 genesis_test
+engine/bin
 *.local
 .env
 .env.*
@@ -15,3 +16,8 @@ genesis_test
 *.swp
 .idea
 .vscode
+
+# world engine
+renders
+__pycache__
+*.pyc

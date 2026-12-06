@@ -1,0 +1,1040 @@
+{
+  "id": "crimson-reef",
+  "title": "Crimson Reef — The Tectonic Bloom",
+  "version": "3.0.0",
+  "seed": 42,
+  "width": 1024,
+  "height": 571,
+  "concept": {
+    "essence": "An abyssal mineral-botanical canyon where stratified obsidian-plum monuments of deep time fracture under the silent eruption of radial fluted crimson blooms.",
+    "polarity": "Tectonic Permanence (citadel strata & slate ruins) vs. Bioluminescent Emergence (radial fluted blooms & ember cores).",
+    "lightMythos": "Oblique upper-left rose dawn grazing ancient cornices and outer petal crowns, balanced by deep twilight-indigo cavern fill and ruby internal subsurface glow.",
+    "spatialNarrative": "Foreground stepped slate terraces and a sovereign crimson blossom open across a dark indigo sentinel ridge toward a colossal right-hand floral amphitheater, counterbalanced on the left by a fractured ziggurat bastion and a pale pink crest rising beyond its shadow."
+  },
+  "forces": {
+    "vitality": 0.72,
+    "warmth": 0.64,
+    "tension": 0.76,
+    "erosion": 0.68,
+    "coherence": 0.78
+  },
+  "seams": {
+    "west": {
+      "elevation": 0.34,
+      "dominantArchetype": "citadel_bastion",
+      "paletteAnchor": "basalt_plum_lit",
+      "atmosphereTone": "#1b0d29",
+      "continuityTags": ["terraced_strata", "basalt_columns", "violet_midground_flora"],
+      "notes": "Continues westward as ascending stratified basalt cliffs overlooking plum-violet coral ledges."
+    },
+    "east": {
+      "elevation": 0.48,
+      "dominantArchetype": "sovereign_bloom",
+      "paletteAnchor": "hero_crimson_rose",
+      "atmosphereTone": "#140921",
+      "continuityTags": ["colossal_radial_flora", "slate_voxel_terraces", "indigo_sentinels"],
+      "notes": "Continues eastward through giant overlapping rose-crimson fans above rising stepped twilight-slate terraces."
+    },
+    "horizon": {
+      "elevation": 0.16,
+      "dominantArchetype": "cavern_canopy",
+      "paletteAnchor": "basalt_plum_dark",
+      "atmosphereTone": "#12081f",
+      "continuityTags": ["cavern_overhang", "smoky_slate_halos", "deep_canyon_rift"],
+      "notes": "Connects northward through the central V-canyon corridor into deeper cavernous worlds."
+    },
+    "foreground": {
+      "elevation": 0.90,
+      "dominantArchetype": "slate_foundation",
+      "paletteAnchor": "slate_voxel",
+      "atmosphereTone": "#090414",
+      "continuityTags": ["stepped_slate_bedrock", "ice_relic_accents", "scarlet_foreground_blooms"],
+      "notes": "Anchors viewer perspective on stepped cool twilight-slate ruins studded with scarlet and ice-slate blooms."
+    }
+  },
+  "camera": {
+    "position": [0.0, 0.0, 12.0],
+    "target": [0.0, 0.0, 0.0],
+    "up": [0.0, 1.0, 0.0],
+    "fovYDeg": 36.0,
+    "zNear": 0.5,
+    "zFar": 60.0
+  },
+  "lighting": {
+    "keyDir": [-0.52, 0.65, 0.56],
+    "keyColor": "#ffd8e2",
+    "keyIntensity": 1.85,
+    "fillDir": [0.48, 0.64, 0.60],
+    "fillColor": "#7284c2",
+    "fillIntensity": 0.78,
+    "skyColor": "#5c538c",
+    "groundColor": "#221336",
+    "ambientIntensity": 1.24,
+    "rimColor": "#ecaec0",
+    "rimIntensity": 0.28,
+    "fogColor": "#1b0d29",
+    "fogStart": 14.5,
+    "fogDensity": 0.062,
+    "bgTop": "#12081f",
+    "bgBottom": "#090414",
+    "exposure": 0.94,
+    "contrast": 1.06,
+    "saturation": 0.98,
+    "aoStrength": 0.90,
+    "shadowStrength": 0.72
+  },
+  "palettes": {
+    "hero_crimson_rose": {
+      "subsurface": 0.36,
+      "roughness": 0.58,
+      "subsurfaceColor": "#b8182d",
+      "stops": [
+        { "t": 0.00, "color": "#05020b" },
+        { "t": 0.16, "color": "#420615" },
+        { "t": 0.40, "color": "#961a2c" },
+        { "t": 0.62, "color": "#853d4e" },
+        { "t": 0.82, "color": "#9e5a6b" },
+        { "t": 1.00, "color": "#be7d8d" }
+      ]
+    },
+    "lit_blush_pink": {
+      "subsurface": 0.28,
+      "roughness": 0.48,
+      "subsurfaceColor": "#bd4d70",
+      "stops": [
+        { "t": 0.00, "color": "#280f22" },
+        { "t": 0.26, "color": "#752c4c" },
+        { "t": 0.56, "color": "#bc6381" },
+        { "t": 0.80, "color": "#e59ab0" },
+        { "t": 1.00, "color": "#fad0dc" }
+      ]
+    },
+    "dusty_mauve": {
+      "subsurface": 0.20,
+      "roughness": 0.62,
+      "subsurfaceColor": "#6e2648",
+      "stops": [
+        { "t": 0.00, "color": "#160a21" },
+        { "t": 0.30, "color": "#3d1b36" },
+        { "t": 0.60, "color": "#64324e" },
+        { "t": 0.84, "color": "#804c69" },
+        { "t": 1.00, "color": "#9c6d88" }
+      ]
+    },
+    "smoky_slate_halo": {
+      "subsurface": 0.05,
+      "roughness": 0.72,
+      "subsurfaceColor": "#31375a",
+      "stops": [
+        { "t": 0.00, "color": "#0e0e22" },
+        { "t": 0.35, "color": "#212540" },
+        { "t": 0.70, "color": "#383e5e" },
+        { "t": 1.00, "color": "#555d82" }
+      ]
+    },
+    "magenta_plum": {
+      "subsurface": 0.30,
+      "roughness": 0.58,
+      "subsurfaceColor": "#871b44",
+      "stops": [
+        { "t": 0.00, "color": "#10061c" },
+        { "t": 0.28, "color": "#3b1230" },
+        { "t": 0.58, "color": "#6c2248" },
+        { "t": 0.82, "color": "#8a3c60" },
+        { "t": 1.00, "color": "#a85c7e" }
+      ]
+    },
+    "deep_violet_mauve": {
+      "subsurface": 0.22,
+      "roughness": 0.60,
+      "subsurfaceColor": "#662452",
+      "stops": [
+        { "t": 0.00, "color": "#0d091d" },
+        { "t": 0.28, "color": "#29183e" },
+        { "t": 0.58, "color": "#522b52" },
+        { "t": 0.82, "color": "#73466b" },
+        { "t": 1.00, "color": "#966a8d" }
+      ]
+    },
+    "hot_vermilion": {
+      "subsurface": 0.52,
+      "roughness": 0.48,
+      "subsurfaceColor": "#cf2428",
+      "stops": [
+        { "t": 0.00, "color": "#240410" },
+        { "t": 0.24, "color": "#6c0e1d" },
+        { "t": 0.54, "color": "#b82430" },
+        { "t": 0.78, "color": "#dc4745" },
+        { "t": 1.00, "color": "#f27e72" }
+      ]
+    },
+    "fg_hero_scarlet": {
+      "subsurface": 0.42,
+      "roughness": 0.54,
+      "subsurfaceColor": "#b81a30",
+      "stops": [
+        { "t": 0.00, "color": "#160412" },
+        { "t": 0.22, "color": "#641126" },
+        { "t": 0.46, "color": "#a8243a" },
+        { "t": 0.70, "color": "#8c3b54" },
+        { "t": 0.88, "color": "#9e576e" },
+        { "t": 1.00, "color": "#b57a90" }
+      ]
+    },
+    "midnight_indigo_coral": {
+      "subsurface": 0.04,
+      "roughness": 0.72,
+      "subsurfaceColor": "#1d163c",
+      "stops": [
+        { "t": 0.00, "color": "#04030e" },
+        { "t": 0.35, "color": "#0c0b20" },
+        { "t": 0.68, "color": "#171633" },
+        { "t": 0.88, "color": "#25264a" },
+        { "t": 1.00, "color": "#3b3d69" }
+      ]
+    },
+    "ice_slate_blue": {
+      "subsurface": 0.08,
+      "roughness": 0.52,
+      "subsurfaceColor": "#4c5a8a",
+      "stops": [
+        { "t": 0.00, "color": "#12172e" },
+        { "t": 0.30, "color": "#313a5e" },
+        { "t": 0.60, "color": "#606c91" },
+        { "t": 0.84, "color": "#8c98ba" },
+        { "t": 1.00, "color": "#b8c4e0" }
+      ]
+    },
+    "peach_rose_fg": {
+      "subsurface": 0.32,
+      "roughness": 0.54,
+      "subsurfaceColor": "#942b3e",
+      "stops": [
+        { "t": 0.00, "color": "#160616" },
+        { "t": 0.28, "color": "#541d30" },
+        { "t": 0.60, "color": "#874255" },
+        { "t": 0.84, "color": "#ab687a" },
+        { "t": 1.00, "color": "#ca8f9e" }
+      ]
+    },
+    "basalt_plum_lit": {
+      "subsurface": 0.08,
+      "roughness": 0.58,
+      "subsurfaceColor": "#692445",
+      "stops": [
+        { "t": 0.00, "color": "#110519" },
+        { "t": 0.35, "color": "#2c1127" },
+        { "t": 0.62, "color": "#5e2943" },
+        { "t": 0.84, "color": "#a65874" },
+        { "t": 1.00, "color": "#eeabc0" }
+      ]
+    },
+    "basalt_plum_dark": {
+      "subsurface": 0.04,
+      "roughness": 0.70,
+      "subsurfaceColor": "#32193d",
+      "stops": [
+        { "t": 0.00, "color": "#0e0619" },
+        { "t": 0.38, "color": "#20132e" },
+        { "t": 0.72, "color": "#38244a" },
+        { "t": 1.00, "color": "#583d70" }
+      ]
+    },
+    "basalt_columns_lit": {
+      "subsurface": 0.08,
+      "roughness": 0.54,
+      "subsurfaceColor": "#752a48",
+      "stops": [
+        { "t": 0.00, "color": "#14071c" },
+        { "t": 0.30, "color": "#3c1730" },
+        { "t": 0.64, "color": "#7e405a" },
+        { "t": 1.00, "color": "#cf89a2" }
+      ]
+    },
+    "slate_voxel": {
+      "subsurface": 0.03,
+      "roughness": 0.60,
+      "subsurfaceColor": "#151d38",
+      "stops": [
+        { "t": 0.00, "color": "#050712" },
+        { "t": 0.35, "color": "#101426" },
+        { "t": 0.68, "color": "#1e253d" },
+        { "t": 0.88, "color": "#323c59" },
+        { "t": 1.00, "color": "#505d80" }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "left_architectural_citadel",
+      "name": "The Memory Bastion",
+      "role": "monument",
+      "archetype": "citadel_bastion",
+      "essence": "An ancient 90-degree terraced monolith whose razor-thin sedimentary time-beds crown a foundation of fractured organ-pipe basalt.",
+      "layer": "citadel",
+      "narrativeWeight": 0.95,
+      "params": {
+        "seed": 150,
+        "screenProw": [0.185, 0.325, -0.78],
+        "yawDeg": 36.0,
+        "widthRight": 3.45,
+        "widthLeft": 2.35,
+        "upperHeight": 1.60,
+        "lowerDepth": 2.65,
+        "corniceYOffset": 0.0,
+        "slopeRight": -0.35,
+        "slopeLeft": -0.20,
+        "strataFreq": 36.0,
+        "columnScale": 0.028,
+        "encrustStrength": 0.68,
+        "hasLeftWing": true,
+        "leftWingOffset": [-1.55, 0.45, -1.72],
+        "leftWingSize": [2.50, 1.60, 1.45]
+      }
+    },
+    {
+      "id": "ceiling_overhang_left",
+      "name": "Western Cavern Vault",
+      "role": "canopy",
+      "archetype": "cavern_canopy",
+      "essence": "Receding dark stratified roof enclosing the western sky.",
+      "layer": "canopy",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 101,
+        "screenP0": [-0.15, -0.02, -5.8],
+        "screenP1": [0.46, 0.22, -6.6],
+        "height": 4.4,
+        "baseSlopeY": -0.34,
+        "reliefDepth": 0.92
+      }
+    },
+    {
+      "id": "ceiling_overhang_right",
+      "name": "Eastern Cavern Vault",
+      "role": "canopy",
+      "archetype": "cavern_canopy",
+      "essence": "Receding dark stratified roof enclosing the eastern sky.",
+      "layer": "canopy",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 102,
+        "screenP0": [0.40, 0.20, -6.6],
+        "screenP1": [1.15, -0.02, -5.5],
+        "height": 4.4,
+        "baseSlopeY": 0.28,
+        "reliefDepth": 0.88
+      }
+    },
+    {
+      "id": "center_canyon_left_wall",
+      "name": "Threshold Gorge West",
+      "role": "threshold",
+      "archetype": "canyon_rift",
+      "essence": "Shadowed western corridor wall descending into the central cleft.",
+      "layer": "back",
+      "narrativeWeight": 0.65,
+      "params": {
+        "seed": 110,
+        "screenP0": [0.22, 0.45, -2.55],
+        "screenP1": [0.44, 0.49, -3.45],
+        "height": 3.20,
+        "baseSlopeY": -0.22
+      }
+    },
+    {
+      "id": "center_canyon_right_wall",
+      "name": "Threshold Gorge East",
+      "role": "threshold",
+      "archetype": "canyon_rift",
+      "essence": "Shadowed eastern corridor wall rising toward the Sovereign Bloom.",
+      "layer": "back",
+      "narrativeWeight": 0.65,
+      "params": {
+        "seed": 111,
+        "screenP0": [0.43, 0.49, -3.45],
+        "screenP1": [0.68, 0.37, -2.45],
+        "height": 3.20,
+        "baseSlopeY": 0.24
+      }
+    },
+    {
+      "id": "fg_slate_shelf_right",
+      "name": "Eastern Slate Ruins",
+      "role": "substrate",
+      "archetype": "slate_foundation",
+      "essence": "Stepped twilight-slate rock terrace ascending along the eastern foreground.",
+      "layer": "foreground",
+      "narrativeWeight": 0.72,
+      "params": {
+        "seed": 301,
+        "screenP0": [0.64, 0.91, 3.65],
+        "screenP1": [1.08, 0.81, 3.30],
+        "depthSpan": 2.25,
+        "height": 1.42,
+        "voxelSize": [0.165, 0.022, 0.090],
+        "tiltDeg": 7.0,
+        "pitchDeg": 7.0
+      }
+    },
+    {
+      "id": "fg_slate_shelf_right_lower",
+      "name": "Lower Slate Sill",
+      "role": "substrate",
+      "archetype": "slate_foundation",
+      "essence": "Lower foreground step anchoring the eastern peach blossom.",
+      "layer": "foreground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 304,
+        "screenP0": [0.64, 0.98, 4.05],
+        "screenP1": [1.08, 0.90, 3.85],
+        "depthSpan": 2.15,
+        "height": 1.18,
+        "voxelSize": [0.155, 0.021, 0.084],
+        "tiltDeg": 6.0,
+        "pitchDeg": 6.0
+      }
+    },
+    {
+      "id": "fg_slate_shelf_mid",
+      "name": "Central Slate Ridge",
+      "role": "substrate",
+      "archetype": "slate_foundation",
+      "essence": "Low stepped stone seam threading between the foreground blooms.",
+      "layer": "foreground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 302,
+        "screenP0": [0.18, 0.97, 3.90],
+        "screenP1": [0.66, 0.92, 3.72],
+        "depthSpan": 1.65,
+        "height": 0.84,
+        "voxelSize": [0.135, 0.020, 0.076],
+        "tiltDeg": 4.0,
+        "pitchDeg": 6.0
+      }
+    },
+    {
+      "id": "fg_slate_shelf_left_accent",
+      "name": "Western Slate Spur",
+      "role": "substrate",
+      "archetype": "slate_foundation",
+      "essence": "Small weathered basalt outcrop peeking beneath the western coral slope.",
+      "layer": "foreground",
+      "narrativeWeight": 0.35,
+      "params": {
+        "seed": 303,
+        "screenP0": [0.09, 0.88, 3.1],
+        "screenP1": [0.22, 0.89, 3.2],
+        "depthSpan": 0.78,
+        "height": 0.46,
+        "voxelSize": [0.11, 0.018, 0.064],
+        "tiltDeg": -6.0,
+        "pitchDeg": 6.0
+      }
+    },
+    {
+      "id": "hero_back_slate_halo",
+      "name": "Smoky Crown Halo",
+      "role": "canopy",
+      "archetype": "twilight_veil",
+      "essence": "Distant cool slate-blue floral aura framing the Sovereign Bloom against the dark vault.",
+      "layer": "back",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 501,
+        "screenPos": [0.80, 0.28, -4.9],
+        "aim": [-0.12, 0.18, 0.97],
+        "radius": 4.25,
+        "scaleXY": [1.14, 1.08],
+        "arcStartDeg": -20,
+        "arcEndDeg": 205
+      }
+    },
+    {
+      "id": "center_back_slate_fringe",
+      "name": "Gorge Mist Fringe",
+      "role": "canopy",
+      "archetype": "twilight_veil",
+      "essence": "Cool outer shadow-fringe behind the central mauve dome.",
+      "layer": "back",
+      "narrativeWeight": 0.40,
+      "params": {
+        "seed": 502,
+        "screenPos": [0.51, 0.25, -5.2],
+        "aim": [0.0, 0.20, 0.98],
+        "radius": 3.05,
+        "scaleXY": [1.12, 1.02],
+        "arcStartDeg": -20,
+        "arcEndDeg": 210
+      }
+    },
+    {
+      "id": "center_back_mauve_dome",
+      "name": "The Distant Mauve Choir",
+      "role": "threshold",
+      "archetype": "twilight_veil",
+      "essence": "Muted wine-mauve radial dome rising softly beyond the central V-canyon corridor.",
+      "layer": "back",
+      "narrativeWeight": 0.70,
+      "params": {
+        "seed": 503,
+        "screenPos": [0.51, 0.25, -4.95],
+        "aim": [-0.08, 0.18, 0.98],
+        "radius": 2.25,
+        "scaleXY": [1.10, 0.98],
+        "tierCount": 5,
+        "ribFreq": 92.0,
+        "palette": "dusty_mauve"
+      }
+    },
+    {
+      "id": "mid_left_recess_dark_fan",
+      "name": "Alcove Shadow Fan",
+      "role": "canopy",
+      "archetype": "twilight_veil",
+      "essence": "Subdued slate fan tucked behind the bastion's shadowed recess.",
+      "layer": "back",
+      "narrativeWeight": 0.35,
+      "params": {
+        "seed": 504,
+        "screenPos": [0.30, 0.22, -4.6],
+        "aim": [0.22, 0.18, 0.96],
+        "radius": 2.15
+      }
+    },
+    {
+      "id": "top_left_crimson_back",
+      "name": "Upper West Crimson",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Deep crimson blossom overhanging the upper-left canyon wall.",
+      "layer": "back",
+      "narrativeWeight": 0.35,
+      "params": {
+        "seed": 505,
+        "screenPos": [0.06, 0.05, -3.4],
+        "aim": [0.15, -0.15, 0.98],
+        "radius": 1.55,
+        "tierCount": 4,
+        "palette": "magenta_plum"
+      }
+    },
+    {
+      "id": "top_left_pink_cap",
+      "name": "Dawn Rim Fragment",
+      "role": "accent",
+      "archetype": "radiant_crest",
+      "essence": "First bright blush-pink light catching the far upper-left border.",
+      "layer": "citadel",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 506,
+        "screenPos": [-0.01, 0.12, -2.2],
+        "aim": [0.25, 0.20, 0.95],
+        "radius": 0.96,
+        "tierCount": 4
+      }
+    },
+    {
+      "id": "top_center_crimson_a",
+      "name": "Vault Hanging Bloom",
+      "role": "canopy",
+      "archetype": "coral_bloom",
+      "essence": "Crimson floral overhang suspended inside the upper cavern ceiling.",
+      "layer": "canopy",
+      "narrativeWeight": 0.30,
+      "params": {
+        "seed": 507,
+        "screenPos": [0.39, -0.01, -5.6],
+        "aim": [0.10, -0.35, 0.93],
+        "radius": 1.55,
+        "tierCount": 4,
+        "palette": "hero_crimson_rose"
+      }
+    },
+    {
+      "id": "top_right_crimson_cap",
+      "name": "Eastern Vault Fringe",
+      "role": "canopy",
+      "archetype": "twilight_veil",
+      "essence": "Dusty-mauve floral fringe descending from the upper-right roof.",
+      "layer": "canopy",
+      "narrativeWeight": 0.30,
+      "params": {
+        "seed": 508,
+        "screenPos": [0.89, -0.01, -4.6],
+        "aim": [-0.15, -0.25, 0.95],
+        "radius": 1.75,
+        "palette": "dusty_mauve"
+      }
+    },
+    {
+      "id": "upper_left_bright_pink",
+      "name": "The Dawn Crest",
+      "role": "sovereign",
+      "archetype": "radiant_crest",
+      "essence": "Luminous pale blush-pink fluted coral crest breaking directly behind the dark Memory Bastion.",
+      "layer": "citadel",
+      "narrativeWeight": 0.88,
+      "params": {
+        "seed": 510,
+        "screenPos": [0.22, 0.235, -3.65],
+        "aim": [-0.22, 0.28, 0.93],
+        "radius": 2.10,
+        "scaleXY": [1.06, 1.08]
+      }
+    },
+    {
+      "id": "cliff_puff_left",
+      "name": "Alcove Bud",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Small solitary mauve coral bud nestled in the bastion's shadowed left alcove.",
+      "layer": "citadel",
+      "narrativeWeight": 0.40,
+      "params": {
+        "seed": 511,
+        "screenPos": [0.105, 0.225, -1.22],
+        "aim": [-0.12, 0.18, 0.97],
+        "radius": 0.40,
+        "tierCount": 4,
+        "palette": "dusty_mauve"
+      }
+    },
+    {
+      "id": "cliff_puff_mid",
+      "name": "Escarpment Bud",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Small perched mauve coral tuft clinging to the eastern escarpment edge.",
+      "layer": "citadel",
+      "narrativeWeight": 0.40,
+      "params": {
+        "seed": 512,
+        "screenPos": [0.36, 0.425, -1.48],
+        "aim": [0.05, 0.12, 0.99],
+        "radius": 0.34,
+        "tierCount": 4,
+        "palette": "dusty_mauve"
+      }
+    },
+    {
+      "id": "hero_right_giant_fan",
+      "name": "The Sovereign Amphitheater",
+      "role": "sovereign",
+      "archetype": "sovereign_bloom",
+      "essence": "Colossal radial crimson-to-blush coral fan dominating the eastern horizon — an obsidian abyss ringed by seven ruffled tiers of living mineral light.",
+      "layer": "hero",
+      "narrativeWeight": 1.0,
+      "params": {
+        "seed": 520,
+        "screenPos": [0.805, 0.56, -0.55],
+        "aim": [-0.20, 0.14, 0.97],
+        "radius": 4.12,
+        "scaleXY": [1.05, 1.09],
+        "cupDepth": 0.58,
+        "lobeAmp": 0.19,
+        "ribFreq": 136.0,
+        "sideTintColor": "#cfa0ae",
+        "sideTintDir": [-0.90, 0.18, 0.38],
+        "sideTintStrength": 0.44
+      }
+    },
+    {
+      "id": "mid_far_left_crimson",
+      "name": "Western Terrace Rose",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Magenta-plum bloom softening the foot of the western basalt cliff.",
+      "layer": "midground",
+      "narrativeWeight": 0.50,
+      "params": {
+        "seed": 530,
+        "screenPos": [0.07, 0.60, 0.75],
+        "aim": [0.12, 0.22, 0.97],
+        "radius": 1.24,
+        "palette": "magenta_plum"
+      }
+    },
+    {
+      "id": "mid_left_crimson_cup",
+      "name": "Canyon Rim Ruby",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Tilted crimson coral cup glowing beneath the bastion columns.",
+      "layer": "midground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 531,
+        "screenPos": [0.21, 0.635, 1.15],
+        "aim": [-0.14, 0.22, 0.96],
+        "radius": 1.02,
+        "palette": "hero_crimson_rose"
+      }
+    },
+    {
+      "id": "mid_center_left_plum_dome",
+      "name": "Gorge Floor Plum",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Broad deep violet-mauve coral dome grounding the central valley.",
+      "layer": "midground",
+      "narrativeWeight": 0.50,
+      "params": {
+        "seed": 532,
+        "screenPos": [0.335, 0.69, 1.25],
+        "aim": [-0.08, 0.28, 0.95],
+        "radius": 1.26,
+        "scaleXY": [1.14, 0.92],
+        "palette": "deep_violet_mauve"
+      }
+    },
+    {
+      "id": "mid_far_left_mauve_fan",
+      "name": "Western Mauve Fan",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Wide symmetrical mauve-violet radial fan radiating behind a dark indigo anchor.",
+      "layer": "midground",
+      "narrativeWeight": 0.68,
+      "params": {
+        "seed": 533,
+        "screenPos": [0.105, 0.77, 2.55],
+        "aim": [0.16, 0.18, 0.97],
+        "radius": 1.28,
+        "scaleXY": [1.08, 1.04],
+        "tierCount": 6,
+        "lobeAmp": 0.15,
+        "ribFreq": 112.0,
+        "palette": "deep_violet_mauve"
+      }
+    },
+    {
+      "id": "mid_left_indigo_ridge_a",
+      "name": "Western Sentinel Crest",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Dark indigo fractal coral ridge separating the western mauve fan from the ember heart.",
+      "layer": "midground",
+      "narrativeWeight": 0.60,
+      "params": {
+        "seed": 534,
+        "screenPos": [0.19, 0.69, 2.10],
+        "aim": [0.10, 0.25, 0.96],
+        "radius": 0.84,
+        "scaleXY": [1.04, 0.92]
+      }
+    },
+    {
+      "id": "mid_left_indigo_ridge_b",
+      "name": "Western Sentinel Slope",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Lower nocturnal coral bank framing the incandescent vermilion bloom.",
+      "layer": "midground",
+      "narrativeWeight": 0.62,
+      "params": {
+        "seed": 535,
+        "screenPos": [0.225, 0.79, 2.50],
+        "aim": [0.15, 0.22, 0.96],
+        "radius": 0.96,
+        "scaleXY": [1.14, 0.92]
+      }
+    },
+    {
+      "id": "mid_left_indigo_base_left",
+      "name": "Mauve Fan Core Anchor",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Dark indigo coral tuft cradling the base of the western mauve fan.",
+      "layer": "midground",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 539,
+        "screenPos": [0.11, 0.85, 3.05],
+        "aim": [0.10, 0.28, 0.95],
+        "radius": 0.64,
+        "scaleXY": [1.05, 0.88]
+      }
+    },
+    {
+      "id": "mid_left_hot_vermilion",
+      "name": "The Ember Heart",
+      "role": "ember",
+      "archetype": "ember_heart",
+      "essence": "Luminous coral-vermilion bloom pulsing with warm inner light amid deep indigo shadows.",
+      "layer": "midground",
+      "narrativeWeight": 0.82,
+      "params": {
+        "seed": 536,
+        "screenPos": [0.325, 0.785, 2.35],
+        "aim": [-0.04, 0.62, 0.78],
+        "radius": 0.92,
+        "scaleXY": [1.28, 0.84]
+      }
+    },
+    {
+      "id": "mid_center_plum_fan",
+      "name": "Valley Dusk Fan",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Muted violet-plum bloom bridging the central canyon floor to the eastern sentinel.",
+      "layer": "midground",
+      "narrativeWeight": 0.52,
+      "params": {
+        "seed": 537,
+        "screenPos": [0.545, 0.72, 1.55],
+        "aim": [-0.10, 0.24, 0.96],
+        "radius": 1.20,
+        "scaleXY": [1.12, 0.94],
+        "palette": "deep_violet_mauve"
+      }
+    },
+    {
+      "id": "mid_center_crimson_low",
+      "name": "Mid-Valley Burgundy",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Low burgundy coral cushion linking the ember heart to the dark central ridge.",
+      "layer": "midground",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 538,
+        "screenPos": [0.45, 0.795, 2.3],
+        "aim": [0.0, 0.25, 0.96],
+        "radius": 0.90,
+        "scaleXY": [1.22, 0.85],
+        "palette": "magenta_plum"
+      }
+    },
+    {
+      "id": "mid_right_indigo_peak",
+      "name": "The Obsidian Watcher",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Conical midnight-indigo fractal coral peak standing in stark silhouette before the Sovereign Amphitheater.",
+      "layer": "midground",
+      "narrativeWeight": 0.85,
+      "params": {
+        "seed": 540,
+        "screenPos": [0.655, 0.625, 1.95],
+        "aim": [-0.08, 0.28, 0.95],
+        "radius": 1.25,
+        "scaleXY": [0.90, 1.32],
+        "density": 1.25
+      }
+    },
+    {
+      "id": "mid_right_indigo_mound_a",
+      "name": "Watcher West Shoulder",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Velvety nocturnal coral flank extending westward from the Obsidian Watcher.",
+      "layer": "midground",
+      "narrativeWeight": 0.65,
+      "params": {
+        "seed": 541,
+        "screenPos": [0.585, 0.74, 2.40],
+        "aim": [0.0, 0.22, 0.97],
+        "radius": 1.16,
+        "scaleXY": [1.24, 0.92]
+      }
+    },
+    {
+      "id": "mid_right_indigo_mound_b",
+      "name": "Watcher East Shoulder",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Dark nocturnal coral bank bridging toward the eastern slate ruins.",
+      "layer": "midground",
+      "narrativeWeight": 0.65,
+      "params": {
+        "seed": 542,
+        "screenPos": [0.735, 0.73, 2.45],
+        "aim": [0.05, 0.24, 0.97],
+        "radius": 1.20,
+        "scaleXY": [1.30, 0.88]
+      }
+    },
+    {
+      "id": "mid_right_scarlet_peek",
+      "name": "Eastern Ember Spark",
+      "role": "ember",
+      "archetype": "ember_heart",
+      "essence": "Small bright scarlet coral tuft peeking out above the eastern slate ruins.",
+      "layer": "midground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 543,
+        "screenPos": [0.855, 0.70, 2.1],
+        "aim": [-0.10, 0.45, 0.88],
+        "radius": 0.60,
+        "scaleXY": [1.25, 0.78],
+        "tierCount": 4,
+        "innerBoost": 0.28
+      }
+    },
+    {
+      "id": "mid_far_right_indigo",
+      "name": "Far Eastern Sentinel",
+      "role": "sentinel",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Dark indigo coral mass anchoring the far eastern seam.",
+      "layer": "midground",
+      "narrativeWeight": 0.50,
+      "params": {
+        "seed": 544,
+        "screenPos": [0.955, 0.67, 1.90],
+        "aim": [-0.20, 0.25, 0.95],
+        "radius": 1.12
+      }
+    },
+    {
+      "id": "fg_bottom_left_violet",
+      "name": "Foreground West Violet",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Deep violet-mauve radial bloom framing the lower-left corner.",
+      "layer": "foreground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 550,
+        "screenPos": [0.05, 0.98, 4.25],
+        "aim": [0.12, 0.35, 0.93],
+        "radius": 1.26,
+        "scaleXY": [1.18, 0.92],
+        "tierCount": 6,
+        "palette": "deep_violet_mauve"
+      }
+    },
+    {
+      "id": "fg_bottom_left_magenta_core",
+      "name": "West Corner Magenta",
+      "role": "accent",
+      "archetype": "nocturnal_sentinel",
+      "essence": "Dense magenta coral tuft anchoring the immediate lower-left foreground.",
+      "layer": "foreground",
+      "narrativeWeight": 0.40,
+      "params": {
+        "seed": 551,
+        "screenPos": [0.04, 1.00, 4.75],
+        "aim": [0.10, 0.38, 0.92],
+        "radius": 0.68,
+        "scaleXY": [1.25, 0.86],
+        "palette": "magenta_plum"
+      }
+    },
+    {
+      "id": "fg_bottom_left_mid_plum",
+      "name": "Foreground Plum Fan",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Deep burgundy-plum fan flanking the Ice Relic on the left.",
+      "layer": "foreground",
+      "narrativeWeight": 0.50,
+      "params": {
+        "seed": 552,
+        "screenPos": [0.195, 1.00, 4.4],
+        "aim": [-0.05, 0.30, 0.95],
+        "radius": 0.86,
+        "scaleXY": [1.06, 0.94],
+        "palette": "magenta_plum"
+      }
+    },
+    {
+      "id": "fg_bottom_ice_slate",
+      "name": "The Ice Relic",
+      "role": "relic",
+      "archetype": "ice_relic",
+      "essence": "Cool crystalline pale steel-blue bloom introducing chromatic breath into the warm crimson floor.",
+      "layer": "foreground",
+      "narrativeWeight": 0.78,
+      "params": {
+        "seed": 553,
+        "screenPos": [0.29, 0.99, 4.65],
+        "aim": [-0.04, 0.35, 0.93],
+        "radius": 0.68,
+        "scaleXY": [1.10, 0.92]
+      }
+    },
+    {
+      "id": "fg_bottom_center_rose",
+      "name": "Foreground Rose Crest",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Warm dusty-rose foreground bloom stepping toward the central hero blossom.",
+      "layer": "foreground",
+      "narrativeWeight": 0.55,
+      "params": {
+        "seed": 554,
+        "screenPos": [0.43, 1.00, 4.55],
+        "aim": [-0.08, 0.30, 0.95],
+        "radius": 0.82,
+        "scaleXY": [1.08, 0.94],
+        "palette": "peach_rose_fg"
+      }
+    },
+    {
+      "id": "fg_bottom_center_ruby",
+      "name": "Foreground Ruby Bud",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Small intense scarlet bud nestled beside the foreground hero blossom.",
+      "layer": "foreground",
+      "narrativeWeight": 0.45,
+      "params": {
+        "seed": 555,
+        "screenPos": [0.515, 0.99, 4.7],
+        "aim": [0.0, 0.32, 0.95],
+        "radius": 0.48,
+        "tierCount": 4,
+        "palette": "fg_hero_scarlet"
+      }
+    },
+    {
+      "id": "fg_hero_crimson_blossom",
+      "name": "The Twin-Toned Crown",
+      "role": "sovereign",
+      "archetype": "sovereign_bloom",
+      "essence": "Lush foreground scarlet-crimson blossom whose eastern petals cool into twilight lavender-slate where it meets the stone ruins.",
+      "layer": "foreground",
+      "narrativeWeight": 0.92,
+      "params": {
+        "seed": 556,
+        "screenPos": [0.68, 0.96, 4.78],
+        "aim": [-0.08, 0.36, 0.93],
+        "radius": 1.06,
+        "scaleXY": [1.14, 0.98],
+        "cupDepth": 0.46,
+        "lobeFreq": 5.4,
+        "lobeAmp": 0.20,
+        "ribFreq": 106.0,
+        "cavityRadius": 0.06,
+        "cavityDarkness": 0.65,
+        "palette": "fg_hero_scarlet",
+        "sideTintColor": "#6f7ca8",
+        "sideTintDir": [0.95, -0.05, 0.25],
+        "sideTintStrength": 0.80
+      }
+    },
+    {
+      "id": "fg_bottom_right_peach",
+      "name": "Eastern Peach Blossom",
+      "role": "accent",
+      "archetype": "coral_bloom",
+      "essence": "Warm dusty peach-rose bloom crowning the lower-right foreground seam.",
+      "layer": "foreground",
+      "narrativeWeight": 0.58,
+      "params": {
+        "seed": 557,
+        "screenPos": [0.90, 1.00, 4.90],
+        "aim": [-0.05, 0.34, 0.94],
+        "radius": 0.84,
+        "scaleXY": [1.15, 0.92],
+        "palette": "peach_rose_fg"
+      }
+    }
+  ]
+}
