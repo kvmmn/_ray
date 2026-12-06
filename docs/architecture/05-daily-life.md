@@ -61,6 +61,15 @@ flowchart TD
 
 ## اسرار و کلیدها
 
-همه‌ی کلیدها (Hugging Face، Gemini، Langfuse، Vercel) فقط در GitHub Secrets و تنظیمات Vercel‌اند و هرگز در ریپو نوشته نمی‌شوند.
+همه‌ی کلیدها فقط در انبارهای پایدارند و **هرگز** در ریپو یا چت نیستند:
+
+| مصرف‌کننده | انبار |
+| --- | --- |
+| Cloud Agentها (توسعه، تماس Space) | **Cursor Secrets** روی محیط Agent |
+| زندگی روزانه / Actions | **GitHub Secrets** |
+| آشیانه‌ی وب (Nest) | **Vercel Environment Variables** |
+| خود Space صفر‌جی‌پی‌یو | در صورت نیاز **HF Space Secrets** (مدل عمومی معمولاً لازم ندارد) |
+
+جدول نام‌ها و کی الان / کی بعداً: [`docs/notes/secrets-layout.md`](../notes/secrets-layout.md).
 
 </div>

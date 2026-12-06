@@ -37,10 +37,9 @@ Gradio endpoint `respond`:
 
 Output JSON string: `{ text, wall_sec, gpu_duration_budget_sec, n_prompt_tokens }`.
 
-Call from the repo:
+Call from the repo (values from **Cursor Secrets** / local env — never commit; see `docs/notes/secrets-layout.md`):
 
 ```bash
-export HF_TOKEN=…          # read access to the Space if private
-export CELLGEMMA_SPACE=https://huggingface.co/spaces/<user>/cellgemma-ray
+# HF_TOKEN and CELLGEMMA_SPACE must already be in the environment
 python3 tools/call_cellgemma_space.py
 ```

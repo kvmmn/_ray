@@ -28,10 +28,12 @@ Agent این محیط (۲۰۲۶-۱۲-۰۶، پس از ساخت توکن جدید
 
 ## کار کاوه (کوتاه)
 
+چیدمان کامل اسرار (Cursor / GitHub / Vercel / Space): [`secrets-layout.md`](secrets-layout.md).
+
 1. **Q-02:** حساب HF ≥ ۳۰ روز + ایمیل تأییدشده؟
-2. توکن جدید HF را در UIی Secrets همین محیط Cursor ذخیره کن با نام `HF_TOKEN` (نه در چت، نه در گیت).
+2. توکن HF را فقط در **Cursor Secrets** با نام `HF_TOKEN` ذخیره کن (نه چت، نه گیت). Agent از UI درخواست setup کرده.
 3. از پوشه‌ی `spaces/cellgemma-ray/` یک Space با سخت‌افزار **ZeroGPU** بساز (حداکثر ۲ Space رایگان).
-4. URL عمومی Space را بده، یا همان را در Secret اختیاری `CELLGEMMA_SPACE` بگذار — شکل نمونه:
+4. URL را در Secret/Env به نام `CELLGEMMA_SPACE` بگذار — شکل نمونه:
 
 ```text
 https://huggingface.co/spaces/<user>/cellgemma-ray
