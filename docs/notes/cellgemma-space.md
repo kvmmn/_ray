@@ -55,6 +55,28 @@
 
 **Q-01:** بله برای چند Contact روزانه، به‌شرطی که `duration` نزدیک wall واقعی بماند (~۶۰ نه ۱۸۰). با ۱۸۰ تقریباً ۱–۲ تماس در روز تمام می‌شود.
 
+## کلاینت TypeScript (P4-4)
+
+| | |
+| --- | --- |
+| ماژول | `src/engines/cellgemma.ts` → `createCellGemmaEngine()` |
+| قرارداد | `InteractionEngine` (`respond` → `Promise<GeneShift[]>`) |
+| پروتکل | Gradio 5 HTTP: `POST /gradio_api/call/respond` سپس SSE poll |
+| میزبان | `https://kvmmn-cellgemma-space.hf.space` از id/URL |
+| env | `HF_TOKEN` (یا `HUGGING_FACE_HUB_TOKEN`)، اختیاری `CELLGEMMA_SPACE` |
+| timeout پیش‌فرض | ۱۸۰ ثانیه / تلاش |
+| retry | ۲ بار اضافه‌تر روی ۵xx / شبکه / timeout؛ backoff دوبرابر |
+| پارس | موقت `+/-GENE` → `GeneShift`؛ سخت‌سازی در **P4-6** |
+
+```bash
+# واحد با mock fetch (همیشه)
+npm test -- src/engines/cellgemma.test.ts
+# زنده وقتی توکن در env است:
+# CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE npm test -- src/engines/cellgemma.test.ts
+```
+
+اسکریپت پایتون زمان‌سنجی: `tools/call_cellgemma_space.py` (هنوز برای اندازه‌گیری دستی).
+
 ## پیوندها
 
 - Space: [kvmmn/CELLGEMMA_SPACE](https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE)

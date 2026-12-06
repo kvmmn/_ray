@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۳/۷) در جریان |
+| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۴/۷) در جریان |
 | آخرین به‌روزرسانی | ۲۰۲۶-۱۲-۰۶ |
 | مالک محصول | کاوه |
 | شاخه‌ی اصلی | `main`؛ هر کار در شاخه‌ی خودش و با PR |
@@ -191,7 +191,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 | ۱ خودِ ری | ✅ تمام | ۷/۷ |
 | ۲ ژنوم | ✅ تمام | ۸/۸ |
 | ۳ دنیا و پیمایش | ✅ تمام | ۶/۶ |
-| ۴ موتورهای تعامل | ⏳ در جریان | ۳/۷ |
+| ۴ موتورهای تعامل | ⏳ در جریان | ۴/۷ |
 | ۵ گراف زندگی | ⬜ | ۰/۸ |
 | ۶ خودکارسازی روزانه | ⬜ | ۰/۹ |
 | ۷ ناظر و دفترچه | ⬜ | ۰/۵ |
@@ -248,7 +248,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 - [x] **P4-1** رابط `InteractionEngine` و موتور آزمایشی قطعی (`mock`) برای تست. *قبول:* بقیه‌ی سیستم بدون GPU تست می‌شود.
 - [x] **P4-2** آزمایش CellGemma: بار شدن مدل `google/cellgemma-e4b`، یک پیش‌بینی، زمان پاسخ. *قبول:* گزارش در `docs/notes/`.
 - [x] **P4-3** Space روی Hugging Face ZeroGPU با یک تابع `respond`؛ مصرف GPU هر درخواست اندازه‌گیری شود. *قبول:* از اسکریپت محلی صدا زده می‌شود؛ زیر بودجه‌ی ۵ دقیقه در روز.
-- [ ] **P4-4** کلاینت CellGemma در TypeScript با تلاش دوباره و مهلت. *قبول:* تست با Space واقعی و با mock.
+- [x] **P4-4** کلاینت CellGemma در TypeScript با تلاش دوباره و مهلت. *قبول:* تست با Space واقعی و با mock.
 - [ ] **P4-5** جایگزین Kaggle (`kaggle kernels push`). *قبول:* یک اجرای واقعی.
 - [ ] **P4-6** خواندن خروجی مدل به `GeneShift[]` و اعمال روی رشته‌ی درونی. *قبول:* تست با خروجی‌های واقعی ذخیره‌شده.
 - [ ] **P4-7** بودجه‌ی روزانه‌ی GPU و «روز آرام» وقتی GPU نیست. *قبول:* تست.
@@ -412,5 +412,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 زمان‌سنجی: کاوه «انجام شد» گفت؛ env هنوز بدون توکن/URL؛ HF public search برای cellgemma-ray خالی؛ setup دوباره؛ P4-3 بدون تیک | P4-3 (inject secrets + live Space) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: کاوه Space را اعلام کرد (`kvmmn/CELLGEMMA_SPACE`)؛ پروب بدون توکن 401؛ `HF_TOKEN` هنوز unset؛ docs به‌روز؛ P4-3 بدون تیک | P4-3 (inject `HF_TOKEN` + Agent جدید + cold/warm) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 تمام: `HF_TOKEN`؛ Space از اسکفولد؛ cold≈۱۴٫۹s / warm≈۱۳٫۲s؛ سهمیه با duration؛ کاهش به ۶۰s؛ تیک P4-3 | P4-4 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-4: کلاینت TS CellGemma با timeout/retry + تست mock و live اختیاری؛ NEXT → P4-5 | P4-5 |
 
 </div>
