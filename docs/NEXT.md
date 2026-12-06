@@ -47,4 +47,4 @@ python3 tools/call_cellgemma_space.py   # requires CELLGEMMA_SPACE + HF_TOKEN
 
 Do not tick P4-3. Keep §7 blockers updated; do not invent timings.
 
-**Current blocker (2026-12-06):** Durable secrets layout documented (`docs/notes/secrets-layout.md`). Setup-action requested for Cursor `HF_TOKEN` + `CELLGEMMA_SPACE`. Env still empty until Kawe saves them in the UI. ZeroGPU Space deploy URL still missing — that remains the hard P4-3 gate. Never paste tokens in chat.
+**Current blocker (2026-12-06):** Kawe said deploy/secrets steps were done, but this Cloud Agent env still has no `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` / `CELLGEMMA_SPACE` (presence-checked only; values never printed). Public HF search for `cellgemma-ray` returned 0 Spaces. Setup-action re-requested. Do not invent timings; leave P4-3 unticked until cold+warm `respond` succeeds. Never paste tokens in chat.
