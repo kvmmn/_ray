@@ -1,5 +1,5 @@
 import "./styles.css";
-import { germinate } from "./ray/germ";
+import { germinate } from "./self/germ";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#field");
 const phaseEl = document.querySelector<HTMLElement>("#phase");

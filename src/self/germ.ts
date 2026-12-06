@@ -5,8 +5,8 @@ import { createField, resizeField } from "./field";
 import { createMembrane } from "./membrane";
 import { createPulse } from "./pulse";
 import { createTrace } from "./trace";
-import { breathTendency } from "../tendencies/breath";
-import { echoTendency } from "../tendencies/echo";
+import { breathTendency } from "./tendencies/breath";
+import { echoTendency } from "./tendencies/echo";
 
 export type Ray = ReturnType<typeof germinate>;
 

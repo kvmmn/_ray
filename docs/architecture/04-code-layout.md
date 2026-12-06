@@ -15,10 +15,10 @@ _ray/
 ├── media/               ویدیو و تصویرهای پروژه (مثل ray-born.mp4)
 ├── .github/workflows/   CI؛ بعداً اجرای روزانه‌ی زندگی
 ├── src/                 پروتوتایپ v0: ری‌ِ تازه‌متولدشده
-│   ├── ray/             بدن، پوسته، کانال، میدان، ضربان، رد، بیان
-│   └── tendencies/      گرایش‌های ذاتی (breath، echo)
+│   └── self/            بدن، پوسته، کانال، میدان، ضربان، رد، بیان، تست‌ها
+│       └── tendencies/  گرایش‌های ذاتی (breath، echo)
 ├── index.html           صفحه‌ی پروتوتایپ
-└── package.json         Vite + TypeScript
+└── package.json         Vite + TypeScript + Vitest
 ```
 
 ## برنامه‌ریزی‌شده (هنوز ساخته نشده)

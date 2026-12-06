@@ -1,5 +1,5 @@
-import { soften } from "../ray/body";
-import type { Tendency } from "../ray/types";
+import { soften } from "../body";
+import type { Tendency } from "../types";
 
 /** First innate tendency — residue of birth, not a law. */
 export function breathTendency(): Tendency {
