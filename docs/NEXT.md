@@ -1,58 +1,58 @@
-# Next task: P4-4 — TypeScript CellGemma client (retry + timeout)
+# Next task: P4-5 — Kaggle alternative (`kaggle kernels push`)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-5**.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-6** (map model output → `GeneShift[]`).
 
-**Phase:** 4, Interaction engines  ·  **Depends on:** P4-3 — done (live Space + timings)  ·  **Size:** one client module + unit tests (mock + optional live)
+**Phase:** 4, Interaction engines  ·  **Depends on:** P4-3/P4-4 (ZeroGPU Space + TS client) — done  ·  **Size:** medium (notebook/kernel + one real push; needs Kawe Kaggle account)
 
 ## Why
 
-P4-3 proved the ZeroGPU Space answers `/respond` in ~15s wall. Ray’s life graph needs a TypeScript `InteractionEngine` that calls that Space with **timeout**, **retry**, and clean errors — without blocking the rest of the system when GPU is down.
+ZeroGPU free quota is ~5 GPU-minutes/day and can be exhausted. Architecture names Kaggle as the fallback when HF Space is down or out of budget (`docs/architecture/05-daily-life.md`). One real `kaggle kernels push` proves the path before wiring it into the daily life graph.
 
-## Context
+## Current state
 
 ```
-Space:  kvmmn/CELLGEMMA_SPACE
-URL:    https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE
-Client (Python timings): tools/call_cellgemma_space.py
-Contract: src/engines/types.ts  (InteractionEngine, GeneShift, Perturbation)
-Mock:     src/engines/mock.ts   (already satisfies the interface)
-Notes:    docs/notes/cellgemma-space.md  (cold≈14.9s, warm≈13.2s)
-Secrets:  HF_TOKEN (+ optional CELLGEMMA_SPACE) — Cursor Runtime secrets
+src/engines/cellgemma.ts     live HF Space client (retry/timeout)
+src/engines/mock.ts          offline engine
+docs/notes/cellgemma-space.md
+Q-01                         answered for ZeroGPU; Kaggle still unproven
 ```
 
-`InteractionEngine.respond(genome, perturbation) → Promise<GeneShift[]>`.
-GeneShift parsing from raw `+/-GENE` text is **P4-6** — for P4-4 either return empty shifts with a typed raw/debug field, or a minimal provisional parser behind a clear TODO; do not invent P4-6 scope.
+No Kaggle kernel or push script exists yet.
+
+## Target state
+
+```
+kaggle/ or notebooks/        kernel that loads CellGemma (or a thin stub if GPU quota blocks full load) and writes ranked +/-GENE
+docs/notes/kaggle-fallback.md  Persian: how to push, auth (KAGGLE_USERNAME / KAGGLE_KEY in secrets only), one successful run log (no secrets)
+optional tools/call_kaggle_kernel.py  or documented CLI steps
+```
 
 ## Steps
 
-1. Add `src/engines/cellgemma.ts` (name may match repo style) implementing `InteractionEngine`:
-   - Read `CELLGEMMA_SPACE` and `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` from env (never hardcode).
-   - Call the Gradio Space `/respond` (HTTP or a small JS Gradio client — prefer whatever is already light; no new paid deps).
-   - **Timeout** (suggest default ~120–180s; configurable).
-   - **Retry** with backoff on transient failures (network / 5xx / Space sleeping); cap retries (e.g. 2–3).
-   - Surface clear errors when secrets/URL missing (fail fast in tests without live env).
-2. Wire export from `src/engines/index.ts`; `kind: "cellgemma"`, `requiresGpu: true`.
-3. Tests:
-   - Unit tests with **mock fetch / mock transport** (retry fires, timeout rejects, happy path returns).
-   - Optional live test gated on env (`CELLGEMMA_SPACE` + `HF_TOKEN`) — skip when unset; never print token.
-4. Short note in `docs/notes/` or a subsection in `cellgemma-space.md`: how the TS client is configured.
-5. Tick **P4-4**, phase 4 → ۴/۷, section 8 line; rewrite this file for **P4-5** (Kaggle alternative).
+1. Confirm Kawe has a Kaggle account and can create an API token (store as Cursor/GitHub secrets — never commit).
+2. Add a minimal kernel (notebook or script) that either:
+   - runs a real CellGemma-style predict on GPU if quota allows, **or**
+   - documents a blocked GPU path and still completes one successful `kaggle kernels push` + status poll with a CPU stub that emits a fake `+/-GENE` line (honest note which path ran).
+3. Persian note: push command, where outputs land, when daily life should fall back to Kaggle vs quiet day (points at P4-7).
+4. Do **not** replace the TS HF client; this is an alternate backend path.
+5. Tick **P4-5**, phase 4 → ۵/۷, section 8; rewrite NEXT for **P4-6**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Live (optional, when secrets present):
-# CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE npm test -- cellgemma
+test -f docs/notes/kaggle-fallback.md
+# Plus evidence of one real `kaggle kernels push` (link or log excerpt without secrets)
 ```
+
+If Kaggle credentials are missing: write the kernel + note, put blocker in DEVELOPMENT.md §7, **do not tick** until one real push exists (same rule as P4-3 deploy).
 
 ## Out of scope
 
-- Full `GeneShift[]` parsing / apply (**P4-6**).
-- Kaggle path (**P4-5**).
-- Daily GPU budget / quiet day (**P4-7**).
+- Wiring Kaggle into `InteractionEngine` production switch (**later / P4-7 quiet day**).
+- Full GeneShift apply (**P4-6**).
 
-## If blocked
+## When done
 
-If Gradio JS client is awkward, raw POST to the Space API with the same inputs as `tools/call_cellgemma_space.py` is fine. Do not paste secrets. Do not tick if retries/timeouts are untested.
+- Tick **P4-5**, update Q table if needed, rewrite this file for **P4-6: parse CellGemma output → GeneShift[] and apply to inner strand**.
