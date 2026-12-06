@@ -21,3 +21,6 @@ engine/bin
 renders
 __pycache__
 *.pyc
+
+# local archive of old material (never synced)
+_archive
