@@ -2,13 +2,13 @@ import { soften } from "../body";
 import type { Tendency } from "../types";
 
 /** First innate tendency — residue of birth, not a law. */
-export function breathTendency(): Tendency {
+export function breathTendency(attachedAt = 0): Tendency {
   let lastNote = 0;
   let lastTouchNote = 0;
 
   return {
     id: "breath",
-    attachedAt: performance.now(),
+    attachedAt,
 
     sense(ctx) {
       for (const s of ctx.stimuli) {

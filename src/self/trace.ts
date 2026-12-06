@@ -2,7 +2,7 @@ import type { TraceEntry } from "./types";
 
 const MAX_TRACE = 48;
 
-export function createTrace() {
+export function createTrace(now: () => number = () => performance.now()) {
   const entries: TraceEntry[] = [];
   const listeners = new Set<(entry: TraceEntry, all: TraceEntry[]) => void>();
 
@@ -11,7 +11,7 @@ export function createTrace() {
       return entries;
     },
     push(note: string, source = "ray"): TraceEntry {
-      const entry: TraceEntry = { at: performance.now(), note, source };
+      const entry: TraceEntry = { at: now(), note, source };
       entries.unshift(entry);
       if (entries.length > MAX_TRACE) entries.length = MAX_TRACE;
       for (const listen of listeners) listen(entry, entries);

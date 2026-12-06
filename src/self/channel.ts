@@ -4,7 +4,7 @@ import type { Stimulus } from "./types";
  * Human channel — the only deliberate interface.
  * Soft signals, not commands. Presence over control.
  */
-export function createChannel() {
+export function createChannel(now: () => number = () => performance.now()) {
   const queue: Stimulus[] = [];
   const listeners = new Set<(stimulus: Stimulus) => void>();
 
@@ -13,7 +13,7 @@ export function createChannel() {
       const stimulus: Stimulus = {
         kind,
         intensity: Math.min(1, Math.max(0, intensity)),
-        at: performance.now(),
+        at: now(),
         payload,
       };
       queue.push(stimulus);

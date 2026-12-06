@@ -4,13 +4,13 @@ import type { Tendency } from "../types";
  * Regenerative seed: under enough curiosity + signal residue,
  * a new tendency may appear — not planned, just grown.
  */
-export function echoTendency(): Tendency {
+export function echoTendency(attachedAt = 0): Tendency {
   let signalCount = 0;
   let spawned = false;
 
   return {
     id: "echo-seed",
-    attachedAt: performance.now(),
+    attachedAt,
 
     sense(ctx) {
       signalCount += ctx.ask("signal").length;
@@ -25,7 +25,7 @@ export function echoTendency(): Tendency {
 
       return {
         id: "echo",
-        attachedAt: performance.now(),
+        attachedAt: ctx.field.time,
         integrate(inner) {
           const pulse = Math.sin(inner.field.time * 2.2) * 0.5 + 0.5;
           inner.body.hue = (inner.body.hue + pulse * 0.15) % 360;

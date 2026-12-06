@@ -2,6 +2,7 @@ import { birthBody } from "./body";
 import { createChannel, type Channel } from "./channel";
 import { advanceField, createField } from "./field";
 import { createMembrane, type Membrane } from "./membrane";
+import { createRng, type Rng, type SeededRng } from "./rng";
 import { breathTendency } from "./tendencies/breath";
 import { echoTendency } from "./tendencies/echo";
 import { createTrace, type Trace } from "./trace";
@@ -14,6 +15,7 @@ export type SelfState = {
   channel: Channel;
   trace: Trace;
   clock: number;
+  rng?: SeededRng;
 };
 
 export type StepResult = {
@@ -26,25 +28,33 @@ const MAX_DT = 0.05;
 export function createSelfState(opts?: {
   width?: number;
   height?: number;
+  seed?: number | string;
 }): SelfState {
   const body = birthBody();
   const field = createField(opts?.width ?? 1, opts?.height ?? 1);
   const membrane = createMembrane();
-  const channel = createChannel();
-  const trace = createTrace();
+  const rng = opts?.seed !== undefined ? createRng(opts.seed) : undefined;
 
-  membrane.attach(breathTendency());
-  membrane.attach(echoTendency());
-  trace.push("Ray germinates", "germ");
+  let state: SelfState;
+  const now = () => state.clock;
+  const channel = createChannel(now);
+  const trace = createTrace(now);
 
-  return {
+  state = {
     body,
     field,
     membrane,
     channel,
     trace,
     clock: 0,
+    ...(rng ? { rng } : {}),
   };
+
+  membrane.attach(breathTendency(state.clock));
+  membrane.attach(echoTendency(state.clock));
+  trace.push("Ray germinates", "germ");
+
+  return state;
 }
 
 /**
@@ -54,7 +64,7 @@ export function createSelfState(opts?: {
 export function step(
   state: SelfState,
   dt: number,
-  rng: () => number = Math.random,
+  rng: Rng = state.rng ?? Math.random,
 ): StepResult {
   const stepDt = Number.isNaN(dt) ? 0 : Math.min(MAX_DT, Math.max(0, dt));
   state.clock += stepDt;
