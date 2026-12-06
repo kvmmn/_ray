@@ -1,7 +1,7 @@
 {
   "id": "REPLACE_KAGGLE_USERNAME/ray-cellgemma-fallback",
   "id_no": null,
-  "title": "Ray CellGemma fallback (P4-5)",
+  "title": "ray-cellgemma-fallback",
   "code_file": "ray_cellgemma_fallback.py",
   "language": "python",
   "kernel_type": "script",

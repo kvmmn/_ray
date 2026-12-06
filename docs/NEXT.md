@@ -19,11 +19,11 @@ Q-09                             Kaggle secrets missing on this Cloud Agent env
 
 ## Remaining steps
 
-1. Kawe: create Kaggle API token; save `KAGGLE_USERNAME` + `KAGGLE_KEY` as Cursor Runtime secrets for this environment (never paste in chat).
-2. New agent run (existing runs may not see new secrets).
-3. `pip install kaggle && python3 tools/push_kaggle_kernel.py`
-4. Poll `kaggle kernels status <user>/ray-cellgemma-fallback`; paste status/link (no keys) into `docs/notes/kaggle-fallback.md`.
-5. Tick **P4-5**, phase 4 → ۵/۷, section 8; rewrite NEXT for **P4-6** (parse → `GeneShift[]`).
+1. Kawe: **re-create** Kaggle API token (`kaggle.json`). Prior secrets were present but API returned **401 Unauthorized** (likely wrong/truncated `key`).
+2. Put only JSON fields into Runtime secrets: `KAGGLE_USERNAME` ← `username`, `KAGGLE_KEY` ← `key` (no whole-file paste).
+3. New agent run (or «انجام شد»), then: `pip install kaggle && python3 tools/push_kaggle_kernel.py`
+4. On success, record status/link in `docs/notes/kaggle-fallback.md` (no secrets).
+5. Tick **P4-5**, phase 4 → ۵/۷, section 8; rewrite NEXT for **P4-6**.
 
 ## Acceptance
 
