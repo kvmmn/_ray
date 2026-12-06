@@ -8,6 +8,12 @@ export {
   rulesFromSurface,
   type BuildMediumRulesOptions,
 } from "./rules";
+export {
+  partitionNiches,
+  type Niche,
+  type NicheMap,
+  type PartitionNichesOptions,
+} from "./niches";
 export type {
   DecodedPng,
   LoadedWorld,
