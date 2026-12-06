@@ -46,3 +46,5 @@ python3 tools/call_cellgemma_space.py   # requires CELLGEMMA_SPACE + HF_TOKEN
 ## If still blocked
 
 Do not tick P4-3. Keep §7 blockers updated; do not invent timings.
+
+**Current blocker (2026-12-06):** Kawe created a new HF token. Agent requested Cursor Secrets for `HF_TOKEN` (required) and optional `CELLGEMMA_SPACE`. Env still has neither. ZeroGPU Space URL still missing. Never paste the token in chat.
