@@ -24,6 +24,11 @@
 6. [ورود دنیای تازه](architecture/06-world-intake.md)
 7. [کیفیت و تست](architecture/07-quality.md)
 
+## توسعه
+
+- [سند توسعه: محصول، فازها، تسک‌ها، روش کار](DEVELOPMENT.md)
+- [کار بعدی، با جزئیات](NEXT.md)
+
 ## مرجع
 
 - [دفتر تصمیم‌ها](decisions.md)
