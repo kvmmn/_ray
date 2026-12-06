@@ -30,3 +30,16 @@ export {
   type GenomeDistanceOptions,
   type StrandDistance,
 } from "./distance";
+export {
+  addMediumMark,
+  applyEndOfTurnMarks,
+  cloneEpigenome,
+  DEFAULT_MARK_WEIGHT,
+  findMark,
+  markAllPrograms,
+  MARK_WEIGHT_MAX,
+  MARK_WEIGHT_MIN,
+  programSensitivity,
+  type AddMediumMarkInput,
+  type EndOfTurnMark,
+} from "./epigenome";
