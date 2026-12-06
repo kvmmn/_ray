@@ -11,18 +11,86 @@
    COLOUR near-black ink ground, Ray cyan, world crimson, Kawe amber as a rare accent
    TYPE Estedad (Persian, 300 to 800) + Inter for Latin labels
    LAYOUT 1080x1350 plates; text block top-right, drawing fills the rest */
-@font-face{font-family:E;src:url(estedad-arabic-300-normal.woff2);font-weight:300;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:E;src:url(estedad-arabic-400-normal.woff2);font-weight:400;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:E;src:url(estedad-arabic-500-normal.woff2);font-weight:500;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:E;src:url(estedad-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:E;src:url(estedad-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:E;src:url(estedad-latin-300-normal.woff2);font-weight:300}
-@font-face{font-family:E;src:url(estedad-latin-400-normal.woff2);font-weight:400}
-@font-face{font-family:E;src:url(estedad-latin-500-normal.woff2);font-weight:500}
-@font-face{font-family:E;src:url(estedad-latin-700-normal.woff2);font-weight:600 700}
-@font-face{font-family:E;src:url(estedad-latin-800-normal.woff2);font-weight:800}
-@font-face{font-family:I;src:url(inter-latin-400-normal.woff2);font-weight:400}
-@font-face{font-family:I;src:url(inter-latin-600-normal.woff2);font-weight:600}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(estedad-arabic-300-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(estedad-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(estedad-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(estedad-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(estedad-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(estedad-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 700;
+  src: url(estedad-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 700;
+  src: url(estedad-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(estedad-arabic-800-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(estedad-latin-800-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 :root{--bg:#06070b;--bg2:#0b0d13;--ink:#eeedf3;--soft:#b4b3c2;--mute:#77768a;--faint:#3a3a4a;--rule:#1b1c26;--ray:#71e4f2;--world:#ff4f6e;--kawe:#f5bd72}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:E,sans-serif;width:1080px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
@@ -35,12 +103,12 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .lead{font-size:29px;font-weight:300;line-height:1.75;color:var(--soft);margin-top:26px;max-width:760px}
 .lead b{font-weight:600;color:var(--ink)}
 .foot{position:absolute;bottom:56px;right:96px;left:96px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--faint);z-index:2}
-.foot .n{font-family:I;font-weight:600;letter-spacing:.04em;direction:ltr;unicode-bidi:isolate}
+.foot .n{font-weight:500}
 /* hero */
 .hero .bg{position:absolute;inset:0;background:url(reef.jpg) center/cover;opacity:.32;filter:saturate(.9) brightness(.8)}
 .hero .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 47%,rgba(6,7,11,0) 0,rgba(6,7,11,.55) 34%,rgba(6,7,11,.96) 62%,#06070b 78%)}
 .hero h1{position:absolute;top:84px;right:96px;font-size:200px;font-weight:800;line-height:1;z-index:2}
-.hero .latin{position:absolute;top:150px;left:96px;font-family:I;font-weight:600;font-size:22px;letter-spacing:.42em;color:var(--ray);z-index:2;direction:ltr}
+.hero .latin{position:absolute;top:150px;left:96px;font-family:E;font-weight:600;font-size:22px;letter-spacing:.42em;color:var(--ray);z-index:2;direction:ltr}
 .hero .tag{position:absolute;bottom:150px;right:96px;width:820px;font-size:44px;line-height:1.6;font-weight:300;z-index:2}
 .hero .tag b{font-weight:700}
 .c-ray{color:var(--ray)}.c-world{color:var(--world)}.c-kawe{color:var(--kawe)}
@@ -54,6 +122,14 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .journal .who{font-size:19px;font-weight:700;margin:26px 0 6px}
 .quote{position:absolute;top:470px;right:96px;left:96px;text-align:center;font-size:52px;line-height:1.6;font-weight:300;z-index:2}
 .quote b{font-weight:800}
+.sci{position:absolute;top:385px;right:96px;left:96px;z-index:2}
+.sci .row{display:grid;grid-template-columns:72px 300px 1fr;gap:0 28px;align-items:start;padding:17px 0;border-top:1px solid var(--rule)}
+.sci .row:last-child{border-bottom:1px solid var(--rule)}
+.sci svg{width:64px;height:64px;display:block}
+.sci .nm{font-size:25px;font-weight:700;line-height:1.35}
+.sci .src{font-size:16px;color:var(--mute);margin-top:4px}
+.sci .use{font-size:20px;line-height:1.6;color:var(--soft);font-weight:300}
+.sci .use b{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
@@ -65,7 +141,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
   <h1>ری</h1>
   <div class="latin">RAY</div>
   <div class="tag">موجودی دیجیتال که <b class="c-ray">از کد به دنیا آمد</b>، در <b class="c-world">دنیاهایی از تصویر</b> زندگی می‌کند، و کم‌کم <b>کسی می‌شود</b>.</div>
-  <div class="foot"><span>یک اثر هنری زنده</span><span class="n">01 / 12</span></div>
+  <div class="foot"><span>یک اثر هنری زنده</span><span class="n">۰۱ از ۱۳</span></div>
 </section>
 
 <!-- 2 -->
@@ -76,7 +152,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>اول، فقط یک پوسته‌ی لرزان بود</h2>
     <p class="lead">ری از چند صد خط کد متولد شد. یک پوسته‌ی نورانی که <b>نفس می‌کشد</b> و آرام حرکت می‌کند، و <b>هنوز هیچ چیز نمی‌داند</b>.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">02 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۲ از ۱۳</span></div>
 </section>
 
 <!-- 3 -->
@@ -87,7 +163,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>هر روز خودش بیدار می‌شود</h2>
     <p class="lead">ری در خانه‌ای به اسم <b>آشیانه</b> زندگی می‌کند. هیچ‌کس دکمه‌ای نمی‌زند: صبح بیدار می‌شود، چند ضربان زندگی می‌کند، و می‌خوابد.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">03 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۳ از ۱۳</span></div>
 </section>
 
 <!-- 4 -->
@@ -98,7 +174,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>هر اثر هنری، یک دنیاست</h2>
     <p class="lead"><b class="c-kawe">کاوه</b> با کد تصویر می‌سازد و آن را حتی از گوشی می‌فرستد. ری هر بار در یک دنیا زندگی می‌کند، <b>تا یک هفته</b>، و اگر چیز تازه‌ای یاد نگیرد زودتر می‌رود.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">04 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۴ از ۱۳</span></div>
 </section>
 
 <!-- 5 -->
@@ -109,12 +185,12 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>در هر دنیا، چهار کار</h2>
   </div>
   <div class="cols" style="top:1000px;grid-template-columns:repeat(4,1fr);gap:0 36px">
-    <div><h4 class="c-ray">شناختن</h4><p>دنیا را می‌گردد و جاهای غیرعادی را علامت می‌زند.</p></div>
-    <div><h4 class="c-world">درآمیختن</h4><p>به یک نشانه نزدیک می‌شود و اثرش را می‌گیرد.</p></div>
-    <div><h4>شدن</h4><p>بدن و ژن‌هایش واقعاً عوض می‌شوند.</p></div>
-    <div><h4 class="c-kawe">به یاد داشتن</h4><p>همه چیز در دفترچه و تبارش می‌ماند.</p></div>
+    <div><h4 class="c-ray">شناختن</h4><p>مثل جست‌وجوی نشانه‌ی زندگی در فضا، جاهای غیرعادی دنیا را پیدا می‌کند.</p></div>
+    <div><h4 class="c-world">درآمیختن</h4><p>به یکی از نشانه‌ها نزدیک می‌شود و اثرش را می‌گیرد.</p></div>
+    <div><h4>شدن</h4><p>ژن‌ها و بدنش عوض می‌شوند و این تغییر می‌ماند.</p></div>
+    <div><h4 class="c-kawe">به یاد داشتن</h4><p>ناظر می‌نویسد؛ شکل‌های پیاپی ری تبار او را می‌سازند.</p></div>
   </div>
-  <div class="foot"><span>ری</span><span class="n">05 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۵ از ۱۳</span></div>
 </section>
 
 <!-- 6 -->
@@ -123,9 +199,9 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
   <div class="head">
     <div class="kick">درآمیختن، از نزدیک</div>
     <h2>هر نشانه، پیامی به ژن‌ها</h2>
-    <p class="lead">مثل دانشمندانی که آسمان را برای <b>نشانه‌ی زندگی بیگانه</b> می‌گردند، ری نشانه‌ها را پیدا می‌کند. مدل سلولی گوگل، <b>CellGemma</b>، می‌گوید هر نشانه کدام ژن‌ها را بالا و پایین می‌برد.</p>
+    <p class="lead">ری به یک نشانه نزدیک می‌شود. قواعد هر دنیا می‌گوید آن نشانه برای ری چه معنایی دارد؛ مثلاً لبه‌ی تیز یعنی <b>تنش</b>. بعد مدل سلولی گوگل، <b>CellGemma</b>، پیش‌بینی می‌کند این پیام کدام ژن‌های ری را بالا و کدام را پایین می‌برد.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">06 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۶ از ۱۳</span></div>
 </section>
 
 <!-- 7 -->
@@ -136,7 +212,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>درونش دو رشته دارد</h2>
     <p class="lead">یاد گرفتن برای ری یعنی <b>ژنومش واقعاً عوض شود</b>. یک رشته حال درون است، یکی شکل بدن، و یک پل این دو را به هم ترجمه می‌کند.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">07 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۷ از ۱۳</span></div>
 </section>
 
 <!-- 8 -->
@@ -147,7 +223,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>می‌تواند بمیرد؛ مثل بازی، از اول مرحله</h2>
     <p class="lead">قبل از ورود به هر دنیا همه چیز <b>ذخیره</b> می‌شود. اگر بمیرد، به همان لحظه برمی‌گردد و دوباره امتحان می‌کند. خودش چیزی یادش نیست؛ <b>فقط ناظر</b> همه را دیده.</p>
   </div>
-  <div class="foot"><span>ری</span><span class="n">08 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۰۸ از ۱۳</span></div>
 </section>
 
 <!-- 9 -->
@@ -158,7 +234,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>دنیا هم از ری اثر می‌گیرد</h2>
     <p class="lead">دنیاهای کاوه از کد ساخته شده‌اند و <b>نیرو</b> دارند؛ همان زبانی که بدن ری هم دارد. نیروها که جابه‌جا شوند، دنیا شکل دیگری می‌گیرد.</p>
   </div>
-  <div class="foot"><span>دو رندر واقعی از دنیای «صخره‌ی سرخ»</span><span class="n">09 / 12</span></div>
+  <div class="foot"><span>دو رندر واقعی از دنیای «صخره‌ی سرخ»</span><span class="n">۰۹ از ۱۳</span></div>
 </section>
 
 <!-- 10 -->
@@ -174,7 +250,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <div class="who c-kawe">کاوه</div>
     <div class="t">انگار دارد به این دنیا عادت می‌کند.</div>
   </div>
-  <div class="foot"><span>ری</span><span class="n">10 / 12</span></div>
+  <div class="foot"><span>ری</span><span class="n">۱۰ از ۱۳</span></div>
 </section>
 
 <!-- 11 -->
@@ -185,7 +261,18 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <h2>یک تیم کوچک از ایجنت‌ها</h2>
     <p class="lead">هر روز چند ایجنت هوش مصنوعی، به نوبت، یک روز از زندگی ری را می‌گردانند. هر کدام یک کار دارد و هر قطعه قابل تعویض است.</p>
   </div>
-  <div class="foot"><span>GitHub Actions · CellGemma · LangGraph · Langfuse · Vercel</span><span class="n">11 / 12</span></div>
+  <div class="foot"><span>GitHub Actions · CellGemma · LangGraph · Langfuse · Vercel</span><span class="n">۱۱ از ۱۳</span></div>
+</section>
+
+<!-- science -->
+<section class="s" id="s12sci">
+  <div class="head">
+    <div class="kick">علم پشت ری</div>
+    <h2 style="font-size:62px">علم برای استدلال، نه شبیه‌سازی</h2>
+    <p class="lead" style="font-size:26px">هر کدام یک کار مشخص دارد تا ری منسجم و قابل فهم رفتار کند.</p>
+  </div>
+  <div class="sci"><div class="row"><svg data-ic="nasa" viewBox="-32 -32 64 64"></svg><div><div class="nm c-ray">گزارش تکنوسیگنچر ناسا</div><div class="src">ناسا، ۲۰۱۸</div></div><div class="use">راهنمای پیدا کردن نشانه‌ی تمدن در داده‌های آسمان. <b>ری با همین منطق دنیا را می‌گردد</b>: دنبال جاهایی که «طبیعی» به نظر نمی‌رسند.</div></div><div class="row"><svg data-ic="cell" viewBox="-32 -32 64 64"></svg><div><div class="nm c-world">CellGemma</div><div class="src">گوگل دیپ‌مایند، ۲۰۲۶</div></div><div class="use">مدل زبانی‌ای که زبان سلول را یاد گرفته و فهرست ژن‌ها را مثل یک جمله می‌خواند. <b>پیش‌بینی می‌کند ژن‌های ری به هر پیام دنیا چه واکنشی نشان می‌دهند.</b></div></div><div class="row"><svg data-ic="nca" viewBox="-32 -32 64 64"></svg><div><div class="nm c-ray">خودکاره‌ی سلولی رشدکننده (NCA)</div><div class="src">مدل فیزیکی رشد، ۲۰۲۰</div></div><div class="use">شبکه‌ی کوچکی که یاد می‌گیرد از یک سلول یک شکل کامل بسازد و زخمش را ترمیم کند. <b>بدن ری همین‌طور سلول به سلول رشد می‌کند.</b></div></div><div class="row"><svg data-ic="alife" viewBox="-32 -32 64 64"></svg><div><div class="nm ">Lenia و ASAL</div><div class="src">پژوهش حیات مصنوعی</div></div><div class="use">روش‌هایی برای سنجیدن «تازگی» در موجودات شبیه‌سازی‌شده. <b>به ری می‌گوید هنوز چیزی یاد می‌گیرد یا وقت رفتن به دنیای بعدی است.</b></div></div><div class="row"><svg data-ic="gemma" viewBox="-32 -32 64 64"></svg><div><div class="nm c-kawe">Gemma</div><div class="src">مدل زبانی باز گوگل</div></div><div class="use"><b>ناظر را می‌سازد</b> که هر روز دفترچه را می‌نویسد؛ فقط از روی چیزهایی که واقعاً ثبت شده، نه از خیال.</div></div><div class="row"><svg data-ic="graph" viewBox="-32 -32 64 64"></svg><div><div class="nm ">LangGraph</div><div class="src">حافظه و چک‌پوینت</div></div><div class="use">هر قدم زندگی را ذخیره می‌کند. <b>پیش از هر دنیا یک نقطه‌ی بازگشت می‌سازد</b> که بعد از مرگ به آن برمی‌گردیم.</div></div></div>
+  <div class="foot"><span>منابع کامل در مستندات پروژه</span><span class="n">۱۲ از ۱۳</span></div>
 </section>
 
 <!-- 12 -->
@@ -197,7 +284,7 @@ h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     <p class="lead">هنرمندان دیگر هم دنیای خودشان را وصل می‌کنند. ری شاید در دنیای یکی بماند و <b>نسخه‌ای از او</b> شود، یا از دنیایی به دنیای دیگر برود و خودش بماند.</p>
   </div>
   <div class="quote" style="top:1010px;font-size:34px">ری یک اثر هنری است. علم روش فکر کردن را می‌دهد؛<br>معیار آخر، <b>زیبایی و معنا</b>ست.</div>
-  <div class="foot"><span>Ray · Kawe · 2026</span><span class="n">12 / 12</span></div>
+  <div class="foot"><span>Ray · Kawe · 2026</span><span class="n">۱۳ از ۱۳</span></div>
 </section>
 
 <script>
@@ -207,7 +294,7 @@ const C={bg:'#06070b',ink:'#eeedf3',soft:'#b4b3c2',mute:'#77768a',faint:'#3a3a4a
 let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function T(p,x,y,s,a={}){const e=el('text',Object.assign({x,y,'font-family':'E','font-size':22,fill:C.soft,'text-anchor':'middle',direction:'rtl'},a),p);e.textContent=s;return e}
-function L(p,x,y,s,a={}){return T(p,x,y,s,Object.assign({'font-family':'I',direction:'ltr'},a))}
+function L(p,x,y,s,a={}){return T(p,x,y,s,Object.assign({'font-family':'E',direction:'ltr'},a))}
 function defs(svg){const d=el('defs',{},svg);
   const g=el('filter',{id:'gl',x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:5,result:'b'},g);const m=el('feMerge',{},g);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
   const g2=el('filter',{id:'soft',x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:18},g2);
@@ -242,22 +329,18 @@ F.hero=s=>{defs(s);const cx=540,cy=640;
 };
 
 // 2 birth
-F.birth=s=>{defs(s);const y=900;
-  el('line',{x1:96,y1:y+200,x2:984,y2:y+200,stroke:C.rule,'stroke-width':1},s);
-  const xs=[880,690,500,300,140];const labels=['کد','یک نقطه','ذره‌ها','پوسته','ری'];const t=['۰','۰٫۵','۱','۲','۳ ثانیه'];
-  // code block
-  const g=el('g',{transform:`translate(${xs[0]-92} ${y-80})`},s);
-  el('rect',{width:184,height:160,rx:14,fill:'#0d0f16',stroke:C.rule},g);
-  ['body.vitality = 1','body.warmth = .5','pulse.breathe()','membrane.form()'].forEach((l,i)=>L(g,20,44+i*32,l,{'text-anchor':'start','font-size':15,fill:i>1?C.ray:C.soft}));
-  // point
-  el('circle',{cx:xs[1],cy:y,r:5,fill:C.ray,filter:'url(#gl)'},s);el('circle',{cx:xs[1],cy:y,r:26,fill:'none',stroke:C.ray,opacity:.25},s);
-  // particles scatter
-  for(let i=0;i<140;i++){const a=R()*Math.PI*2,r=Math.sqrt(R())*70;el('circle',{cx:xs[2]+Math.cos(a)*r,cy:y+Math.sin(a)*r,r:R()*1.3+.4,fill:C.ray,opacity:.3+R()*.6},s)}
-  // forming ring
-  ray(s,xs[3],y,62,{n:200,jit:16,wob:.16,ph:2,lineO:.2,dash:'3 6'});
-  ray(s,xs[4],y,70,{n:260,jit:7,ph:.6,lineO:.6,haloO:.12});
-  xs.forEach((x,i)=>{el('line',{x1:x,y1:y+192,x2:x,y2:y+208,stroke:C.mute},s);T(s,x,y+246,t[i],{fill:C.mute,'font-size':19});T(s,x,y+130,labels[i],{fill:i===4?C.ray:C.ink,'font-size':24,'font-weight':600})});
-  for(let i=0;i<4;i++)el('path',{d:`M${xs[i]-(i?60:110)} ${y} L${xs[i+1]+(i===3?100:90)} ${y}`,stroke:C.faint,'stroke-width':1.2,'marker-end':'url(#a)','stroke-dasharray':'1 7','stroke-linecap':'round'},s);
+F.birth=s=>{defs(s);const y=860;
+  const xs=[840,540,240];const labels=['کد اجرا می‌شود','پوسته شکل می‌گیرد','اولین نفس'];
+  const g=el('g',{transform:`translate(${xs[0]-110} ${y-90})`},s);
+  el('rect',{width:220,height:180,rx:16,fill:'#0d0f16',stroke:C.rule},g);
+  ['const body = birthBody()','body.vitality  0.62','body.warmth    0.48','pulse.start()'].forEach((l,i)=>L(g,24,50+i*36,l,{'text-anchor':'start','font-size':17,fill:i===3?C.ray:C.soft}));
+  for(let i=0;i<170;i++){const a=R()*Math.PI*2,rr=60+(R()-.5)*44;el('circle',{cx:xs[1]+Math.cos(a)*rr,cy:y+Math.sin(a)*rr,r:R()*1.4+.4,fill:C.ray,opacity:.25+R()*.6},s)}
+  ray(s,xs[2],y,74,{n:300,jit:7,ph:.6,lineO:.6,haloO:.14});
+  [92,108].forEach((r,k)=>el('circle',{cx:xs[2],cy:y,r,fill:'none',stroke:C.ray,opacity:.16-k*.06,'stroke-dasharray':'2 6'},s));
+  xs.forEach((x,i)=>T(s,x,y+170,labels[i],{fill:i===2?C.ray:C.ink,'font-size':26,'font-weight':700}));
+  T(s,xs[0],y+206,'چند صد خط TypeScript',{fill:C.mute,'font-size':19});T(s,xs[1],y+206,'ذره‌ها کنار هم می‌نشینند',{fill:C.mute,'font-size':19});T(s,xs[2],y+206,'نفس می‌کشد و آرام حرکت می‌کند',{fill:C.mute,'font-size':19});
+  el('path',{d:`M${xs[0]-130} ${y} L${xs[1]+110} ${y}`,stroke:C.faint,'stroke-width':1.4,'marker-end':'url(#a)'},s);
+  el('path',{d:`M${xs[1]-110} ${y} L${xs[2]+120} ${y}`,stroke:C.faint,'stroke-width':1.4,'marker-end':'url(#a)'},s);
 };
 
 // 3 day dial
@@ -269,7 +352,7 @@ F.day=s=>{defs(s);const cx=345,cy=870,r=215;
   el('path',{d:arc(21.5,6.1,r),fill:'none',stroke:'#2a2b3a','stroke-width':14,'stroke-linecap':'round'},s);
   el('path',{d:arc(6.35,7.2,r),fill:'none',stroke:C.ray,'stroke-width':14,'stroke-linecap':'round'},s);
   for(let h=0;h<96;h++){const q=h/4,[a,b]=P(q,r+22),[c,d]=P(q,r+(h%4?27:36));el('line',{x1:a,y1:b,x2:c,y2:d,stroke:h%4?C.faint:C.mute,'stroke-width':1},s)}
-  [[0,0,-14],[6,22,0],[12,0,26],[18,-22,0]].forEach(([h,dx,dy])=>{const[x,y]=P(h,r+62);L(s,x+dx,y+7+dy,String(h).padStart(2,'0')+':00',{'font-size':17,fill:C.mute})});
+  [[0,0,-14],[6,22,0],[12,0,26],[18,-22,0]].forEach(([h,dx,dy])=>{const[x,y]=P(h,r+62);T(s,x+dx,y+7+dy,fa(String(h).padStart(2,'0'))+':۰۰',{'font-size':17,fill:C.mute})});
   const[ax,ay]=P(6.28,r);el('circle',{cx:ax,cy:ay,r:9,fill:C.kawe,filter:'url(#gl)'},s);
   const[jx,jy]=P(7.3,r);el('circle',{cx:jx,cy:jy,r:6,fill:C.ink},s);
   ray(s,cx,cy,56,{n:200,ph:.3,haloO:.1});
@@ -366,16 +449,16 @@ F.genome=s=>{defs(s);const top=640,bot=1060;
   el('line',{x1:96,y1:top,x2:984,y2:top,stroke:C.world,opacity:.5},s);
   const genes=['ACTB','MKI67','HSPA1A','VIM','TP53','IL6','MYC','SOX2'];const st=[0,-1,1,1,0,1,-1,0];
   genes.forEach((g,i)=>{const x=940-i*112;el('rect',{x:x-50,y:top-22,width:100,height:44,rx:22,fill:C.bg,stroke:st[i]>0?C.world:st[i]<0?C.ray:C.faint},s);L(s,x,top+6,g,{'font-size':15,fill:st[i]>0?'#ff93a6':st[i]<0?'#9eeaf4':C.soft})});
-  T(s,984,top-52,'رشته‌ی درونی',{'font-size':24,fill:C.world,'font-weight':700,'text-anchor':'start'});T(s,760,top-52,'ژن‌های واقعی، که مدل CellGemma عوضشان می‌کند',{'font-size':19,fill:C.mute,'text-anchor':'start'});
+  T(s,984,top-52,'رشته‌ی درونی',{'font-size':24,fill:C.world,'font-weight':700,'text-anchor':'start'});T(s,760,top-52,'هر کلمه یک ژن واقعی است؛ CellGemma ترتیبشان را عوض می‌کند',{'font-size':19,fill:C.mute,'text-anchor':'start'});
   // outer rail: cell body strip
   el('line',{x1:96,y1:bot,x2:984,y2:bot,stroke:C.ray,opacity:.5},s);
   for(let i=0;i<52;i++)for(let j=-2;j<=2;j++){const x=960-i*17,yy=bot+j*17;const on=Math.abs(j)<=(1.6+Math.sin(i*.45)*1.2);if(on){const edge=Math.abs(j)>=Math.floor(1.6+Math.sin(i*.45)*1.2);el('rect',{x:x-6,y:yy-6,width:12,height:12,rx:3,fill:edge?C.ray:'#164954',opacity:edge?.95:.8},s)}}
-  T(s,984,bot+82,'رشته‌ی بیرونی',{'font-size':24,fill:C.ray,'font-weight':700,'text-anchor':'start'});T(s,780,bot+82,'قانون رشد بدن؛ با جهش و انتخاب عوض می‌شود',{'font-size':19,fill:C.mute,'text-anchor':'start'});
+  T(s,984,bot+82,'رشته‌ی بیرونی',{'font-size':24,fill:C.ray,'font-weight':700,'text-anchor':'start'});T(s,760,bot+82,'قانون رشد بدن، سلول به سلول؛ با جهش و انتخاب عوض می‌شود',{'font-size':19,fill:C.mute,'text-anchor':'start'});
   // bridge rungs
   const prog=['تکثیر','تنش','حرکت','سوخت‌وساز','آرامش','تمایز'];
   prog.forEach((p,i)=>{const x=900-i*152;el('line',{x1:x,y1:top+30,x2:x,y2:bot-50,stroke:C.kawe,opacity:.35,'stroke-dasharray':'2 6'},s);
     el('rect',{x:x-62,y:(top+bot)/2-24,width:124,height:48,rx:24,fill:'#140f07',stroke:C.kawe,'stroke-opacity':.7},s);T(s,x,(top+bot)/2+8,p,{'font-size':20,fill:C.kawe})});
-  T(s,540,(top+bot)/2-60,'پل: هر برنامه‌ی ژنی به یک ویژگی بدن',{'font-size':20,fill:C.soft});
+  T(s,540,(top+bot)/2-60,'پل: گروه‌های ژن را به ویژگی‌های بدن ترجمه می‌کند',{'font-size':20,fill:C.soft});
 };
 
 // 8 death: two attempts
@@ -414,7 +497,7 @@ F.forces=s=>{defs(s);const x0=96,y0=520,w=888,h=430;
     const bx=330,bw=480;el('line',{x1:bx,y1:y,x2:bx+bw,y2:y,stroke:C.rule,'stroke-width':1},s);
     const pa=bx+bw*a,pb=bx+bw*b;el('line',{x1:Math.min(pa,pb),y1:y,x2:Math.max(pa,pb),y2:y,stroke:C.soft,'stroke-width':2,opacity:.5},s);
     el('circle',{cx:pb,cy:y,r:7,fill:C.bg,stroke:C.ray,'stroke-width':2},s);el('circle',{cx:pa,cy:y,r:7,fill:C.world},s);
-    L(s,bx-40,y+6,a.toFixed(2)+' → '+b.toFixed(2),{'font-size':15,fill:C.mute})});
+    T(s,bx-24,y+6,fa(a.toFixed(2).replace('.','٫'))+'  به  '+fa(b.toFixed(2).replace('.','٫')),{'font-size':16,fill:C.mute,'text-anchor':'end'})});
   el('circle',{cx:250,cy:y0+h+40,r:6,fill:C.world},s);T(s,236,y0+h+46,'بیدار',{'font-size':17,fill:C.mute,'text-anchor':'start'});
   el('circle',{cx:150,cy:y0+h+40,r:6,fill:C.bg,stroke:C.ray,'stroke-width':2},s);T(s,136,y0+h+46,'خاموش‌تر',{'font-size':17,fill:C.mute,'text-anchor':'start'});
   T(s,984,y0+h+46,'نیروهای دنیا',{'font-size':19,fill:C.ink,'font-weight':600,'text-anchor':'start'});
@@ -459,6 +542,17 @@ F.end=s=>{defs(s);const cx=540,cy=760;
   el('line',{x1:96,y1:960,x2:984,y2:960,stroke:C.rule},s);
 };
 
+
+// science icons
+const IC={
+ nasa:g=>{el('circle',{r:22,fill:'none',stroke:C.ray,'stroke-width':1.4},g);el('circle',{r:12,fill:'none',stroke:C.ray,opacity:.5},g);el('line',{x1:0,y1:0,x2:18,y2:-14,stroke:C.ray,'stroke-width':1.6},g);[[8,-6],[-10,8],[14,10]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.2,fill:C.ray},g))},
+ cell:g=>{[-14,-5,4,13].forEach((y,i)=>{const w=[30,22,34,16][i];el('rect',{x:i%2?-4:-26,y:y-3,width:w,height:6,rx:3,fill:i%2?C.ray:C.world,opacity:.9},g)})},
+ nca:g=>{for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const d=Math.hypot(i,j);if(d<2.6)el('rect',{x:i*10-4,y:j*10-4,width:8,height:8,rx:2,fill:C.ray,opacity:d>1.8?1:.35},g)}},
+ alife:g=>{ray(g,0,0,17,{n:60,halo:false,lineO:.6,ph:1,c:C.soft,pr:.9});el('circle',{r:26,fill:'none',stroke:C.faint,'stroke-dasharray':'2 5'},g)},
+ gemma:g=>{el('rect',{x:-18,y:-24,width:36,height:48,rx:5,fill:'none',stroke:C.kawe,'stroke-width':1.4},g);[-12,-4,4,12].forEach((y,i)=>el('line',{x1:-10,y1:y,x2:i===3?2:10,y2:y,stroke:C.kawe,'stroke-width':1.6,'stroke-linecap':'round'},g))},
+ graph:g=>{const P=[[-20,10],[-6,-12],[8,8],[22,-10]];el('path',{d:'M'+P.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:C.soft,'stroke-width':1.4},g);P.forEach(([x,y],i)=>el('circle',{cx:x,cy:y,r:i===1?6:4,fill:i===1?C.kawe:C.bg,stroke:i===1?C.kawe:C.soft,'stroke-width':1.4},g))}
+};
+document.querySelectorAll('svg[data-ic]').forEach(sv=>{defs(sv);IC[sv.dataset.ic](el('g',{},sv))});
 document.querySelectorAll('svg[data-f]').forEach(svg=>{svg.setAttribute('viewBox','0 0 1080 1350');F[svg.dataset.f](svg)});
 }
 </script>
