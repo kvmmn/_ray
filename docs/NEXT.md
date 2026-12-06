@@ -1,64 +1,80 @@
-# Next task: P1-1 — move Ray into `src/self/` and add unit tests
+# Next task: P1-2 — pure `step(state, dt, rng)` without `window` or `canvas`
 
-> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for **P1-2** (see `docs/DEVELOPMENT.md` section 4, phase 1).
+> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for **P1-3** (see `docs/DEVELOPMENT.md` section 4, phase 1).
 
-**Phase:** 1, Ray itself  ·  **Depends on:** phase 0 (done)  ·  **Size:** small, about one hour
+**Phase:** 1, Ray itself  ·  **Depends on:** P1-1 (done)  ·  **Size:** small–medium, about 1–2 hours
 
 ## Why
 
-Every later phase (genome, life graph, daily runs) needs Ray's living code in one clear place and a test runner. This task changes no behaviour. It only moves files and adds Vitest so the next tasks can be test-first.
+Ray will run daily inside GitHub Actions on Node without a browser. Right now, the simulation tick lives inside `src/self/pulse.ts`'s `requestAnimationFrame` callback and is wired up only inside `germinate(canvas)` in `src/self/germ.ts`. Separating a pure `step(state, dt, rng)` function from rendering lets Ray live in Node, enables deterministic replay (P1-3), serialization (P1-4), and headless snapshots (P1-5), while keeping the browser prototype behaving identically.
 
 ## Current state
 
 ```
-src/main.ts              browser entry: canvas, form, trace list; imports ./ray/germ
-src/styles.css
-src/vite-env.d.ts
-src/ray/                 body.ts channel.ts express.ts field.ts germ.ts membrane.ts pulse.ts trace.ts types.ts
-src/tendencies/          breath.ts echo.ts   (import from ../ray/...)
+src/self/
+  body.ts                 birthBody(), soften() — pure, no DOM
+  body.test.ts            Vitest unit tests for body.ts
+  channel.ts              createChannel() — uses performance.now()
+  express.ts              createExpression(canvas, membrane) — uses HTMLCanvasElement, CanvasRenderingContext2D, window
+  field.ts                createField(), resizeField(), advanceField() — pure, no DOM
+  germ.ts                 germinate(canvas) — mixes state setup, canvas/window listeners, and pulse start
+  membrane.ts             createMembrane() — pure, express() takes CanvasRenderingContext2D only when called
+  pulse.ts                createPulse(...) — runs advanceField, body.age += dt, channel.drain(), membrane.pulse(ctx), onFrame inside requestAnimationFrame
+  trace.ts                createTrace() — uses performance.now()
+  types.ts                Stimulus, TraceEntry, Body, Field, PulseContext, Tendency
+  tendencies/breath.ts    sense() + integrate() — pure math, uses performance.now() for attachedAt
+  tendencies/echo.ts      sense() + regenerate() — spawns "echo" with integrate() + express(CanvasRenderingContext2D), uses performance.now()
 ```
 
 ## Target state
 
 ```
-src/main.ts              imports ./self/germ (only the path changes)
-src/self/                body.ts channel.ts express.ts field.ts germ.ts membrane.ts pulse.ts trace.ts types.ts
-src/self/tendencies/     breath.ts echo.ts   (import from ../body, ../types)
-src/self/body.test.ts    first unit tests
-vitest.config.ts         (optional; defaults are fine if not needed)
+src/self/
+  step.ts                 createSelfState(), step(state, dt, rng) — pure simulation tick, zero window/document/canvas/rAF usage
+  step.test.ts            Vitest tests running in Node (no DOM) proving headless stepping works
+  types.ts                PulseContext includes rng: () => number (Body contract unchanged!)
+  pulse.ts                browser rAF loop delegates each tick to step(...) before calling onFrame(...)
+  germ.ts                 uses createSelfState() + createPulse() + createExpression(); browser behaviour unchanged
 ```
 
 ## Steps
 
-1. `git mv src/ray src/self` and `git mv src/tendencies src/self/tendencies`.
-2. Fix imports:
-   - `src/main.ts`: `./ray/germ` → `./self/germ`
-   - `src/self/germ.ts`: `../tendencies/breath` → `./tendencies/breath`, same for `echo`
-   - `src/self/tendencies/*.ts`: `../ray/body` → `../body`, `../ray/types` → `../types`
-3. Add Vitest: `npm install -D vitest`, and in `package.json` scripts add `"test": "vitest run"`.
-4. Write `src/self/body.test.ts` with at least:
-   - `birthBody()` returns every numeric field finite, `vitality`, `warmth`, `tension`, `curiosity`, `coherence` within `[0, 1]`, and `form` has 12 entries.
-   - `soften(value, min = 0, max = 1)` (a clamp, used by `tendencies/breath.ts`) returns `value` inside the range and the nearest bound outside it, including custom bounds.
-   Read `src/self/body.ts` first; test the functions as they are, do not change them.
-5. Add a test step to `.github/workflows/ci.yml` in the `prototype` job, after `npm ci`: `- run: npm test`.
-6. Update docs that mention the old paths: `docs/prototype-v0.md`, `docs/architecture/04-code-layout.md` ("now" tree), `AGENTS.md` layout comment.
+1. Add `rng: () => number` to `PulseContext` in `src/self/types.ts` (keep `Body` and every other contract in `docs/DEVELOPMENT.md` section 2.1 untouched).
+2. Create `src/self/step.ts` with:
+   - `SelfState` type holding `body`, `field`, `membrane`, `channel`, `trace`, and `clock` (total elapsed simulation time in seconds).
+   - `createSelfState(opts?: { width?: number; height?: number }): SelfState` that initializes `birthBody()`, `createField(width, height)`, `createMembrane()`, `createChannel()`, `createTrace()`, attaches `breathTendency()` and `echoTendency()`, pushes the `"Ray germinates"` trace, and sets `clock = 0`.
+   - `step(state: SelfState, dt: number, rng: () => number = Math.random): { dt: number; stimuli: Stimulus[] }` that:
+     - clamps `dt` safely (same upper cap `Math.min(0.05, Math.max(0, dt))` as `pulse.ts`),
+     - advances `state.clock += stepDt`, `advanceField(state.field, stepDt)`, and `state.body.age += stepDt`,
+     - drains `const stimuli = state.channel.drain()`,
+     - calls `state.membrane.pulse({ dt: stepDt, body: state.body, field: state.field, stimuli, rng, trace: ..., ask: ... })`,
+     - never touches `window`, `document`, `requestAnimationFrame`, or `canvas`.
+3. Update `src/self/pulse.ts` so `tick` delegates the simulation update to `step(...)` (accepting `rng?: () => number`, defaulting to `Math.random`) and then invokes `opts.onFrame(...)`.
+4. Update `src/self/germ.ts` to build its living state via `createSelfState(...)` and pass it into `createPulse(...)`, keeping the returned `Ray` API and browser behaviour identical.
+5. Write `src/self/step.test.ts` running in Node (Vitest's default `node` environment, verifying `typeof window === "undefined"`):
+   - Runs `step(state, 1 / 60, rng)` for e.g. 120 steps without errors; verifies `body.age`, `field.time`, and `state.clock` advance by expected amounts.
+   - Verifies all numeric `Body` fields remain finite and `vitality`, `warmth`, `tension`, `curiosity`, `coherence` remain within `[0, 1]`.
+   - Sends `"touch"` and `"signal"` stimuli via `state.channel.send(...)` and verifies `step` drains them, updates `body` (e.g., `warmth` / `tension` / `hue` change), records trace entries, and can grow the `"echo"` tendency once curiosity and signal count thresholds are reached.
+   - Verifies `rng` passed to `step` is forwarded to tendencies via `PulseContext.rng`.
 
 ## Acceptance (all must pass)
 
 ```bash
+npm test           # body.test.ts + step.test.ts pass in Node without DOM
 npm run build      # no type errors
-npm test           # new tests pass
-npm run dev        # open the page: Ray looks and behaves exactly as before (breathing ring, trace list, typing a signal works)
-grep -rn "src/ray\|/tendencies/" docs src --include=*.md --include=*.ts | grep -v "self/tendencies"   # no stale paths
+npm run dev        # open the page: Ray breathes, responds to touch/signal, and traces identically to before
 ```
 
 CI on the pull request must be green (prototype build + tests, golden render).
 
 ## Out of scope
 
-No behaviour change, no new features, no refactor of logic. Headless stepping is P1-2.
+- Seeded PRNG implementation and determinism test (that is **P1-3**).
+- JSON `serialize` / `deserialize` of state and tendency internal closures (that is **P1-4**).
+- Headless PNG rendering of Ray (that is **P1-5**).
+- Changing the `Body` type contract in `docs/DEVELOPMENT.md` section 2.1.
 
 ## When done
 
-- Tick **P1-1** in `docs/DEVELOPMENT.md`, set phase 1 progress to 1/7, add a line to section 8.
-- Rewrite this file for **P1-2: pure `step(state, dt, rng)` without `window` or `canvas`**, with the same sections: why, current state, target state, steps, acceptance, out of scope, when done.
+- Tick **P1-2** in `docs/DEVELOPMENT.md`, set phase 1 progress to 2/7, add a line to section 8.
+- Rewrite this file for **P1-3: seeded RNG for reproducible runs**, with the same sections: why, current state, target state, steps, acceptance, out of scope, when done.

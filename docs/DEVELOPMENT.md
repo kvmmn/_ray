@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| وضعیت کلی | فاز ۰ تمام شد. **فاز بعدی: ۱، خودِ ری** |
+| وضعیت کلی | فاز ۱ (خودِ ری) در جریان است (۱/۷) |
 | آخرین به‌روزرسانی | ۲۰۲۶-۱۲-۰۶ |
 | مالک محصول | کاوه |
 | شاخه‌ی اصلی | `main`؛ هر کار در شاخه‌ی خودش و با PR |
@@ -188,7 +188,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 | فاز | وضعیت | پیشرفت |
 | --- | --- | --- |
 | ۰ پایه | ✅ تمام | ۹/۹ |
-| ۱ خودِ ری | ⏳ بعدی | ۰/۷ |
+| ۱ خودِ ری | ⏳ در جریان | ۱/۷ |
 | ۲ ژنوم | ⬜ | ۰/۸ |
 | ۳ دنیا و پیمایش | ⬜ | ۰/۶ |
 | ۴ موتورهای تعامل | ⬜ | ۰/۷ |
@@ -215,8 +215,8 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 
 هدف: ری‌ِ امروز، همان رفتار، اما بدون مرورگر، قطعی و قابل ذخیره. پایه‌ی همه‌ی فازهای بعد.
 
-- [ ] **P1-1** جابه‌جایی کد به `src/self/` بدون تغییر رفتار، و راه‌اندازی Vitest (`npm test`) در CI. *قبول:* `npm run dev` همان ری را نشان می‌دهد؛ `npm test` و CI سبز. جزئیات کامل: [`NEXT.md`](NEXT.md).
-- [ ] **P1-2** جدا کردن شبیه‌سازی از رندر: `step(state, dt, rng)` خالص، بدون `window` و `canvas`. *قبول:* در Node اجرا می‌شود.
+- [x] **P1-1** جابه‌جایی کد به `src/self/` بدون تغییر رفتار، و راه‌اندازی Vitest (`npm test`) در CI. *قبول:* `npm run dev` همان ری را نشان می‌دهد؛ `npm test` و CI سبز.
+- [ ] **P1-2** جدا کردن شبیه‌سازی از رندر: `step(state, dt, rng)` خالص، بدون `window` و `canvas`. *قبول:* در Node اجرا می‌شود. جزئیات کامل: [`NEXT.md`](NEXT.md).
 - [ ] **P1-3** تصادف قابل تکرار (seeded RNG). *قبول:* دو اجرا با یک seed، حالت یکسان.
 - [ ] **P1-4** ذخیره و بازیابی حالت (`serialize` / `deserialize` به JSON). *قبول:* ذخیره، بازیابی، ادامه = اجرای بی‌وقفه.
 - [ ] **P1-5** رندر بی‌سر (headless) یک فریم ری به PNG. *قبول:* `npm run snapshot` یک PNG می‌سازد.
@@ -323,6 +323,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 # prototype (TypeScript)
 npm install
 npm run dev            # live prototype in the browser
+npm test               # unit tests (Vitest, CI runs this)
 npm run build          # type check + build (CI runs this)
 
 # world engine (C++ / Python)
@@ -390,5 +391,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | تاریخ | چه کسی / ابزار | چه شد | قدم بعدی |
 | --- | --- | --- | --- |
 | ۲۰۲۶-۱۲-۰۶ | Claude (پروژه‌ی ری) | فاز ۰: مستندات، موتور دنیا، CI، پوستر، این سند | P1-1 |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | P1-1: جابه‌جایی کد به `src/self/`، افزودن Vitest و تست‌های `body.ts`، افزودن `npm test` به CI | P1-2 |
 
 </div>

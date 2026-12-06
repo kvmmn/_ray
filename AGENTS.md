@@ -39,19 +39,19 @@ Ray is a digital creature born from code. Every day it wakes up by itself, lives
 ```bash
 npm install
 npm run build                 # type check + build
-npm test                      # unit tests (added in task P1-1)
+npm test                      # unit tests (Vitest)
 pip install -r requirements.txt
 make -C engine
 python3 tools/check_golden.py # golden render test
 ```
 
-CI (`.github/workflows/ci.yml`) runs the build and the golden render test on every pull request.
+CI (`.github/workflows/ci.yml`) runs the build, unit tests and the golden render test on every pull request.
 
 ## Layout
 
 ```
 docs/        concept, architecture, DEVELOPMENT.md (plan + tasks), NEXT.md (next task)
-src/         TypeScript: Ray itself (prototype v0, moving to src/self/ in P1-1)
+src/         TypeScript: Ray itself (src/self/)
 engine/      C++20 SDF world renderer
 manifest/    Python semantic layer for worlds (forces, archetypes, seams)
 tools/       render, compare, golden test

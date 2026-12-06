@@ -1,4 +1,4 @@
-import type { Tendency } from "../ray/types";
+import type { Tendency } from "../types";
 
 /**
  * Regenerative seed: under enough curiosity + signal residue,
