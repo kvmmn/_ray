@@ -1,0 +1,12 @@
+{
+  "id": "crimson-reef",
+  "title": "Crimson Reef — The Tectonic Bloom",
+  "artist": "Kawe",
+  "kind": "model",
+  "addedAt": "2026-11-19",
+  "status": "queued",
+  "rules": {
+    "auto": true,
+    "overrides": {}
+  }
+}

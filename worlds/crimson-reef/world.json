@@ -1,0 +1,1946 @@
+{
+  "name": "crimson-reef",
+  "version": "3.0.0",
+  "width": 1024,
+  "height": 571,
+  "seed": 42,
+  "_manifest": {
+    "title": "Crimson Reef \u2014 The Tectonic Bloom",
+    "concept": {
+      "essence": "An abyssal mineral-botanical canyon where stratified obsidian-plum monuments of deep time fracture under the silent eruption of radial fluted crimson blooms.",
+      "polarity": "Tectonic Permanence (citadel strata & slate ruins) vs. Bioluminescent Emergence (radial fluted blooms & ember cores).",
+      "lightMythos": "Oblique upper-left rose dawn grazing ancient cornices and outer petal crowns, balanced by deep twilight-indigo cavern fill and ruby internal subsurface glow.",
+      "spatialNarrative": "Foreground stepped slate terraces and a sovereign crimson blossom open across a dark indigo sentinel ridge toward a colossal right-hand floral amphitheater, counterbalanced on the left by a fractured ziggurat bastion and a pale pink crest rising beyond its shadow."
+    },
+    "baselineForces": {
+      "vitality": 0.72,
+      "warmth": 0.64,
+      "tension": 0.76,
+      "erosion": 0.68,
+      "coherence": 0.78
+    },
+    "activeForces": {
+      "vitality": 0.72,
+      "warmth": 0.64,
+      "tension": 0.76,
+      "erosion": 0.68,
+      "coherence": 0.78
+    },
+    "seams": {
+      "west": {
+        "edge": "west",
+        "elevation": 0.34,
+        "dominantArchetype": "citadel_bastion",
+        "paletteAnchor": "basalt_plum_lit",
+        "atmosphereTone": "#1b0d29",
+        "continuityTags": [
+          "terraced_strata",
+          "basalt_columns",
+          "violet_midground_flora"
+        ],
+        "notes": "Continues westward as ascending stratified basalt cliffs overlooking plum-violet coral ledges."
+      },
+      "east": {
+        "edge": "east",
+        "elevation": 0.48,
+        "dominantArchetype": "sovereign_bloom",
+        "paletteAnchor": "hero_crimson_rose",
+        "atmosphereTone": "#140921",
+        "continuityTags": [
+          "colossal_radial_flora",
+          "slate_voxel_terraces",
+          "indigo_sentinels"
+        ],
+        "notes": "Continues eastward through giant overlapping rose-crimson fans above rising stepped twilight-slate terraces."
+      },
+      "horizon": {
+        "edge": "horizon",
+        "elevation": 0.16,
+        "dominantArchetype": "cavern_canopy",
+        "paletteAnchor": "basalt_plum_dark",
+        "atmosphereTone": "#12081f",
+        "continuityTags": [
+          "cavern_overhang",
+          "smoky_slate_halos",
+          "deep_canyon_rift"
+        ],
+        "notes": "Connects northward through the central V-canyon corridor into deeper cavernous worlds."
+      },
+      "foreground": {
+        "edge": "foreground",
+        "elevation": 0.9,
+        "dominantArchetype": "slate_foundation",
+        "paletteAnchor": "slate_voxel",
+        "atmosphereTone": "#090414",
+        "continuityTags": [
+          "stepped_slate_bedrock",
+          "ice_relic_accents",
+          "scarlet_foreground_blooms"
+        ],
+        "notes": "Anchors viewer perspective on stepped cool twilight-slate ruins studded with scarlet and ice-slate blooms."
+      }
+    },
+    "entityCount": 44
+  },
+  "camera": {
+    "position": [
+      0.0,
+      0.0,
+      12.0
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fovYDeg": 36.0,
+    "zNear": 0.5,
+    "zFar": 60.0
+  },
+  "lighting": {
+    "keyDir": [
+      -0.52,
+      0.65,
+      0.56
+    ],
+    "keyColor": "#ffd8e2",
+    "keyIntensity": 1.85,
+    "fillDir": [
+      0.48,
+      0.64,
+      0.6
+    ],
+    "fillColor": "#7284c2",
+    "fillIntensity": 0.78,
+    "skyColor": "#5c538c",
+    "groundColor": "#221336",
+    "ambientIntensity": 1.24,
+    "rimColor": "#ecaec0",
+    "rimIntensity": 0.28,
+    "fogColor": "#1b0d29",
+    "fogStart": 14.5,
+    "fogDensity": 0.062,
+    "bgTop": "#12081f",
+    "bgBottom": "#090414",
+    "exposure": 0.94,
+    "contrast": 1.06,
+    "saturation": 0.98,
+    "aoStrength": 0.9,
+    "shadowStrength": 0.72
+  },
+  "palettes": {
+    "hero_crimson_rose": {
+      "subsurface": 0.36,
+      "roughness": 0.58,
+      "subsurfaceColor": "#b8182d",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#05020b"
+        },
+        {
+          "t": 0.16,
+          "color": "#420615"
+        },
+        {
+          "t": 0.4,
+          "color": "#961a2c"
+        },
+        {
+          "t": 0.62,
+          "color": "#853d4e"
+        },
+        {
+          "t": 0.82,
+          "color": "#9e5a6b"
+        },
+        {
+          "t": 1.0,
+          "color": "#be7d8d"
+        }
+      ]
+    },
+    "lit_blush_pink": {
+      "subsurface": 0.28,
+      "roughness": 0.48,
+      "subsurfaceColor": "#bd4d70",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#280f22"
+        },
+        {
+          "t": 0.26,
+          "color": "#752c4c"
+        },
+        {
+          "t": 0.56,
+          "color": "#bc6381"
+        },
+        {
+          "t": 0.8,
+          "color": "#e59ab0"
+        },
+        {
+          "t": 1.0,
+          "color": "#fad0dc"
+        }
+      ]
+    },
+    "dusty_mauve": {
+      "subsurface": 0.2,
+      "roughness": 0.62,
+      "subsurfaceColor": "#6e2648",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#160a21"
+        },
+        {
+          "t": 0.3,
+          "color": "#3d1b36"
+        },
+        {
+          "t": 0.6,
+          "color": "#64324e"
+        },
+        {
+          "t": 0.84,
+          "color": "#804c69"
+        },
+        {
+          "t": 1.0,
+          "color": "#9c6d88"
+        }
+      ]
+    },
+    "smoky_slate_halo": {
+      "subsurface": 0.05,
+      "roughness": 0.72,
+      "subsurfaceColor": "#31375a",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#0e0e22"
+        },
+        {
+          "t": 0.35,
+          "color": "#212540"
+        },
+        {
+          "t": 0.7,
+          "color": "#383e5e"
+        },
+        {
+          "t": 1.0,
+          "color": "#555d82"
+        }
+      ]
+    },
+    "magenta_plum": {
+      "subsurface": 0.3,
+      "roughness": 0.58,
+      "subsurfaceColor": "#871b44",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#10061c"
+        },
+        {
+          "t": 0.28,
+          "color": "#3b1230"
+        },
+        {
+          "t": 0.58,
+          "color": "#6c2248"
+        },
+        {
+          "t": 0.82,
+          "color": "#8a3c60"
+        },
+        {
+          "t": 1.0,
+          "color": "#a85c7e"
+        }
+      ]
+    },
+    "deep_violet_mauve": {
+      "subsurface": 0.22,
+      "roughness": 0.6,
+      "subsurfaceColor": "#662452",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#0d091d"
+        },
+        {
+          "t": 0.28,
+          "color": "#29183e"
+        },
+        {
+          "t": 0.58,
+          "color": "#522b52"
+        },
+        {
+          "t": 0.82,
+          "color": "#73466b"
+        },
+        {
+          "t": 1.0,
+          "color": "#966a8d"
+        }
+      ]
+    },
+    "hot_vermilion": {
+      "subsurface": 0.52,
+      "roughness": 0.48,
+      "subsurfaceColor": "#cf2428",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#240410"
+        },
+        {
+          "t": 0.24,
+          "color": "#6c0e1d"
+        },
+        {
+          "t": 0.54,
+          "color": "#b82430"
+        },
+        {
+          "t": 0.78,
+          "color": "#dc4745"
+        },
+        {
+          "t": 1.0,
+          "color": "#f27e72"
+        }
+      ]
+    },
+    "fg_hero_scarlet": {
+      "subsurface": 0.42,
+      "roughness": 0.54,
+      "subsurfaceColor": "#b81a30",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#160412"
+        },
+        {
+          "t": 0.22,
+          "color": "#641126"
+        },
+        {
+          "t": 0.46,
+          "color": "#a8243a"
+        },
+        {
+          "t": 0.7,
+          "color": "#8c3b54"
+        },
+        {
+          "t": 0.88,
+          "color": "#9e576e"
+        },
+        {
+          "t": 1.0,
+          "color": "#b57a90"
+        }
+      ]
+    },
+    "midnight_indigo_coral": {
+      "subsurface": 0.04,
+      "roughness": 0.72,
+      "subsurfaceColor": "#1d163c",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#04030e"
+        },
+        {
+          "t": 0.35,
+          "color": "#0c0b20"
+        },
+        {
+          "t": 0.68,
+          "color": "#171633"
+        },
+        {
+          "t": 0.88,
+          "color": "#25264a"
+        },
+        {
+          "t": 1.0,
+          "color": "#3b3d69"
+        }
+      ]
+    },
+    "ice_slate_blue": {
+      "subsurface": 0.08,
+      "roughness": 0.52,
+      "subsurfaceColor": "#4c5a8a",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#12172e"
+        },
+        {
+          "t": 0.3,
+          "color": "#313a5e"
+        },
+        {
+          "t": 0.6,
+          "color": "#606c91"
+        },
+        {
+          "t": 0.84,
+          "color": "#8c98ba"
+        },
+        {
+          "t": 1.0,
+          "color": "#b8c4e0"
+        }
+      ]
+    },
+    "peach_rose_fg": {
+      "subsurface": 0.32,
+      "roughness": 0.54,
+      "subsurfaceColor": "#942b3e",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#160616"
+        },
+        {
+          "t": 0.28,
+          "color": "#541d30"
+        },
+        {
+          "t": 0.6,
+          "color": "#874255"
+        },
+        {
+          "t": 0.84,
+          "color": "#ab687a"
+        },
+        {
+          "t": 1.0,
+          "color": "#ca8f9e"
+        }
+      ]
+    },
+    "basalt_plum_lit": {
+      "subsurface": 0.08,
+      "roughness": 0.58,
+      "subsurfaceColor": "#692445",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#110519"
+        },
+        {
+          "t": 0.35,
+          "color": "#2c1127"
+        },
+        {
+          "t": 0.62,
+          "color": "#5e2943"
+        },
+        {
+          "t": 0.84,
+          "color": "#a65874"
+        },
+        {
+          "t": 1.0,
+          "color": "#eeabc0"
+        }
+      ]
+    },
+    "basalt_plum_dark": {
+      "subsurface": 0.04,
+      "roughness": 0.7,
+      "subsurfaceColor": "#32193d",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#0e0619"
+        },
+        {
+          "t": 0.38,
+          "color": "#20132e"
+        },
+        {
+          "t": 0.72,
+          "color": "#38244a"
+        },
+        {
+          "t": 1.0,
+          "color": "#583d70"
+        }
+      ]
+    },
+    "basalt_columns_lit": {
+      "subsurface": 0.08,
+      "roughness": 0.54,
+      "subsurfaceColor": "#752a48",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#14071c"
+        },
+        {
+          "t": 0.3,
+          "color": "#3c1730"
+        },
+        {
+          "t": 0.64,
+          "color": "#7e405a"
+        },
+        {
+          "t": 1.0,
+          "color": "#cf89a2"
+        }
+      ]
+    },
+    "slate_voxel": {
+      "subsurface": 0.03,
+      "roughness": 0.6,
+      "subsurfaceColor": "#151d38",
+      "stops": [
+        {
+          "t": 0.0,
+          "color": "#050712"
+        },
+        {
+          "t": 0.35,
+          "color": "#101426"
+        },
+        {
+          "t": 0.68,
+          "color": "#1e253d"
+        },
+        {
+          "t": 0.88,
+          "color": "#323c59"
+        },
+        {
+          "t": 1.0,
+          "color": "#505d80"
+        }
+      ]
+    }
+  },
+  "citadels": [
+    {
+      "yawDeg": 36.0,
+      "corniceYOffset": 0.0,
+      "strataFreq": 36.0,
+      "columnScale": 0.028,
+      "encrustStrength": 0.68,
+      "castsShadow": true,
+      "strataPalette": "basalt_plum_lit",
+      "columnPalette": "basalt_columns_lit",
+      "seed": 150,
+      "screenProw": [
+        0.185,
+        0.325,
+        -0.78
+      ],
+      "widthRight": 3.45,
+      "widthLeft": 2.35,
+      "upperHeight": 1.6,
+      "lowerDepth": 2.65,
+      "slopeRight": -0.35,
+      "slopeLeft": -0.2,
+      "hasLeftWing": true,
+      "leftWingOffset": [
+        -1.55,
+        0.45,
+        -1.72
+      ],
+      "leftWingSize": [
+        2.5,
+        1.6,
+        1.45
+      ],
+      "id": "left_architectural_citadel"
+    }
+  ],
+  "strataWalls": [
+    {
+      "slabCount": 140,
+      "segments": 130,
+      "reliefDepth": 0.92,
+      "strataContrast": 0.48,
+      "overhangAmp": 0.42,
+      "topCragAmp": 0.04,
+      "bottomCragAmp": 0.24,
+      "noiseScale": 1.45,
+      "castsShadow": false,
+      "microEncrust": false,
+      "corniceStrength": 0.42,
+      "palette": "basalt_plum_dark",
+      "seed": 101,
+      "screenP0": [
+        -0.15,
+        -0.02,
+        -5.8
+      ],
+      "screenP1": [
+        0.46,
+        0.22,
+        -6.6
+      ],
+      "height": 4.4,
+      "baseSlopeY": -0.34,
+      "id": "ceiling_overhang_left"
+    },
+    {
+      "slabCount": 140,
+      "segments": 130,
+      "reliefDepth": 0.88,
+      "strataContrast": 0.48,
+      "overhangAmp": 0.42,
+      "topCragAmp": 0.04,
+      "bottomCragAmp": 0.24,
+      "noiseScale": 1.45,
+      "castsShadow": false,
+      "microEncrust": false,
+      "corniceStrength": 0.42,
+      "palette": "basalt_plum_dark",
+      "seed": 102,
+      "screenP0": [
+        0.4,
+        0.2,
+        -6.6
+      ],
+      "screenP1": [
+        1.15,
+        -0.02,
+        -5.5
+      ],
+      "height": 4.4,
+      "baseSlopeY": 0.28,
+      "id": "ceiling_overhang_right"
+    },
+    {
+      "slabCount": 160,
+      "segments": 140,
+      "reliefDepth": 0.56,
+      "strataContrast": 0.52,
+      "overhangAmp": 0.24,
+      "topCragAmp": 0.32,
+      "bottomCragAmp": 0.16,
+      "noiseScale": 1.8,
+      "castsShadow": false,
+      "microEncrust": true,
+      "corniceStrength": 0.58,
+      "palette": "basalt_plum_dark",
+      "seed": 110,
+      "screenP0": [
+        0.22,
+        0.45,
+        -2.55
+      ],
+      "screenP1": [
+        0.44,
+        0.49,
+        -3.45
+      ],
+      "height": 3.2,
+      "baseSlopeY": -0.22,
+      "id": "center_canyon_left_wall"
+    },
+    {
+      "slabCount": 160,
+      "segments": 140,
+      "reliefDepth": 0.56,
+      "strataContrast": 0.52,
+      "overhangAmp": 0.24,
+      "topCragAmp": 0.32,
+      "bottomCragAmp": 0.16,
+      "noiseScale": 1.8,
+      "castsShadow": false,
+      "microEncrust": true,
+      "corniceStrength": 0.58,
+      "palette": "basalt_plum_dark",
+      "seed": 111,
+      "screenP0": [
+        0.43,
+        0.49,
+        -3.45
+      ],
+      "screenP1": [
+        0.68,
+        0.37,
+        -2.45
+      ],
+      "height": 3.2,
+      "baseSlopeY": 0.24,
+      "id": "center_canyon_right_wall"
+    }
+  ],
+  "basaltCurtains": [],
+  "voxelShelves": [
+    {
+      "voxelSize": [
+        0.165,
+        0.022,
+        0.09
+      ],
+      "tiltDeg": 7.0,
+      "pitchDeg": 7.0,
+      "noiseScale": 1.45,
+      "density": 0.95,
+      "palette": "slate_voxel",
+      "seed": 301,
+      "screenP0": [
+        0.64,
+        0.91,
+        3.65
+      ],
+      "screenP1": [
+        1.08,
+        0.81,
+        3.3
+      ],
+      "depthSpan": 2.25,
+      "height": 1.42,
+      "id": "fg_slate_shelf_right"
+    },
+    {
+      "voxelSize": [
+        0.155,
+        0.021,
+        0.084
+      ],
+      "tiltDeg": 6.0,
+      "pitchDeg": 6.0,
+      "noiseScale": 1.45,
+      "density": 0.95,
+      "palette": "slate_voxel",
+      "seed": 304,
+      "screenP0": [
+        0.64,
+        0.98,
+        4.05
+      ],
+      "screenP1": [
+        1.08,
+        0.9,
+        3.85
+      ],
+      "depthSpan": 2.15,
+      "height": 1.18,
+      "id": "fg_slate_shelf_right_lower"
+    },
+    {
+      "voxelSize": [
+        0.135,
+        0.02,
+        0.076
+      ],
+      "tiltDeg": 4.0,
+      "pitchDeg": 6.0,
+      "noiseScale": 1.45,
+      "density": 0.95,
+      "palette": "slate_voxel",
+      "seed": 302,
+      "screenP0": [
+        0.18,
+        0.97,
+        3.9
+      ],
+      "screenP1": [
+        0.66,
+        0.92,
+        3.72
+      ],
+      "depthSpan": 1.65,
+      "height": 0.84,
+      "id": "fg_slate_shelf_mid"
+    },
+    {
+      "voxelSize": [
+        0.11,
+        0.018,
+        0.064
+      ],
+      "tiltDeg": -6.0,
+      "pitchDeg": 6.0,
+      "noiseScale": 1.45,
+      "density": 0.95,
+      "palette": "slate_voxel",
+      "seed": 303,
+      "screenP0": [
+        0.09,
+        0.88,
+        3.1
+      ],
+      "screenP1": [
+        0.22,
+        0.89,
+        3.2
+      ],
+      "depthSpan": 0.78,
+      "height": 0.46,
+      "id": "fg_slate_shelf_left_accent"
+    }
+  ],
+  "blooms": [
+    {
+      "cupDepth": 0.36,
+      "tierCount": 4,
+      "subLayers": 3,
+      "density": 1.0,
+      "needleWidth": 0.025,
+      "needleThickness": 0.023,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.18,
+      "subLobeFreq": 15.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 76.0,
+      "ribAmp": 0.075,
+      "tipJitter": 0.013,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "bushMode": false,
+      "palette": "smoky_slate_halo",
+      "seed": 501,
+      "screenPos": [
+        0.8,
+        0.28,
+        -4.9
+      ],
+      "aim": [
+        -0.12,
+        0.18,
+        0.97
+      ],
+      "radius": 4.25,
+      "scaleXY": [
+        1.14,
+        1.08
+      ],
+      "arcStartDeg": -20,
+      "arcEndDeg": 205,
+      "id": "hero_back_slate_halo"
+    },
+    {
+      "cupDepth": 0.36,
+      "tierCount": 4,
+      "subLayers": 3,
+      "density": 1.0,
+      "needleWidth": 0.025,
+      "needleThickness": 0.023,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.18,
+      "subLobeFreq": 15.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 76.0,
+      "ribAmp": 0.075,
+      "tipJitter": 0.013,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "bushMode": false,
+      "palette": "smoky_slate_halo",
+      "seed": 502,
+      "screenPos": [
+        0.51,
+        0.25,
+        -5.2
+      ],
+      "aim": [
+        0.0,
+        0.2,
+        0.98
+      ],
+      "radius": 3.05,
+      "scaleXY": [
+        1.12,
+        1.02
+      ],
+      "arcStartDeg": -20,
+      "arcEndDeg": 210,
+      "id": "center_back_slate_fringe"
+    },
+    {
+      "cupDepth": 0.36,
+      "tierCount": 5,
+      "subLayers": 3,
+      "density": 1.0,
+      "needleWidth": 0.025,
+      "needleThickness": 0.023,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.18,
+      "subLobeFreq": 15.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 92.0,
+      "ribAmp": 0.075,
+      "tipJitter": 0.013,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "bushMode": false,
+      "palette": "dusty_mauve",
+      "seed": 503,
+      "screenPos": [
+        0.51,
+        0.25,
+        -4.95
+      ],
+      "aim": [
+        -0.08,
+        0.18,
+        0.98
+      ],
+      "radius": 2.25,
+      "scaleXY": [
+        1.1,
+        0.98
+      ],
+      "id": "center_back_mauve_dome"
+    },
+    {
+      "cupDepth": 0.36,
+      "tierCount": 4,
+      "subLayers": 3,
+      "density": 1.0,
+      "needleWidth": 0.025,
+      "needleThickness": 0.023,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.18,
+      "subLobeFreq": 15.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 76.0,
+      "ribAmp": 0.075,
+      "tipJitter": 0.013,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "bushMode": false,
+      "palette": "smoky_slate_halo",
+      "seed": 504,
+      "screenPos": [
+        0.3,
+        0.22,
+        -4.6
+      ],
+      "aim": [
+        0.22,
+        0.18,
+        0.96
+      ],
+      "radius": 2.15,
+      "id": "mid_left_recess_dark_fan"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "magenta_plum",
+      "seed": 505,
+      "screenPos": [
+        0.06,
+        0.05,
+        -3.4
+      ],
+      "aim": [
+        0.15,
+        -0.15,
+        0.98
+      ],
+      "radius": 1.55,
+      "id": "top_left_crimson_back"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.45,
+      "needleWidth": 0.015,
+      "needleThickness": 0.015,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.19,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 106.0,
+      "ribAmp": 0.082,
+      "tipJitter": 0.011,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "lit_blush_pink",
+      "seed": 506,
+      "screenPos": [
+        -0.01,
+        0.12,
+        -2.2
+      ],
+      "aim": [
+        0.25,
+        0.2,
+        0.95
+      ],
+      "radius": 0.96,
+      "id": "top_left_pink_cap"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "hero_crimson_rose",
+      "seed": 507,
+      "screenPos": [
+        0.39,
+        -0.01,
+        -5.6
+      ],
+      "aim": [
+        0.1,
+        -0.35,
+        0.93
+      ],
+      "radius": 1.55,
+      "id": "top_center_crimson_a"
+    },
+    {
+      "cupDepth": 0.36,
+      "tierCount": 4,
+      "subLayers": 3,
+      "density": 1.0,
+      "needleWidth": 0.025,
+      "needleThickness": 0.023,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.18,
+      "subLobeFreq": 15.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 76.0,
+      "ribAmp": 0.075,
+      "tipJitter": 0.013,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "bushMode": false,
+      "palette": "dusty_mauve",
+      "seed": 508,
+      "screenPos": [
+        0.89,
+        -0.01,
+        -4.6
+      ],
+      "aim": [
+        -0.15,
+        -0.25,
+        0.95
+      ],
+      "radius": 1.75,
+      "id": "top_right_crimson_cap"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 6,
+      "subLayers": 4,
+      "density": 1.45,
+      "needleWidth": 0.015,
+      "needleThickness": 0.015,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.19,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.07,
+      "ribFreq": 106.0,
+      "ribAmp": 0.082,
+      "tipJitter": 0.011,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "lit_blush_pink",
+      "seed": 510,
+      "screenPos": [
+        0.22,
+        0.235,
+        -3.65
+      ],
+      "aim": [
+        -0.22,
+        0.28,
+        0.93
+      ],
+      "radius": 2.1,
+      "scaleXY": [
+        1.06,
+        1.08
+      ],
+      "id": "upper_left_bright_pink"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "dusty_mauve",
+      "seed": 511,
+      "screenPos": [
+        0.105,
+        0.225,
+        -1.22
+      ],
+      "aim": [
+        -0.12,
+        0.18,
+        0.97
+      ],
+      "radius": 0.4,
+      "id": "cliff_puff_left"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "dusty_mauve",
+      "seed": 512,
+      "screenPos": [
+        0.36,
+        0.425,
+        -1.48
+      ],
+      "aim": [
+        0.05,
+        0.12,
+        0.99
+      ],
+      "radius": 0.34,
+      "id": "cliff_puff_mid"
+    },
+    {
+      "cupDepth": 0.58,
+      "tierCount": 7,
+      "subLayers": 4,
+      "density": 1.5,
+      "needleWidth": 0.015,
+      "needleThickness": 0.015,
+      "lobeFreq": 5.5,
+      "lobeAmp": 0.19,
+      "subLobeFreq": 17.0,
+      "subLobeAmp": 0.08,
+      "ribFreq": 136.0,
+      "ribAmp": 0.088,
+      "tipJitter": 0.011,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "cavityRadius": 0.18,
+      "cavityDarkness": 0.96,
+      "bushMode": false,
+      "palette": "hero_crimson_rose",
+      "seed": 520,
+      "screenPos": [
+        0.805,
+        0.56,
+        -0.55
+      ],
+      "aim": [
+        -0.2,
+        0.14,
+        0.97
+      ],
+      "radius": 4.12,
+      "scaleXY": [
+        1.05,
+        1.09
+      ],
+      "sideTintColor": "#cfa0ae",
+      "sideTintDir": [
+        -0.9,
+        0.18,
+        0.38
+      ],
+      "sideTintStrength": 0.44,
+      "id": "hero_right_giant_fan"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "magenta_plum",
+      "seed": 530,
+      "screenPos": [
+        0.07,
+        0.6,
+        0.75
+      ],
+      "aim": [
+        0.12,
+        0.22,
+        0.97
+      ],
+      "radius": 1.24,
+      "id": "mid_far_left_crimson"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "hero_crimson_rose",
+      "seed": 531,
+      "screenPos": [
+        0.21,
+        0.635,
+        1.15
+      ],
+      "aim": [
+        -0.14,
+        0.22,
+        0.96
+      ],
+      "radius": 1.02,
+      "id": "mid_left_crimson_cup"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "deep_violet_mauve",
+      "seed": 532,
+      "screenPos": [
+        0.335,
+        0.69,
+        1.25
+      ],
+      "aim": [
+        -0.08,
+        0.28,
+        0.95
+      ],
+      "radius": 1.26,
+      "scaleXY": [
+        1.14,
+        0.92
+      ],
+      "id": "mid_center_left_plum_dome"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 6,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.15,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 112.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "deep_violet_mauve",
+      "seed": 533,
+      "screenPos": [
+        0.105,
+        0.77,
+        2.55
+      ],
+      "aim": [
+        0.16,
+        0.18,
+        0.97
+      ],
+      "radius": 1.28,
+      "scaleXY": [
+        1.08,
+        1.04
+      ],
+      "id": "mid_far_left_mauve_fan"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 534,
+      "screenPos": [
+        0.19,
+        0.69,
+        2.1
+      ],
+      "aim": [
+        0.1,
+        0.25,
+        0.96
+      ],
+      "radius": 0.84,
+      "scaleXY": [
+        1.04,
+        0.92
+      ],
+      "id": "mid_left_indigo_ridge_a"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 535,
+      "screenPos": [
+        0.225,
+        0.79,
+        2.5
+      ],
+      "aim": [
+        0.15,
+        0.22,
+        0.96
+      ],
+      "radius": 0.96,
+      "scaleXY": [
+        1.14,
+        0.92
+      ],
+      "id": "mid_left_indigo_ridge_b"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 539,
+      "screenPos": [
+        0.11,
+        0.85,
+        3.05
+      ],
+      "aim": [
+        0.1,
+        0.28,
+        0.95
+      ],
+      "radius": 0.64,
+      "scaleXY": [
+        1.05,
+        0.88
+      ],
+      "id": "mid_left_indigo_base_left"
+    },
+    {
+      "cupDepth": 0.34,
+      "tierCount": 6,
+      "subLayers": 4,
+      "density": 1.4,
+      "needleWidth": 0.011,
+      "needleThickness": 0.011,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.15,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.05,
+      "ribFreq": 106.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "cavityRadius": 0.05,
+      "cavityDarkness": 0.42,
+      "innerBoost": 0.36,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "hot_vermilion",
+      "seed": 536,
+      "screenPos": [
+        0.325,
+        0.785,
+        2.35
+      ],
+      "aim": [
+        -0.04,
+        0.62,
+        0.78
+      ],
+      "radius": 0.92,
+      "scaleXY": [
+        1.28,
+        0.84
+      ],
+      "id": "mid_left_hot_vermilion"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "deep_violet_mauve",
+      "seed": 537,
+      "screenPos": [
+        0.545,
+        0.72,
+        1.55
+      ],
+      "aim": [
+        -0.1,
+        0.24,
+        0.96
+      ],
+      "radius": 1.2,
+      "scaleXY": [
+        1.12,
+        0.94
+      ],
+      "id": "mid_center_plum_fan"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "magenta_plum",
+      "seed": 538,
+      "screenPos": [
+        0.45,
+        0.795,
+        2.3
+      ],
+      "aim": [
+        0.0,
+        0.25,
+        0.96
+      ],
+      "radius": 0.9,
+      "scaleXY": [
+        1.22,
+        0.85
+      ],
+      "id": "mid_center_crimson_low"
+    },
+    {
+      "density": 1.25,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 540,
+      "screenPos": [
+        0.655,
+        0.625,
+        1.95
+      ],
+      "aim": [
+        -0.08,
+        0.28,
+        0.95
+      ],
+      "radius": 1.25,
+      "scaleXY": [
+        0.9,
+        1.32
+      ],
+      "id": "mid_right_indigo_peak"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 541,
+      "screenPos": [
+        0.585,
+        0.74,
+        2.4
+      ],
+      "aim": [
+        0.0,
+        0.22,
+        0.97
+      ],
+      "radius": 1.16,
+      "scaleXY": [
+        1.24,
+        0.92
+      ],
+      "id": "mid_right_indigo_mound_a"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 542,
+      "screenPos": [
+        0.735,
+        0.73,
+        2.45
+      ],
+      "aim": [
+        0.05,
+        0.24,
+        0.97
+      ],
+      "radius": 1.2,
+      "scaleXY": [
+        1.3,
+        0.88
+      ],
+      "id": "mid_right_indigo_mound_b"
+    },
+    {
+      "cupDepth": 0.34,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.4,
+      "needleWidth": 0.011,
+      "needleThickness": 0.011,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.15,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.05,
+      "ribFreq": 106.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "cavityRadius": 0.05,
+      "cavityDarkness": 0.42,
+      "innerBoost": 0.28,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "hot_vermilion",
+      "seed": 543,
+      "screenPos": [
+        0.855,
+        0.7,
+        2.1
+      ],
+      "aim": [
+        -0.1,
+        0.45,
+        0.88
+      ],
+      "radius": 0.6,
+      "scaleXY": [
+        1.25,
+        0.78
+      ],
+      "id": "mid_right_scarlet_peek"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "midnight_indigo_coral",
+      "seed": 544,
+      "screenPos": [
+        0.955,
+        0.67,
+        1.9
+      ],
+      "aim": [
+        -0.2,
+        0.25,
+        0.95
+      ],
+      "radius": 1.12,
+      "id": "mid_far_right_indigo"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 6,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "deep_violet_mauve",
+      "seed": 550,
+      "screenPos": [
+        0.05,
+        0.98,
+        4.25
+      ],
+      "aim": [
+        0.12,
+        0.35,
+        0.93
+      ],
+      "radius": 1.26,
+      "scaleXY": [
+        1.18,
+        0.92
+      ],
+      "id": "fg_bottom_left_violet"
+    },
+    {
+      "density": 1.2,
+      "needleWidth": 0.014,
+      "needleThickness": 0.013,
+      "bushMode": true,
+      "palette": "magenta_plum",
+      "seed": 551,
+      "screenPos": [
+        0.04,
+        1.0,
+        4.75
+      ],
+      "aim": [
+        0.1,
+        0.38,
+        0.92
+      ],
+      "radius": 0.68,
+      "scaleXY": [
+        1.25,
+        0.86
+      ],
+      "id": "fg_bottom_left_magenta_core"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "magenta_plum",
+      "seed": 552,
+      "screenPos": [
+        0.195,
+        1.0,
+        4.4
+      ],
+      "aim": [
+        -0.05,
+        0.3,
+        0.95
+      ],
+      "radius": 0.86,
+      "scaleXY": [
+        1.06,
+        0.94
+      ],
+      "id": "fg_bottom_left_mid_plum"
+    },
+    {
+      "cupDepth": 0.4,
+      "tierCount": 6,
+      "subLayers": 4,
+      "density": 1.45,
+      "needleWidth": 0.01,
+      "needleThickness": 0.01,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 100.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "ice_slate_blue",
+      "seed": 553,
+      "screenPos": [
+        0.29,
+        0.99,
+        4.65
+      ],
+      "aim": [
+        -0.04,
+        0.35,
+        0.93
+      ],
+      "radius": 0.68,
+      "scaleXY": [
+        1.1,
+        0.92
+      ],
+      "id": "fg_bottom_ice_slate"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "peach_rose_fg",
+      "seed": 554,
+      "screenPos": [
+        0.43,
+        1.0,
+        4.55
+      ],
+      "aim": [
+        -0.08,
+        0.3,
+        0.95
+      ],
+      "radius": 0.82,
+      "scaleXY": [
+        1.08,
+        0.94
+      ],
+      "id": "fg_bottom_center_rose"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 4,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "fg_hero_scarlet",
+      "seed": 555,
+      "screenPos": [
+        0.515,
+        0.99,
+        4.7
+      ],
+      "aim": [
+        0.0,
+        0.32,
+        0.95
+      ],
+      "radius": 0.48,
+      "id": "fg_bottom_center_ruby"
+    },
+    {
+      "cupDepth": 0.46,
+      "tierCount": 7,
+      "subLayers": 4,
+      "density": 1.5,
+      "needleWidth": 0.015,
+      "needleThickness": 0.015,
+      "lobeFreq": 5.4,
+      "lobeAmp": 0.2,
+      "subLobeFreq": 17.0,
+      "subLobeAmp": 0.08,
+      "ribFreq": 106.0,
+      "ribAmp": 0.088,
+      "tipJitter": 0.011,
+      "minPolarDeg": 34,
+      "maxPolarDeg": 88,
+      "cavityRadius": 0.06,
+      "cavityDarkness": 0.65,
+      "bushMode": false,
+      "palette": "fg_hero_scarlet",
+      "seed": 556,
+      "screenPos": [
+        0.68,
+        0.96,
+        4.78
+      ],
+      "aim": [
+        -0.08,
+        0.36,
+        0.93
+      ],
+      "radius": 1.06,
+      "scaleXY": [
+        1.14,
+        0.98
+      ],
+      "sideTintColor": "#6f7ca8",
+      "sideTintDir": [
+        0.95,
+        -0.05,
+        0.25
+      ],
+      "sideTintStrength": 0.8,
+      "id": "fg_hero_crimson_blossom"
+    },
+    {
+      "cupDepth": 0.44,
+      "tierCount": 5,
+      "subLayers": 4,
+      "density": 1.3,
+      "needleWidth": 0.013,
+      "needleThickness": 0.012,
+      "lobeFreq": 5.0,
+      "lobeAmp": 0.17,
+      "subLobeFreq": 16.0,
+      "subLobeAmp": 0.06,
+      "ribFreq": 96.0,
+      "ribAmp": 0.08,
+      "tipJitter": 0.011,
+      "minPolarDeg": 32,
+      "maxPolarDeg": 86,
+      "bushMode": false,
+      "palette": "peach_rose_fg",
+      "seed": 557,
+      "screenPos": [
+        0.9,
+        1.0,
+        4.9
+      ],
+      "aim": [
+        -0.05,
+        0.34,
+        0.94
+      ],
+      "radius": 0.84,
+      "scaleXY": [
+        1.15,
+        0.92
+      ],
+      "id": "fg_bottom_right_peach"
+    }
+  ]
+}

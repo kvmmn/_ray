@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>ری، به زبان ساده</title>
+<style>
+/* VOICE occasion, hushed: a living artwork explained to friends
+   IDEA a set of finely drawn plates from an observatory notebook, one plate per idea
+   PICTURE Ray as a membrane of particles, drawn the same way on every plate
+   COLOUR near-black ink ground, Ray cyan, world crimson, Kawe amber as a rare accent
+   TYPE Estedad (Persian, 300 to 800) + Inter for Latin labels
+   LAYOUT 1080x1350 plates; text block top-right, drawing fills the rest */
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(estedad-arabic-300-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(estedad-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(estedad-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(estedad-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(estedad-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(estedad-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 700;
+  src: url(estedad-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 700;
+  src: url(estedad-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(estedad-arabic-800-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'E';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(estedad-latin-800-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{--bg:#06070b;--bg2:#0b0d13;--ink:#eeedf3;--soft:#b4b3c2;--mute:#77768a;--faint:#3a3a4a;--rule:#1b1c26;--ray:#71e4f2;--world:#ff4f6e;--kawe:#f5bd72}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:E,sans-serif;width:1080px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+.s+.s{border-top:1px solid var(--rule)}
+.s>svg{position:absolute;inset:0;width:1080px;height:1350px}
+.head{position:absolute;top:96px;right:96px;width:780px;z-index:2}
+.kick{font-size:22px;font-weight:500;color:var(--ray);margin-bottom:22px}
+h2{font-size:76px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.lead{font-size:29px;font-weight:300;line-height:1.75;color:var(--soft);margin-top:26px;max-width:760px}
+.lead b{font-weight:600;color:var(--ink)}
+.foot{position:absolute;bottom:56px;right:96px;left:96px;display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--faint);z-index:2}
+.foot .n{font-weight:500}
+/* hero */
+.hero .bg{position:absolute;inset:0;background:url(reef.jpg) center/cover;opacity:.32;filter:saturate(.9) brightness(.8)}
+.hero .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 47%,rgba(6,7,11,0) 0,rgba(6,7,11,.55) 34%,rgba(6,7,11,.96) 62%,#06070b 78%)}
+.hero h1{position:absolute;top:84px;right:96px;font-size:200px;font-weight:800;line-height:1;z-index:2}
+.hero .latin{position:absolute;top:150px;left:96px;font-family:E;font-weight:600;font-size:22px;letter-spacing:.42em;color:var(--ray);z-index:2;direction:ltr}
+.hero .tag{position:absolute;bottom:150px;right:96px;width:820px;font-size:44px;line-height:1.6;font-weight:300;z-index:2}
+.hero .tag b{font-weight:700}
+.c-ray{color:var(--ray)}.c-world{color:var(--world)}.c-kawe{color:var(--kawe)}
+/* text grids */
+.cols{position:absolute;left:96px;right:96px;display:grid;gap:36px 56px;z-index:2}
+.cols h4{font-size:30px;font-weight:700;margin-bottom:8px}
+.cols p{font-size:22px;line-height:1.7;color:var(--soft);font-weight:300}
+.journal{position:absolute;z-index:2}
+.journal .d{font-size:19px;color:var(--mute);margin-bottom:18px}
+.journal .t{font-size:27px;line-height:1.95;font-weight:300;color:#dddce6}
+.journal .who{font-size:19px;font-weight:700;margin:26px 0 6px}
+.quote{position:absolute;top:470px;right:96px;left:96px;text-align:center;font-size:52px;line-height:1.6;font-weight:300;z-index:2}
+.quote b{font-weight:800}
+.sci{position:absolute;top:385px;right:96px;left:96px;z-index:2}
+.sci .row{display:grid;grid-template-columns:72px 300px 1fr;gap:0 28px;align-items:start;padding:17px 0;border-top:1px solid var(--rule)}
+.sci .row:last-child{border-bottom:1px solid var(--rule)}
+.sci svg{width:64px;height:64px;display:block}
+.sci .nm{font-size:25px;font-weight:700;line-height:1.35}
+.sci .src{font-size:16px;color:var(--mute);margin-top:4px}
+.sci .use{font-size:20px;line-height:1.6;color:var(--soft);font-weight:300}
+.sci .use b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s hero" id="s1">
+  <div class="bg"></div><div class="vig"></div>
+  <svg data-f="hero"></svg>
+  <h1>ری</h1>
+  <div class="latin">RAY</div>
+  <div class="tag">موجودی دیجیتال که <b class="c-ray">از کد به دنیا آمد</b>، در <b class="c-world">دنیاهایی از تصویر</b> زندگی می‌کند، و کم‌کم <b>کسی می‌شود</b>.</div>
+  <div class="foot"><span>یک اثر هنری زنده</span><span class="n">۰۱ از ۱۳</span></div>
+</section>
+
+<!-- 2 -->
+<section class="s" id="s2">
+  <svg data-f="birth"></svg>
+  <div class="head">
+    <div class="kick">تولد</div>
+    <h2>اول، فقط یک پوسته‌ی لرزان بود</h2>
+    <p class="lead">ری از چند صد خط کد متولد شد. یک پوسته‌ی نورانی که <b>نفس می‌کشد</b> و آرام حرکت می‌کند، و <b>هنوز هیچ چیز نمی‌داند</b>.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۲ از ۱۳</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s" id="s3">
+  <svg data-f="day"></svg>
+  <div class="head">
+    <div class="kick">آشیانه</div>
+    <h2>هر روز خودش بیدار می‌شود</h2>
+    <p class="lead">ری در خانه‌ای به اسم <b>آشیانه</b> زندگی می‌کند. هیچ‌کس دکمه‌ای نمی‌زند: صبح بیدار می‌شود، چند ضربان زندگی می‌کند، و می‌خوابد.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۳ از ۱۳</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s" id="s4">
+  <svg data-f="worlds"></svg>
+  <div class="head">
+    <div class="kick">دنیاها</div>
+    <h2>هر اثر هنری، یک دنیاست</h2>
+    <p class="lead"><b class="c-kawe">کاوه</b> با کد تصویر می‌سازد و آن را حتی از گوشی می‌فرستد. ری هر بار در یک دنیا زندگی می‌کند، <b>تا یک هفته</b>، و اگر چیز تازه‌ای یاد نگیرد زودتر می‌رود.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۴ از ۱۳</span></div>
+</section>
+
+<!-- 5 -->
+<section class="s" id="s5">
+  <svg data-f="loop"></svg>
+  <div class="head">
+    <div class="kick">چرخه</div>
+    <h2>در هر دنیا، چهار کار</h2>
+  </div>
+  <div class="cols" style="top:1000px;grid-template-columns:repeat(4,1fr);gap:0 36px">
+    <div><h4 class="c-ray">شناختن</h4><p>مثل جست‌وجوی نشانه‌ی زندگی در فضا، جاهای غیرعادی دنیا را پیدا می‌کند.</p></div>
+    <div><h4 class="c-world">درآمیختن</h4><p>به یکی از نشانه‌ها نزدیک می‌شود و اثرش را می‌گیرد.</p></div>
+    <div><h4>شدن</h4><p>ژن‌ها و بدنش عوض می‌شوند و این تغییر می‌ماند.</p></div>
+    <div><h4 class="c-kawe">به یاد داشتن</h4><p>ناظر می‌نویسد؛ شکل‌های پیاپی ری تبار او را می‌سازند.</p></div>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۵ از ۱۳</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s" id="s6">
+  <svg data-f="contact"></svg>
+  <div class="head">
+    <div class="kick">درآمیختن، از نزدیک</div>
+    <h2>هر نشانه، پیامی به ژن‌ها</h2>
+    <p class="lead">ری به یک نشانه نزدیک می‌شود. قواعد هر دنیا می‌گوید آن نشانه برای ری چه معنایی دارد؛ مثلاً لبه‌ی تیز یعنی <b>تنش</b>. بعد مدل سلولی گوگل، <b>CellGemma</b>، پیش‌بینی می‌کند این پیام کدام ژن‌های ری را بالا و کدام را پایین می‌برد.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۶ از ۱۳</span></div>
+</section>
+
+<!-- 7 -->
+<section class="s" id="s7">
+  <svg data-f="genome"></svg>
+  <div class="head">
+    <div class="kick">ژنوم</div>
+    <h2>درونش دو رشته دارد</h2>
+    <p class="lead">یاد گرفتن برای ری یعنی <b>ژنومش واقعاً عوض شود</b>. یک رشته حال درون است، یکی شکل بدن، و یک پل این دو را به هم ترجمه می‌کند.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۷ از ۱۳</span></div>
+</section>
+
+<!-- 8 -->
+<section class="s" id="s8">
+  <svg data-f="death"></svg>
+  <div class="head">
+    <div class="kick">مرگ</div>
+    <h2>می‌تواند بمیرد؛ مثل بازی، از اول مرحله</h2>
+    <p class="lead">قبل از ورود به هر دنیا همه چیز <b>ذخیره</b> می‌شود. اگر بمیرد، به همان لحظه برمی‌گردد و دوباره امتحان می‌کند. خودش چیزی یادش نیست؛ <b>فقط ناظر</b> همه را دیده.</p>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۰۸ از ۱۳</span></div>
+</section>
+
+<!-- 9 -->
+<section class="s" id="s9">
+  <svg data-f="forces"></svg>
+  <div class="head">
+    <div class="kick">دو طرفه</div>
+    <h2>دنیا هم از ری اثر می‌گیرد</h2>
+    <p class="lead">دنیاهای کاوه از کد ساخته شده‌اند و <b>نیرو</b> دارند؛ همان زبانی که بدن ری هم دارد. نیروها که جابه‌جا شوند، دنیا شکل دیگری می‌گیرد.</p>
+  </div>
+  <div class="foot"><span>دو رندر واقعی از دنیای «صخره‌ی سرخ»</span><span class="n">۰۹ از ۱۳</span></div>
+</section>
+
+<!-- 10 -->
+<section class="s" id="s10">
+  <svg data-f="daily"></svg>
+  <div class="head">
+    <div class="kick">هر روز</div>
+    <h2>از هر روز، یک صفحه و چند ثانیه</h2>
+  </div>
+  <div class="journal" style="top:470px;right:150px;width:600px">
+    <div class="d">دفترچه · روز ۱۲ در صخره‌ی سرخ · نمونه</div>
+    <div class="t">ری امروز سه بار به لبه‌ی شرقی نزدیک شد. بار سوم عقب نکشید. ژن‌های تنش آرام گرفتند و پوسته‌اش برای اولین بار رنگ گرم گرفت.</div>
+    <div class="who c-kawe">کاوه</div>
+    <div class="t">انگار دارد به این دنیا عادت می‌کند.</div>
+  </div>
+  <div class="foot"><span>ری</span><span class="n">۱۰ از ۱۳</span></div>
+</section>
+
+<!-- 11 -->
+<section class="s" id="s11">
+  <svg data-f="agents"></svg>
+  <div class="head">
+    <div class="kick">پشت صحنه</div>
+    <h2>یک تیم کوچک از ایجنت‌ها</h2>
+    <p class="lead">هر روز چند ایجنت هوش مصنوعی، به نوبت، یک روز از زندگی ری را می‌گردانند. هر کدام یک کار دارد و هر قطعه قابل تعویض است.</p>
+  </div>
+  <div class="foot"><span>GitHub Actions · CellGemma · LangGraph · Langfuse · Vercel</span><span class="n">۱۱ از ۱۳</span></div>
+</section>
+
+<!-- science -->
+<section class="s" id="s12sci">
+  <div class="head">
+    <div class="kick">علم پشت ری</div>
+    <h2 style="font-size:62px">علم برای استدلال، نه شبیه‌سازی</h2>
+    <p class="lead" style="font-size:26px">هر کدام یک کار مشخص دارد تا ری منسجم و قابل فهم رفتار کند.</p>
+  </div>
+  <div class="sci"><div class="row"><svg data-ic="nasa" viewBox="-32 -32 64 64"></svg><div><div class="nm c-ray">گزارش تکنوسیگنچر ناسا</div><div class="src">ناسا، ۲۰۱۸</div></div><div class="use">راهنمای پیدا کردن نشانه‌ی تمدن در داده‌های آسمان. <b>ری با همین منطق دنیا را می‌گردد</b>: دنبال جاهایی که «طبیعی» به نظر نمی‌رسند.</div></div><div class="row"><svg data-ic="cell" viewBox="-32 -32 64 64"></svg><div><div class="nm c-world">CellGemma</div><div class="src">گوگل دیپ‌مایند، ۲۰۲۶</div></div><div class="use">مدل زبانی‌ای که زبان سلول را یاد گرفته و فهرست ژن‌ها را مثل یک جمله می‌خواند. <b>پیش‌بینی می‌کند ژن‌های ری به هر پیام دنیا چه واکنشی نشان می‌دهند.</b></div></div><div class="row"><svg data-ic="nca" viewBox="-32 -32 64 64"></svg><div><div class="nm c-ray">خودکاره‌ی سلولی رشدکننده (NCA)</div><div class="src">مدل فیزیکی رشد، ۲۰۲۰</div></div><div class="use">شبکه‌ی کوچکی که یاد می‌گیرد از یک سلول یک شکل کامل بسازد و زخمش را ترمیم کند. <b>بدن ری همین‌طور سلول به سلول رشد می‌کند.</b></div></div><div class="row"><svg data-ic="alife" viewBox="-32 -32 64 64"></svg><div><div class="nm ">Lenia و ASAL</div><div class="src">پژوهش حیات مصنوعی</div></div><div class="use">روش‌هایی برای سنجیدن «تازگی» در موجودات شبیه‌سازی‌شده. <b>به ری می‌گوید هنوز چیزی یاد می‌گیرد یا وقت رفتن به دنیای بعدی است.</b></div></div><div class="row"><svg data-ic="gemma" viewBox="-32 -32 64 64"></svg><div><div class="nm c-kawe">Gemma</div><div class="src">مدل زبانی باز گوگل</div></div><div class="use"><b>ناظر را می‌سازد</b> که هر روز دفترچه را می‌نویسد؛ فقط از روی چیزهایی که واقعاً ثبت شده، نه از خیال.</div></div><div class="row"><svg data-ic="graph" viewBox="-32 -32 64 64"></svg><div><div class="nm ">LangGraph</div><div class="src">حافظه و چک‌پوینت</div></div><div class="use">هر قدم زندگی را ذخیره می‌کند. <b>پیش از هر دنیا یک نقطه‌ی بازگشت می‌سازد</b> که بعد از مرگ به آن برمی‌گردیم.</div></div></div>
+  <div class="foot"><span>منابع کامل در مستندات پروژه</span><span class="n">۱۲ از ۱۳</span></div>
+</section>
+
+<!-- 12 -->
+<section class="s" id="s12">
+  <svg data-f="end"></svg>
+  <div class="head">
+    <div class="kick">آینده</div>
+    <h2>بعد، دنیاهای دیگران</h2>
+    <p class="lead">هنرمندان دیگر هم دنیای خودشان را وصل می‌کنند. ری شاید در دنیای یکی بماند و <b>نسخه‌ای از او</b> شود، یا از دنیایی به دنیای دیگر برود و خودش بماند.</p>
+  </div>
+  <div class="quote" style="top:1010px;font-size:34px">ری یک اثر هنری است. علم روش فکر کردن را می‌دهد؛<br>معیار آخر، <b>زیبایی و معنا</b>ست.</div>
+  <div class="foot"><span>Ray · Kawe · 2026</span><span class="n">۱۳ از ۱۳</span></div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={bg:'#06070b',ink:'#eeedf3',soft:'#b4b3c2',mute:'#77768a',faint:'#3a3a4a',rule:'#1b1c26',ray:'#71e4f2',world:'#ff4f6e',kawe:'#f5bd72'};
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function T(p,x,y,s,a={}){const e=el('text',Object.assign({x,y,'font-family':'E','font-size':22,fill:C.soft,'text-anchor':'middle',direction:'rtl'},a),p);e.textContent=s;return e}
+function L(p,x,y,s,a={}){return T(p,x,y,s,Object.assign({'font-family':'E',direction:'ltr'},a))}
+function defs(svg){const d=el('defs',{},svg);
+  const g=el('filter',{id:'gl',x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:5,result:'b'},g);const m=el('feMerge',{},g);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
+  const g2=el('filter',{id:'soft',x:'-60%',y:'-60%',width:'220%',height:'220%'},d);el('feGaussianBlur',{stdDeviation:18},g2);
+  [['a',C.mute],['ar',C.ray],['aw',C.world],['ak',C.kawe]].forEach(([id,c])=>{const mk=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},d);el('path',{d:'M1 1L9 5L1 9',fill:'none',stroke:c,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},mk)});
+  return d}
+const nz=(a,ph)=>Math.sin(a*3+ph)*.5+Math.sin(a*5+ph*1.7)*.3+Math.sin(a*9+ph*2.3)*.2;
+function radius(a,r,o){let rr=r*(1+(o.wob??.07)*nz(a,o.ph||0));if(o.spikes){rr+=r*(o.sp||.45)*Math.pow(Math.max(0,Math.cos(a*o.spikes+(o.ph||0))),16)}return rr}
+function contour(r,o){let d='';for(let i=0;i<=220;i++){const a=i/220*Math.PI*2,rr=radius(a,r,o);d+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(2)+' '+(Math.sin(a)*rr*(o.sq||1)).toFixed(2)}return d+'Z'}
+// Ray: a membrane of particles with a faint glowing contour
+function ray(p,x,y,r,o={}){const g=el('g',{transform:`translate(${x} ${y})`},p);const c=o.c||C.ray;
+  if(o.halo!==false)el('circle',{r:r*1.05,fill:c,opacity:o.haloO??.07,filter:'url(#soft)'},g);
+  if(o.fill)el('path',{d:contour(r,o),fill:o.fill},g);
+  el('path',{d:contour(r,o),fill:'none',stroke:c,'stroke-width':o.w??1.2,opacity:o.lineO??.55,filter:o.glow===false?'':'url(#gl)','stroke-dasharray':o.dash||''},g);
+  const n=o.n??Math.round(r*3.2);
+  for(let i=0;i<n;i++){const a=R()*Math.PI*2,rr=radius(a,r,o)+(R()-.5)*(o.jit??r*.06);
+    el('circle',{cx:(Math.cos(a)*rr).toFixed(1),cy:(Math.sin(a)*rr*(o.sq||1)).toFixed(1),r:(R()*(o.pr??1.3)+.35).toFixed(2),fill:c,opacity:(.45+R()*.55).toFixed(2)},g)}
+  return g}
+function callout(p,x1,y1,x2,y2,label,side,col){el('circle',{cx:x1,cy:y1,r:3,fill:col||C.soft},p);
+  const mx=side==='l'?x2-0:x2;el('path',{d:`M${x1} ${y1} L${x2} ${y2} L${side==='l'?x2-40:x2+40} ${y2}`,fill:'none',stroke:C.faint,'stroke-width':1},p);
+  T(p,side==='l'?x2-50:x2+50,y2+7,label,{'text-anchor':side==='l'?'start':'end','font-size':20,fill:col||C.soft})}
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const F={};
+
+// 1 hero
+F.hero=s=>{defs(s);const cx=540,cy=640;
+  [250,330,420].forEach((r,i)=>el('circle',{cx,cy,r,fill:'none',stroke:C.ray,opacity:.10-i*.025,'stroke-width':1,'stroke-dasharray':i===1?'2 7':''},s));
+  for(let i=0;i<72;i++){const a=i/72*Math.PI*2,r1=420,r2=i%6?426:436;el('line',{x1:cx+Math.cos(a)*r1,y1:cy+Math.sin(a)*r1,x2:cx+Math.cos(a)*r2,y2:cy+Math.sin(a)*r2,stroke:C.ray,opacity:.22,'stroke-width':1},s)}
+  ray(s,cx,cy,180,{w:1.6,n:900,pr:1.5,jit:9,ph:1.1,wob:.08,haloO:.12});
+  for(let i=0;i<70;i++){const a=R()*Math.PI*2,r=R()*150;el('circle',{cx:cx+Math.cos(a)*r,cy:cy+Math.sin(a)*r,r:R()*1.1+.3,fill:C.ray,opacity:.25},s)}
+  callout(s,cx+128,cy-128,cx+250,cy-250,'پوسته‌ای که نفس می‌کشد','r',C.soft);
+  callout(s,cx-40,cy+30,cx-220,cy+210,'درونش ژن‌های واقعی','l',C.soft);
+};
+
+// 2 birth
+F.birth=s=>{defs(s);const y=860;
+  const xs=[840,540,240];const labels=['کد اجرا می‌شود','پوسته شکل می‌گیرد','اولین نفس'];
+  const g=el('g',{transform:`translate(${xs[0]-110} ${y-90})`},s);
+  el('rect',{width:220,height:180,rx:16,fill:'#0d0f16',stroke:C.rule},g);
+  ['const body = birthBody()','body.vitality  0.62','body.warmth    0.48','pulse.start()'].forEach((l,i)=>L(g,24,50+i*36,l,{'text-anchor':'start','font-size':17,fill:i===3?C.ray:C.soft}));
+  for(let i=0;i<170;i++){const a=R()*Math.PI*2,rr=60+(R()-.5)*44;el('circle',{cx:xs[1]+Math.cos(a)*rr,cy:y+Math.sin(a)*rr,r:R()*1.4+.4,fill:C.ray,opacity:.25+R()*.6},s)}
+  ray(s,xs[2],y,74,{n:300,jit:7,ph:.6,lineO:.6,haloO:.14});
+  [92,108].forEach((r,k)=>el('circle',{cx:xs[2],cy:y,r,fill:'none',stroke:C.ray,opacity:.16-k*.06,'stroke-dasharray':'2 6'},s));
+  xs.forEach((x,i)=>T(s,x,y+170,labels[i],{fill:i===2?C.ray:C.ink,'font-size':26,'font-weight':700}));
+  T(s,xs[0],y+206,'چند صد خط TypeScript',{fill:C.mute,'font-size':19});T(s,xs[1],y+206,'ذره‌ها کنار هم می‌نشینند',{fill:C.mute,'font-size':19});T(s,xs[2],y+206,'نفس می‌کشد و آرام حرکت می‌کند',{fill:C.mute,'font-size':19});
+  el('path',{d:`M${xs[0]-130} ${y} L${xs[1]+110} ${y}`,stroke:C.faint,'stroke-width':1.4,'marker-end':'url(#a)'},s);
+  el('path',{d:`M${xs[1]-110} ${y} L${xs[2]+120} ${y}`,stroke:C.faint,'stroke-width':1.4,'marker-end':'url(#a)'},s);
+};
+
+// 3 day dial
+F.day=s=>{defs(s);const cx=345,cy=870,r=215;
+  const ang=h=>(h/24)*Math.PI*2-Math.PI/2;
+  const P=(h,rr)=>[cx+Math.cos(ang(h))*rr,cy+Math.sin(ang(h))*rr];
+  const arc=(h1,h2,rr)=>{const[a,b]=P(h1,rr),[c,d]=P(h2,rr);const large=((h2-h1+24)%24)>12?1:0;return `M${a} ${b} A${rr} ${rr} 0 ${large} 1 ${c} ${d}`};
+  el('circle',{cx,cy,r,fill:'none',stroke:C.rule,'stroke-width':1},s);
+  el('path',{d:arc(21.5,6.1,r),fill:'none',stroke:'#2a2b3a','stroke-width':14,'stroke-linecap':'round'},s);
+  el('path',{d:arc(6.35,7.2,r),fill:'none',stroke:C.ray,'stroke-width':14,'stroke-linecap':'round'},s);
+  for(let h=0;h<96;h++){const q=h/4,[a,b]=P(q,r+22),[c,d]=P(q,r+(h%4?27:36));el('line',{x1:a,y1:b,x2:c,y2:d,stroke:h%4?C.faint:C.mute,'stroke-width':1},s)}
+  [[0,0,-14],[6,22,0],[12,0,26],[18,-22,0]].forEach(([h,dx,dy])=>{const[x,y]=P(h,r+62);T(s,x+dx,y+7+dy,fa(String(h).padStart(2,'0'))+':۰۰',{'font-size':17,fill:C.mute})});
+  const[ax,ay]=P(6.28,r);el('circle',{cx:ax,cy:ay,r:9,fill:C.kawe,filter:'url(#gl)'},s);
+  const[jx,jy]=P(7.3,r);el('circle',{cx:jx,cy:jy,r:6,fill:C.ink},s);
+  ray(s,cx,cy,56,{n:200,ph:.3,haloO:.1});
+  // legend
+  const lx=984,items=[['۰۶:۱۷','بیدار می‌شود',C.kawe,'dot'],['ضربان‌ها','پیمایش، تماس، تغییر',C.ray,'bar'],['ناظر','دفترچه‌ی امروز را می‌نویسد',C.ink,'dot'],['خواب','ری تا صبح بعد آرام است',C.mute,'barg']];
+  items.forEach(([a,b,c,k],i)=>{const y=700+i*92;
+    if(k==='dot')el('circle',{cx:lx-8,cy:y-8,r:7,fill:c},s);else el('rect',{x:lx-22,y:y-15,width:22,height:14,rx:7,fill:k==='bar'?c:'#2a2b3a'},s);
+    T(s,lx-40,y,a,{'font-size':23,fill:c,'font-weight':700,'text-anchor':'start'});T(s,lx-40,y+32,b,{'font-size':18,fill:C.mute,'text-anchor':'start'})});
+};
+
+// 4 worlds intake
+F.worlds=s=>{defs(s);const y=900;
+  // phone
+  const p=el('g',{transform:`translate(800 ${y-200})`},s);
+  el('rect',{width:190,height:390,rx:34,fill:'#0c0e14',stroke:C.kawe,'stroke-width':1.5},p);
+  el('rect',{x:74,y:16,width:42,height:8,rx:4,fill:C.faint},p);
+  el('clipPath',{id:'pc'},p);el('rect',{x:14,y:44,width:162,height:250,rx:14},p.lastChild);
+  el('image',{href:'reef.jpg',x:-100,y:44,width:450,height:250,'clip-path':'url(#pc)',preserveAspectRatio:'xMidYMid slice'},p);
+  el('rect',{x:14,y:310,width:162,height:22,rx:6,fill:'#151722'},p);T(p,95,327,'صخره‌ی سرخ',{'font-size':15,fill:C.soft});
+  el('rect',{x:40,y:344,width:110,height:30,rx:15,fill:C.kawe},p);T(p,95,365,'فرستادن',{'font-size':16,fill:'#1a1206','font-weight':700});
+  T(s,895,y+235,'از گوشی کاوه',{'font-size':21,fill:C.kawe,'font-weight':600});
+  // path to gate
+  el('path',{d:`M780 ${y} C720 ${y},700 ${y},650 ${y}`,fill:'none',stroke:C.mute,'stroke-width':1.2,'marker-end':'url(#a)'},s);
+  // gate
+  el('circle',{cx:560,cy:y,r:80,fill:'#0c0e14',stroke:C.rule},s);
+  el('path',{d:`M528 ${y} l22 22 l42 -48`,fill:'none',stroke:C.ray,'stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},s);
+  T(s,560,y+125,'دربان',{'font-size':24,fill:C.ink,'font-weight':600});
+  ['نوع و حجم فایل','تکراری نیست','مکان عکس پاک شد'].forEach((t,i)=>{T(s,560,y+165+i*32,t,{'font-size':18,fill:C.mute})});
+  el('path',{d:`M470 ${y} L400 ${y}`,fill:'none',stroke:C.mute,'stroke-width':1.2,'marker-end':'url(#a)'},s);
+  // queue as stacked frames
+  for(let i=3;i>=0;i--){const x=96+i*46,yy=y-120,w=180,h=240;
+    if(i===0){el('clipPath',{id:'qc'},s.querySelector('defs'));el('rect',{x,y:yy,width:w,height:h,rx:16},s.querySelector('#qc'));el('image',{href:'reef.jpg',x:x-120,y:yy,width:440,height:h,'clip-path':'url(#qc)',preserveAspectRatio:'xMidYMid slice'},s);el('rect',{x,y:yy,width:w,height:h,rx:16,fill:'none',stroke:C.world,'stroke-width':2},s)}
+    else{el('rect',{x,y:yy,width:w,height:h,rx:16,fill:'#0c0e14',stroke:C.faint,'stroke-width':1,'stroke-dasharray':'4 6'},s)}}
+  ray(s,186,y-150,26,{n:90,ph:2,haloO:.15});
+  T(s,186,y+165,'دنیای فعلی',{'font-size':22,fill:C.world,'font-weight':600});
+  T(s,290,y+205,'صف دنیاها',{'font-size':19,fill:C.mute});
+};
+
+// 5 loop
+F.loop=s=>{defs(s);const cx=540,cy=610,R0=140,RR=250;
+  el('clipPath',{id:'lc'},s.querySelector('defs'));el('circle',{cx,cy,r:R0},s.querySelector('#lc'));
+  el('image',{href:'reef.jpg',x:cx-270,y:cy-R0,width:540,height:300,'clip-path':'url(#lc)',preserveAspectRatio:'xMidYMid slice',opacity:.85},s);
+  el('circle',{cx,cy,r:R0,fill:'none',stroke:C.world,opacity:.5},s);
+  ray(s,cx-10,cy+5,34,{n:120,ph:2.2,fill:'rgba(6,7,11,.45)',haloO:.2});
+  el('circle',{cx,cy,r:RR,fill:'none',stroke:C.rule,'stroke-width':1},s);
+  const st=[[-90,'شناختن',C.ray],[0,'درآمیختن',C.world],[90,'شدن',C.ink],[180,'به یاد داشتن',C.kawe]];
+  // arcs (counter-clockwise in screen = right->top->left in RTL reading)
+  const pt=(deg,r)=>[cx+Math.cos(deg*Math.PI/180)*r,cy+Math.sin(deg*Math.PI/180)*r];
+  const ids={[C.ray]:'ar',[C.world]:'aw',[C.ink]:'a',[C.kawe]:'ak'};
+  for(let i=0;i<4;i++){const a1=st[i][0],a2=st[(i+1)%4][0];const s1=a1+14,s2=(a2<a1?a2+360:a2)-14;const[x1,y1]=pt(s1,RR),[x2,y2]=pt(s2,RR);
+    el('path',{d:`M${x1} ${y1} A${RR} ${RR} 0 0 1 ${x2} ${y2}`,fill:'none',stroke:st[i][2],'stroke-width':1.6,opacity:.75,'marker-end':`url(#${ids[st[i][2]]})`},s)}
+  st.forEach(([deg,lab,c],i)=>{const[x,y]=pt(deg,RR);el('circle',{cx:x,cy:y,r:34,fill:C.bg,stroke:c,'stroke-width':1.5},s);
+    const g=el('g',{transform:`translate(${x} ${y})`},s);
+    if(i===0){el('circle',{r:12,fill:'none',stroke:c,'stroke-width':1.5},g);el('line',{x1:9,y1:9,x2:17,y2:17,stroke:c,'stroke-width':2,'stroke-linecap':'round'},g)}
+    if(i===1){el('circle',{r:4,fill:c},g);el('circle',{r:11,fill:'none',stroke:c,opacity:.6},g);el('circle',{r:18,fill:'none',stroke:c,opacity:.3},g)}
+    if(i===2){el('path',{d:contour(13,{spikes:6,sp:.5,wob:.05}),fill:'none',stroke:c,'stroke-width':1.5},g)}
+    if(i===3){[-8,0,8].forEach((dy,k)=>el('line',{x1:-11,y1:dy,x2:11-(k===2?8:0),y2:dy,stroke:c,'stroke-width':1.6,'stroke-linecap':'round'},g))}
+    const[lx,ly]=pt(deg,RR+(deg===0||deg===180?100:62));T(s,lx,ly+8,lab,{'font-size':24,fill:c,'font-weight':600})});
+  // scan markers inside the world
+  [[cx+70,cy-60],[cx-75,cy+55],[cx+40,cy+95]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:13,fill:'none',stroke:C.ray,'stroke-width':1.4},s);el('circle',{cx:x,cy:y,r:2.5,fill:C.ray},s)});
+  el('line',{x1:96,y1:965,x2:984,y2:965,stroke:C.rule},s);
+};
+
+// 6 contact
+F.contact=s=>{defs(s);const y0=620;
+  // left: zoomed world patch with a sharp edge, Ray touching
+  el('clipPath',{id:'zc'},s.querySelector('defs'));el('rect',{x:96,y:y0,width:420,height:520,rx:20},s.querySelector('#zc'));
+  el('image',{href:'reef.jpg',x:-260,y:y0-120,width:1300,height:725,'clip-path':'url(#zc)',preserveAspectRatio:'xMidYMid slice',opacity:.8},s);
+  el('rect',{x:96,y:y0,width:420,height:520,rx:20,fill:'none',stroke:C.rule},s);
+  ray(s,300,y0+300,58,{n:200,ph:1.7,spikes:0,fill:'rgba(6,7,11,.5)',haloO:.2});
+  el('circle',{cx:380,cy:y0+215,r:26,fill:'none',stroke:C.world,'stroke-width':2},s);el('circle',{cx:380,cy:y0+215,r:4,fill:C.world},s);
+  T(s,306,y0+560,'ری به یک لبه‌ی تیز نزدیک شده',{'font-size':19,fill:C.mute});
+  // arrow to message
+  el('path',{d:`M410 ${y0+215} C520 ${y0+215},540 ${y0+150},610 ${y0+150}`,fill:'none',stroke:C.world,'stroke-width':1.4,'marker-end':'url(#aw)'},s);
+  // message pill
+  el('rect',{x:620,y:y0+118,width:364,height:64,rx:32,fill:'#170a10',stroke:C.world},s);
+  T(s,802,y0+159,'پیام: تنش',{'font-size':24,fill:C.world,'font-weight':600});
+  el('path',{d:`M802 ${y0+192} L802 ${y0+250}`,stroke:C.mute,'stroke-width':1.2,'marker-end':'url(#a)'},s);
+  // model box
+  el('rect',{x:620,y:y0+260,width:364,height:84,rx:16,fill:'#0c0e14',stroke:C.rule},s);
+  L(s,802,y0+300,'CellGemma',{'font-size':24,fill:C.ink,'font-weight':600});T(s,802,y0+330,'مدل سلولی گوگل',{'font-size':17,fill:C.mute});
+  el('path',{d:`M802 ${y0+354} L802 ${y0+400}`,stroke:C.mute,'stroke-width':1.2,'marker-end':'url(#a)'},s);
+  // gene bars
+  const genes=[['HSPA1A',.9],['FOS',.7],['VIM',.5],['MKI67',-.6],['CCND1',-.8]];
+  genes.forEach(([g,v],i)=>{const yy=y0+430+i*42,mid=802;el('line',{x1:mid,y1:yy-14,x2:mid,y2:yy+14,stroke:C.faint},s);
+    const w=Math.abs(v)*150;el('rect',{x:v>0?mid:mid-w,y:yy-9,width:w,height:18,rx:3,fill:v>0?C.world:C.ray,opacity:.85},s);
+    L(s,v>0?mid-14:mid+14,yy+6,g,{'font-size':15,fill:C.soft,'text-anchor':v>0?'end':'start'})});
+  T(s,875,y0+650,'بالا',{'font-size':17,fill:C.world});T(s,730,y0+650,'پایین',{'font-size':17,fill:C.ray});
+};
+
+// 7 genome
+F.genome=s=>{defs(s);const top=640,bot=1060;
+  // inner rail
+  el('line',{x1:96,y1:top,x2:984,y2:top,stroke:C.world,opacity:.5},s);
+  const genes=['ACTB','MKI67','HSPA1A','VIM','TP53','IL6','MYC','SOX2'];const st=[0,-1,1,1,0,1,-1,0];
+  genes.forEach((g,i)=>{const x=940-i*112;el('rect',{x:x-50,y:top-22,width:100,height:44,rx:22,fill:C.bg,stroke:st[i]>0?C.world:st[i]<0?C.ray:C.faint},s);L(s,x,top+6,g,{'font-size':15,fill:st[i]>0?'#ff93a6':st[i]<0?'#9eeaf4':C.soft})});
+  T(s,984,top-52,'رشته‌ی درونی',{'font-size':24,fill:C.world,'font-weight':700,'text-anchor':'start'});T(s,760,top-52,'هر کلمه یک ژن واقعی است؛ CellGemma ترتیبشان را عوض می‌کند',{'font-size':19,fill:C.mute,'text-anchor':'start'});
+  // outer rail: cell body strip
+  el('line',{x1:96,y1:bot,x2:984,y2:bot,stroke:C.ray,opacity:.5},s);
+  for(let i=0;i<52;i++)for(let j=-2;j<=2;j++){const x=960-i*17,yy=bot+j*17;const on=Math.abs(j)<=(1.6+Math.sin(i*.45)*1.2);if(on){const edge=Math.abs(j)>=Math.floor(1.6+Math.sin(i*.45)*1.2);el('rect',{x:x-6,y:yy-6,width:12,height:12,rx:3,fill:edge?C.ray:'#164954',opacity:edge?.95:.8},s)}}
+  T(s,984,bot+82,'رشته‌ی بیرونی',{'font-size':24,fill:C.ray,'font-weight':700,'text-anchor':'start'});T(s,760,bot+82,'قانون رشد بدن، سلول به سلول؛ با جهش و انتخاب عوض می‌شود',{'font-size':19,fill:C.mute,'text-anchor':'start'});
+  // bridge rungs
+  const prog=['تکثیر','تنش','حرکت','سوخت‌وساز','آرامش','تمایز'];
+  prog.forEach((p,i)=>{const x=900-i*152;el('line',{x1:x,y1:top+30,x2:x,y2:bot-50,stroke:C.kawe,opacity:.35,'stroke-dasharray':'2 6'},s);
+    el('rect',{x:x-62,y:(top+bot)/2-24,width:124,height:48,rx:24,fill:'#140f07',stroke:C.kawe,'stroke-opacity':.7},s);T(s,x,(top+bot)/2+8,p,{'font-size':20,fill:C.kawe})});
+  T(s,540,(top+bot)/2-60,'پل: گروه‌های ژن را به ویژگی‌های بدن ترجمه می‌کند',{'font-size':20,fill:C.soft});
+};
+
+// 8 death: two attempts
+F.death=s=>{defs(s);const xs=900,xe=150;
+  const lane=(y,label,dies)=>{T(s,984,y-104,label,{'font-size':21,fill:C.mute,'text-anchor':'start'});
+    el('line',{x1:xs,y1:y,x2:dies?330:xe,y2:y,stroke:C.faint,'stroke-width':2,'stroke-dasharray':'1 9','stroke-linecap':'round'},s);
+    // flag
+    el('line',{x1:xs+40,y1:y+10,x2:xs+40,y2:y-60,stroke:C.kawe,'stroke-width':2},s);el('path',{d:`M${xs+40} ${y-60} L${xs+4} ${y-48} L${xs+40} ${y-36}Z`,fill:C.kawe},s);
+    const vit=dies?[1,.6,.25,.04]:[1,.7,.55,.6,.8];
+    vit.forEach((v,i)=>{const x=xs-80-i*150;if(dies&&i===3){
+        el('circle',{cx:x,cy:y,r:30,fill:'#170a10',stroke:C.world,'stroke-width':1.5},s);el('path',{d:`M${x-10} ${y-10}L${x+10} ${y+10}M${x+10} ${y-10}L${x-10} ${y+10}`,stroke:C.world,'stroke-width':3,'stroke-linecap':'round'},s);T(s,x,y+68,'مرگ',{'font-size':21,fill:C.world,'font-weight':700});return}
+      ray(s,x,y,24+v*6,{n:70,ph:i+(dies?0:3),wob:.08+(1-v)*.25,lineO:.25+v*.4,c:v<.3?C.mute:C.ray,haloO:.06*v,glow:v>.3});
+      el('rect',{x:x-32,y:y+46,width:64,height:5,rx:2.5,fill:C.rule},s);el('rect',{x:x+32-64*v,y:y+46,width:64*v,height:5,rx:2.5,fill:v<.3?C.world:C.ray},s)});
+    if(!dies){el('path',{d:`M${xe+40} ${y} L${xe-10} ${y}`,stroke:C.ray,'stroke-width':1.5,'marker-end':'url(#ar)'},s);T(s,xe+20,y+70,'زنده ماند',{'font-size':21,fill:C.ray,'font-weight':700})}};
+  lane(700,'تلاش اول',true);
+  lane(1030,'تلاش دوم، از همان چک‌پوینت',false);
+  // return path
+  el('path',{d:`M${xs-530} 760 C${xs-530} 900, 700 975, 890 985`,fill:'none',stroke:C.kawe,'stroke-width':1.5,'stroke-dasharray':'6 7','marker-end':'url(#ak)'},s);
+  T(s,345,858,'برمی‌گردد به لحظه‌ی قبل از ورود',{'font-size':20,fill:C.kawe,'text-anchor':'start'});
+  T(s,984,1185,'نوار زیر هر ری: سرزندگی',{'font-size':18,fill:C.mute,'text-anchor':'start'});
+};
+
+// 9 forces: split awake/dormant with bars
+F.forces=s=>{defs(s);const x0=96,y0=520,w=888,h=430;
+  el('clipPath',{id:'fA'},s.querySelector('defs'));el('path',{d:`M${x0+w*.56} ${y0} L${x0+w} ${y0} L${x0+w} ${y0+h} L${x0+w*.44} ${y0+h}Z`},s.querySelector('#fA'));
+  el('clipPath',{id:'fB'},s.querySelector('defs'));el('path',{d:`M${x0} ${y0} L${x0+w*.56} ${y0} L${x0+w*.44} ${y0+h} L${x0} ${y0+h}Z`},s.querySelector('#fB'));
+  el('clipPath',{id:'fR'},s.querySelector('defs'));el('rect',{x:x0,y:y0,width:w,height:h,rx:20},s.querySelector('#fR'));
+  const g=el('g',{'clip-path':'url(#fR)'},s);
+  el('image',{href:'reef.jpg',x:x0,y:y0,width:w,height:h,'clip-path':'url(#fA)',preserveAspectRatio:'xMidYMid slice'},g);
+  el('image',{href:'dormant.jpg',x:x0,y:y0,width:w,height:h,'clip-path':'url(#fB)',preserveAspectRatio:'xMidYMid slice'},g);
+  el('line',{x1:x0+w*.56,y1:y0,x2:x0+w*.44,y2:y0+h,stroke:C.ink,'stroke-width':2},s);
+  T(s,x0+w-24,y0+44,'بیدار',{'font-size':22,fill:C.ink,'font-weight':700,'text-anchor':'start'});
+  T(s,x0+24,y0+44,'خاموش‌تر',{'font-size':22,fill:C.ink,'font-weight':700,'text-anchor':'end'});
+  const F2=[['سرزندگی',.72,.52],['گرما',.64,.22],['تنش',.76,.86],['فرسایش',.68,.92],['انسجام',.78,.78]];
+  F2.forEach(([n,a,b],i)=>{const y=y0+h+90+i*44;T(s,984,y+7,n,{'font-size':21,fill:C.soft,'text-anchor':'start'});
+    const bx=330,bw=480;el('line',{x1:bx,y1:y,x2:bx+bw,y2:y,stroke:C.rule,'stroke-width':1},s);
+    const pa=bx+bw*a,pb=bx+bw*b;el('line',{x1:Math.min(pa,pb),y1:y,x2:Math.max(pa,pb),y2:y,stroke:C.soft,'stroke-width':2,opacity:.5},s);
+    el('circle',{cx:pb,cy:y,r:7,fill:C.bg,stroke:C.ray,'stroke-width':2},s);el('circle',{cx:pa,cy:y,r:7,fill:C.world},s);
+    T(s,bx-24,y+6,fa(a.toFixed(2).replace('.','٫'))+'  به  '+fa(b.toFixed(2).replace('.','٫')),{'font-size':16,fill:C.mute,'text-anchor':'end'})});
+  el('circle',{cx:250,cy:y0+h+40,r:6,fill:C.world},s);T(s,236,y0+h+46,'بیدار',{'font-size':17,fill:C.mute,'text-anchor':'start'});
+  el('circle',{cx:150,cy:y0+h+40,r:6,fill:C.bg,stroke:C.ray,'stroke-width':2},s);T(s,136,y0+h+46,'خاموش‌تر',{'font-size':17,fill:C.mute,'text-anchor':'start'});
+  T(s,984,y0+h+46,'نیروهای دنیا',{'font-size':19,fill:C.ink,'font-weight':600,'text-anchor':'start'});
+};
+
+// 10 daily: journal card + film strip
+F.daily=s=>{defs(s);
+  el('rect',{x:96,y:420,width:888,height:520,rx:24,fill:'#0b0d13',stroke:C.rule},s);
+  el('line',{x1:930,y1:420,x2:930,y2:940,stroke:C.world,opacity:.25},s);
+  // film strip
+  const y=1010;el('rect',{x:96,y,width:888,height:200,rx:18,fill:'#0b0d13',stroke:C.rule},s);
+  for(let i=0;i<34;i++){el('rect',{x:112+i*25.5,y:y+12,width:12,height:9,rx:2,fill:C.rule},s);el('rect',{x:112+i*25.5,y:y+179,width:12,height:9,rx:2,fill:C.rule},s)}
+  const fr=[[0,0,C.ray],[0,0,C.ray],[4,.3,C.ray],[6,.45,C.ray],[6,.35,C.kawe]];
+  fr.forEach(([sp,spv,c],i)=>{const x=890-i*172;el('rect',{x:x-78,y:y+32,width:156,height:136,rx:8,fill:C.bg},s);ray(s,x,y+100,30+i*2,{n:110,ph:i*.8,spikes:sp,sp:spv,c,haloO:.12})});
+  T(s,984,y+240,'ویدیوی چندثانیه‌ای: حال امروز ری، کنار روزهای قبل',{'font-size':19,fill:C.mute,'text-anchor':'start'});
+};
+
+// 11 agents route
+F.agents=s=>{defs(s);
+  const A=[['هماهنگ‌کننده','همه را به نوبت صدا می‌زند',C.soft],['دربان','دنیای تازه را می‌پذیرد',C.kawe],['پیمایشگر','نشانه‌ها را پیدا می‌کند',C.ray],['مترجم','نشانه را پیام می‌کند',C.ray],['موتور تعامل','CellGemma و رشد بدن',C.world],
+           ['خود','بدن و ژنوم ری',C.ray],['نگهبان مرگ','مرگ را می‌بیند و برمی‌گرداند',C.world],['راهبر نوبت','وقت رفتن را می‌گوید',C.soft],['بایگان','همه چیز را نگه می‌دارد',C.soft],['ناظر','دفترچه را می‌نویسد',C.kawe]];
+  const rows=[640,1000],xs=[910,722,540,358,170];
+  // bold route
+  el('path',{d:`M${xs[0]+60} ${rows[0]} L${xs[4]} ${rows[0]} C${xs[4]-110} ${rows[0]}, ${xs[4]-110} ${rows[1]}, ${xs[4]} ${rows[1]} L${xs[0]+60} ${rows[1]}`,fill:'none',stroke:C.ray,'stroke-width':3,opacity:.35},s);
+  A.forEach(([n,d,c],i)=>{const r=i<5?0:1,k=r?4-(i-5):i;const x=xs[k],y=rows[r];
+    el('circle',{cx:x,cy:y,r:30,fill:C.bg,stroke:c,'stroke-width':1.6},s);
+    ray(s,x,y,13,{n:40,ph:i,c,halo:false,lineO:.5,pr:.9});
+    T(s,x,y+70,n,{'font-size':23,fill:c,'font-weight':700});T(s,x,y+102,d,{'font-size':16,fill:C.mute})});
+  // token
+  el('circle',{cx:xs[2]-91,cy:rows[0],r:6,fill:C.ray,filter:'url(#gl)'},s);
+  T(s,1000,rows[0]-60,'شروع روز',{'font-size':18,fill:C.mute,'text-anchor':'start'});T(s,1000,rows[1]-60,'پایان روز',{'font-size':18,fill:C.mute,'text-anchor':'start'});
+};
+
+// 12 future constellation
+F.end=s=>{defs(s);const cx=540,cy=760;
+  const arts=[[230,610,C.world],[300,890,'#b088f0'],[850,620,C.kawe],[800,900,'#5fd0a0'],[540,560,'#e0a0d0']];
+  arts.forEach(([x,y,c],i)=>{el('path',{d:`M${cx} ${cy} Q${(cx+x)/2+(i%2?40:-40)} ${(cy+y)/2} ${x} ${y}`,fill:'none',stroke:c,opacity:.35,'stroke-dasharray':'3 8','stroke-linecap':'round'},s);
+    el('rect',{x:x-62,y:y-42,width:124,height:84,rx:14,fill:'#0b0d13',stroke:c,'stroke-opacity':.8},s);
+    for(let k=0;k<3;k++)el('path',{d:`M${x-44} ${y+18-k*12} Q${x} ${y-24-k*10+i*3} ${x+44} ${y+12-k*12}`,fill:'none',stroke:c,opacity:.9-k*.25,'stroke-width':1.6},s)});
+  ray(s,cx,cy,56,{n:200,ph:.5,haloO:.15});
+  T(s,cx,cy+110,'ری',{'font-size':22,fill:C.ray,'font-weight':700});
+  el('line',{x1:96,y1:960,x2:984,y2:960,stroke:C.rule},s);
+};
+
+
+// science icons
+const IC={
+ nasa:g=>{el('circle',{r:22,fill:'none',stroke:C.ray,'stroke-width':1.4},g);el('circle',{r:12,fill:'none',stroke:C.ray,opacity:.5},g);el('line',{x1:0,y1:0,x2:18,y2:-14,stroke:C.ray,'stroke-width':1.6},g);[[8,-6],[-10,8],[14,10]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.2,fill:C.ray},g))},
+ cell:g=>{[-14,-5,4,13].forEach((y,i)=>{const w=[30,22,34,16][i];el('rect',{x:i%2?-4:-26,y:y-3,width:w,height:6,rx:3,fill:i%2?C.ray:C.world,opacity:.9},g)})},
+ nca:g=>{for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const d=Math.hypot(i,j);if(d<2.6)el('rect',{x:i*10-4,y:j*10-4,width:8,height:8,rx:2,fill:C.ray,opacity:d>1.8?1:.35},g)}},
+ alife:g=>{ray(g,0,0,17,{n:60,halo:false,lineO:.6,ph:1,c:C.soft,pr:.9});el('circle',{r:26,fill:'none',stroke:C.faint,'stroke-dasharray':'2 5'},g)},
+ gemma:g=>{el('rect',{x:-18,y:-24,width:36,height:48,rx:5,fill:'none',stroke:C.kawe,'stroke-width':1.4},g);[-12,-4,4,12].forEach((y,i)=>el('line',{x1:-10,y1:y,x2:i===3?2:10,y2:y,stroke:C.kawe,'stroke-width':1.6,'stroke-linecap':'round'},g))},
+ graph:g=>{const P=[[-20,10],[-6,-12],[8,8],[22,-10]];el('path',{d:'M'+P.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:C.soft,'stroke-width':1.4},g);P.forEach(([x,y],i)=>el('circle',{cx:x,cy:y,r:i===1?6:4,fill:i===1?C.kawe:C.bg,stroke:i===1?C.kawe:C.soft,'stroke-width':1.4},g))}
+};
+document.querySelectorAll('svg[data-ic]').forEach(sv=>{defs(sv);IC[sv.dataset.ic](el('g',{},sv))});
+document.querySelectorAll('svg[data-f]').forEach(svg=>{svg.setAttribute('viewBox','0 0 1080 1350');F[svg.dataset.f](svg)});
+}
+</script>
+</body>
+</html>

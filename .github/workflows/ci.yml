@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  prototype:
+    name: Prototype (TypeScript build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  golden-render:
+    name: World engine (golden render)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+      - run: pip install numpy pillow
+      - run: make -C engine
+      - run: python tools/check_golden.py --out golden-out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-renders
+          path: golden-out/
