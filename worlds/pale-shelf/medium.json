@@ -1,0 +1,12 @@
+{
+  "id": "pale-shelf",
+  "title": "Pale Shelf",
+  "artist": "Kawe",
+  "kind": "image",
+  "addedAt": "2026-12-06",
+  "status": "queued",
+  "rules": {
+    "auto": true,
+    "overrides": {}
+  }
+}
