@@ -188,9 +188,10 @@ afterEach(() => {
 });
 
 describe("listWorlds", () => {
-  it("finds crimson-reef in the repository worlds directory", () => {
+  it("finds crimson-reef and pale-shelf in the repository worlds directory", () => {
     const worlds = listWorlds();
     expect(worlds).toContain("crimson-reef");
+    expect(worlds).toContain("pale-shelf");
     expect(worlds).not.toContain("README.md");
   });
 
