@@ -1,43 +1,33 @@
 # Next task: P4-3 — ZeroGPU Space with `respond` + GPU budget measurement
 
-> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for the next unticked task (default **P4-4**: TypeScript CellGemma client with retries/timeouts).
+> Any agent: this is the only task to do now. Space **source is already in-repo**; finish by deploying (Kawe) and writing real timings. When fully done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-4**.
 
-**Phase:** 4, Interaction engines  ·  **Depends on:** P4-2 (load note) — done  ·  **Size:** medium (Space + local call script; needs Kawe HF account / secrets)
+**Phase:** 4, Interaction engines  ·  **Depends on:** P4-2 — done; **HF account + deploy (Kawe)** ·  **Size:** remaining = deploy + one timed call
 
 ## Why
 
-P4-2 showed weights (~15.6 GB) fit ZeroGPU’s 48 GB without quantization, but could not measure wall-clock generate time (no CUDA / no HF token on the agent VM). A personal Hugging Face Space with ZeroGPU must expose one `respond` entrypoint and record GPU seconds per request against the 5-minute/day free budget (Q-01 timing half).
+P4-2 proved ~15.6 GB fits ZeroGPU without quantize. Wall-clock generate still blocks Q-01. The Gradio Space app and call script are written; they must run on a real ZeroGPU Space owned by Kawe.
 
-## Current state
-
-```
-docs/notes/cellgemma-load.md   memory verdict + blocked local generate
-tools/cellgemma_probe.py       tokenizer / Hub probe (no full weights)
-src/engines/mock.ts            InteractionEngine mock only
-Q-01                           half-answered (memory yes; timing open)
-Q-02                           HF account age — still open (ask Kawe)
-```
-
-## Target state
+## Current state (scaffolding done — timings missing)
 
 ```
-spaces/cellgemma-ray/   or docs pointing at the Space URL Kawe owns
-  app.py / README       ZeroGPU Space: load CellGemma once, respond(genes, perturbation) -> +/- gene ranks
-tools/call_cellgemma_space.py   local script that hits the Space and prints timings
-docs/notes/cellgemma-space.md   Persian: URL, cold/warm times, GPU-sec/request, daily budget estimate
+spaces/cellgemma-ray/app.py          Gradio + @spaces.GPU respond (Stage 1)
+spaces/cellgemma-ray/requirements.txt
+spaces/cellgemma-ray/README.md       Deploy instructions
+tools/call_cellgemma_space.py        Client; needs CELLGEMMA_SPACE + HF_TOKEN
+docs/notes/cellgemma-space.md        Blocked-deploy note (no wall_sec yet)
+Q-02 / Q-08                          Account age + token/deploy blocker in DEVELOPMENT.md §7
 ```
 
-## Steps
+## Remaining steps
 
-1. Confirm Q-02 with Kawe if needed (HF account ≥ 30 days for ZeroGPU). Token only in GitHub Secrets / HF Space secrets — never commit.
-2. Create (or document) a Gradio/FastAPI Space on ZeroGPU that:
-   - loads `google/cellgemma-e4b` once (bf16, `device_map="auto"`),
-   - accepts ranked gene list + perturbation text (artistic labels OK; keep card prompt template),
-   - returns ranked `+GENE` / `-GENE` text (Stage 1 only is enough),
-   - logs wall time and `@spaces.GPU` duration when available.
-3. Call it once from `tools/call_cellgemma_space.py` (env `HF_TOKEN` / Space URL).
-4. Persian note: cold load, warm respond, GPU seconds, how many contacts fit in 5 minutes.
-5. Do **not** build the production TypeScript client (**P4-4**). Do not map to `GeneShift[]` yet (**P4-6**).
+1. Kawe: confirm Q-02 (HF account ≥ 30 days, verified email).
+2. Create Space from `spaces/cellgemma-ray/` with **ZeroGPU** hardware.
+3. Set `HF_TOKEN` + `CELLGEMMA_SPACE` locally (never commit).
+4. Run `python3 tools/call_cellgemma_space.py` (cold then warm if possible).
+5. Fill real numbers into `docs/notes/cellgemma-space.md` (URL, cold/warm `wall_sec`, GPU-sec estimate, contacts/day under 5 minutes).
+6. Tick **P4-3**, phase 4 → ۳/۷, section 8 line; update Q-01 if budget is answerable.
+7. Rewrite this file for **P4-4: TypeScript CellGemma client with retry + timeout**.
 
 ## Acceptance
 
@@ -45,18 +35,14 @@ docs/notes/cellgemma-space.md   Persian: URL, cold/warm times, GPU-sec/request, 
 npm test
 npm run build
 test -f docs/notes/cellgemma-space.md
-# Space reachable with one successful respond (document if Kawe must deploy)
+# Plus: one successful Space respond with recorded wall_sec in the note
+python3 tools/call_cellgemma_space.py   # requires CELLGEMMA_SPACE + HF_TOKEN
 ```
-
-If the agent cannot deploy the Space (missing HF credentials), write the Space source under the repo, document the blocked deploy, and leave deploy to Kawe — still tick only when a real timing note exists **or** stop and put the blocker under DEVELOPMENT.md §7.
 
 ## Out of scope
 
-- TS client retries (**P4-4**).
-- Kaggle fallback (**P4-5**).
-- `GeneShift` parsing (**P4-6**).
+- TS client (**P4-4**), Kaggle (**P4-5**), `GeneShift` parsing (**P4-6**).
 
-## When done
+## If still blocked
 
-- Tick **P4-3**, phase 4 → ۳/۷, section 8 line; update Q-01 if timings answer the day budget.
-- Rewrite this file for **P4-4: TypeScript CellGemma client with retry + timeout**.
+Do not tick P4-3. Keep §7 blockers updated; do not invent timings.

@@ -375,13 +375,14 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 
 | شناسه | موضوع | وضعیت | اقدام |
 | --- | --- | --- | --- |
-| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | نیمه‌پاسخ | P4-2: وزن ≈۱۵٫۶ گیگ بدون کوانتیزه روی ۴۸ گیگ جا می‌شود؛ زمان generate هنوز با P4-3 روی Space |
-| Q-02 | حساب Hugging Face کاوه دست‌کم ۳۰ روز سابقه دارد؟ (شرط ZeroGPU) | باز | از کاوه بپرس |
+| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | نیمه‌پاسخ | P4-2: وزن ≈۱۵٫۶ گیگ بدون کوانتیزه؛ زمان generate منتظر Deploy واقعی Space (P4-3) |
+| Q-02 | حساب Hugging Face کاوه دست‌کم ۳۰ روز سابقه دارد؟ (شرط ZeroGPU) | باز | از کاوه بپرس؛ پیش‌نیاز Host کردن ZeroGPU |
 | Q-03 | کانال خبر روزانه: ایمیل، تلگرام یا اعلان GitHub؟ | باز | تصمیم کاوه، پیش از P6-7 |
 | Q-04 | ریپو عمومی است؛ آثار و دفترچه خصوصی بمانند؟ | باز | تصمیم کاوه، پیش از P10 |
 | Q-05 | Gemma در لایه‌ی رایگان Gemini API در دسترس است و سقفش چقدر است؟ | باز | P7-1 در AI Studio بررسی کند |
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
+| Q-08 | Deploy اسپیس `spaces/cellgemma-ray/` + `HF_TOKEN` برای زمان‌سنجی | مسدود | Agent توکن/حساب ندارد؛ کاوه Space را بسازد و `tools/call_cellgemma_space.py` را یک‌بار اجرا کند |
 
 ---
 
@@ -405,5 +406,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | — | P3-5: افراز کُنام‌های قطعی روی crimson-reef از سیگنال‌های Surveyor | P3-6 |
 | ۲۰۲۶-۱۲-۰۶ | — | P3-6: Medium تصویری pale-shelf + تست‌های مشترک روی هر دو دنیا؛ فاز ۳ کامل | P4-2 |
 | ۲۰۲۶-۱۲-۰۶ | — | P4-2: پروب tokenizer/Hub برای cellgemma-e4b؛ وزن ۱۵٫۶ گیگ؛ generate محلی مسدود؛ Q-01 نیمه‌پاسخ | P4-3 |
+| ۲۰۲۶-۱۲-۰۶ | — | P4-3 scaffolding: Space Gradio + اسکریپت تماس؛ Deploy/زمان‌سنجی مسدود (Q-08)؛ P4-3 هنوز بدون تیک | P4-3 (Deploy کاوه) |
 
 </div>
