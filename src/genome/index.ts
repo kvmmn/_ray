@@ -43,3 +43,18 @@ export {
   type AddMediumMarkInput,
   type EndOfTurnMark,
 } from "./epigenome";
+export {
+  createInitialInnerStrand,
+  getInitialInnerGenes,
+  INITIAL_CELL_PROFILE,
+  INITIAL_INNER_STRAND,
+  type InitialCellProfile,
+} from "./initial-inner";
+export {
+  geneVocabularySize,
+  getGeneVocabulary,
+  getGeneVocabularyMeta,
+  isKnownGene,
+  unknownGenes,
+  type GeneVocabMeta,
+} from "./vocab";
