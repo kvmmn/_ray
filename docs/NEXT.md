@@ -1,12 +1,12 @@
-# Next task: P1-4 — state serialization (`serialize` / `deserialize` to JSON)
+# Next task: P1-5 — headless PNG rendering of a Ray frame (`npm run snapshot`)
 
-> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for **P1-5** (see `docs/DEVELOPMENT.md` section 4, phase 1).
+> Any agent: this is the only task to do now. When it is done, follow step 5 of `AGENTS.md` and rewrite this file for **P1-6** (see `docs/DEVELOPMENT.md` section 4, phase 1).
 
-**Phase:** 1, Ray itself  ·  **Depends on:** P1-3 (done)  ·  **Size:** small–medium, about 1–2 hours
+**Phase:** 1, Ray itself  ·  **Depends on:** P1-4 (done)  ·  **Size:** small–medium, about 1–2 hours
 
 ## Why
 
-Ray wakes up once per day in GitHub Actions (Phase 6), loads its saved state from the `life` branch, lives for several steps, and writes the new state back as JSON. Checkpoints before entering a world and rollback after death (Phase 5) also depend on exact state round-tripping: saving Ray mid-run, deserializing from JSON, and continuing must produce the exact same state as an uninterrupted run. Right now, `SelfState` holds live objects (`Membrane`, `Channel`, `Trace`, `SeededRng`) and innate tendencies (`breathTendency`, `echoTendency`) hold private closure variables (`lastNote`, `lastTouchNote`, `signalCount`, `spawned`) that cannot be saved or restored yet.
+Ray must render its own body to PNG images in headless Node — both for golden visual regression testing in **P1-7** and for daily frames/videos in GitHub Actions (Phase 6) — without launching a browser. Right now, `src/self/express.ts` draws Ray onto a browser `HTMLCanvasElement` via `CanvasRenderingContext2D`, so Node cannot produce a PNG frame yet.
 
 ## Current state
 
@@ -14,82 +14,81 @@ Ray wakes up once per day in GitHub Actions (Phase 6), loads its saved state fro
 src/self/
   body.ts                 birthBody(), soften() — pure, deterministic
   body.test.ts            Vitest unit tests for body.ts
-  channel.ts              createChannel(now?) — private queue: Stimulus[], no peek/restore yet
-  express.ts              createExpression(canvas, membrane) — browser renderer
+  channel.ts              createChannel(now?, initialQueue?) with list() and drain()
+  express.ts              createExpression(canvas, membrane) — browser Canvas2D renderer (clearField, drawRay, membrane.express)
   field.ts                createField(), resizeField(), advanceField() — pure, deterministic
   germ.ts                 germinate(canvas) — browser entry using createSelfState() + createPulse() + createExpression()
   membrane.ts             createMembrane() — Map<string, Tendency>
   pulse.ts                createPulse({ state, rng?, onFrame }) — rAF loop delegating to step(state, rawDt, rng)
   rng.ts                  createRng(seed), restoreRng(state) — deterministic Mulberry32 PRNG with getState(): number
   rng.test.ts             Vitest tests for PRNG determinism, state restore, and end-to-end Ray reproducibility
-  step.ts                 SelfState { body, field, membrane, channel, trace, clock, rng? }, createSelfState(), step()
+  serialize.ts            serialize(state) / deserialize(json) — versioned JSON state round-trip
+  serialize.test.ts       Vitest tests for state round-tripping and uninterrupted run equivalence
+  step.ts                 SelfState, createSelfState(), step() — pure headless tick
   step.test.ts            Vitest Node unit tests for createSelfState() and step()
-  trace.ts                createTrace(now?) — private entries: TraceEntry[] (max 48, newest-first), no restore yet
+  trace.ts                createTrace(now?, initialEntries?) — newest-first log with MAX_TRACE cap
   types.ts                Stimulus, TraceEntry, Body, Field, PulseContext, Tendency
-  tendencies/breath.ts    breathTendency(attachedAt?) — private closure state: lastNote, lastTouchNote
-  tendencies/echo.ts      echoTendency(attachedAt?) — private closure state: signalCount, spawned; spawns "echo"
+  tendencies/breath.ts    breathTendency(options?) with getState()
+  tendencies/echo.ts      echoTendency(options?) & echoChildTendency(attachedAt?) with getState()
 ```
 
 ## Target state
 
 ```
 src/self/
-  serialize.ts            serialize(state) -> string (JSON) & deserialize(json) -> SelfState (with schema version)
-  serialize.test.ts       Vitest tests proving serialize -> deserialize -> continue === uninterrupted run
-  channel.ts              createChannel(now?, initialQueue?) + peek() (or list()) for non-destructive queue snapshot
-  trace.ts                createTrace(now?, initialEntries?) preserving order and MAX_TRACE cap
-  tendencies/breath.ts    breathTendency(...) exposes/accepts internal state (attachedAt, lastNote, lastTouchNote)
-  tendencies/echo.ts      echoTendency(...) & echoChildTendency(attachedAt) expose/accepts internal state (attachedAt, signalCount, spawned)
-  step.ts                 SelfState remains compatible; createSelfState() unchanged for existing callers
+  express.ts              exports shared drawFrame(ctx2d, membrane, frame) used by both browser createExpression() and headless Node renderer
+  render.ts               renderFrameToPng(state, opts?) -> Buffer (PNG bytes) running in Node without DOM/browser
+  render.test.ts          Vitest Node tests verifying PNG signature, dimensions, non-blank pixels, echo overlay, and determinism
+  snapshot.ts             CLI entry point wired to `npm run snapshot` writing a PNG frame to disk
+package.json              adds headless 2D canvas dependency (e.g. `@napi-rs/canvas`) and `snapshot` script
 ```
 
 ## Steps
 
-1. Make internal simulation state inspectable and restorable without changing any section 2.1 type contract (`Body` in `docs/DEVELOPMENT.md`):
-   - In `src/self/channel.ts`, add `list(): Stimulus[]` (non-destructive copy of queued stimuli) and an optional `initialQueue?: Stimulus[]` parameter to `createChannel(now?, initialQueue?)`.
-   - In `src/self/trace.ts`, add an optional `initialEntries?: TraceEntry[]` parameter to `createTrace(now?, initialEntries?)` (cloning entries and enforcing `MAX_TRACE`).
-   - In `src/self/tendencies/breath.ts`, allow restoring `{ attachedAt?, lastNote?, lastTouchNote? }` (keeping `breathTendency(attachedAt?: number)` backwards-compatible) and provide a way to read `{ attachedAt, lastNote, lastTouchNote }` during serialization.
-   - In `src/self/tendencies/echo.ts`, allow restoring `{ attachedAt?, signalCount?, spawned? }` on `"echo-seed"` (keeping `echoTendency(attachedAt?: number)` backwards-compatible), extract a helper (e.g. `echoChildTendency(attachedAt)`) for the spawned `"echo"` tendency so deserialization can reattach it directly, and provide a way to read `{ attachedAt, signalCount, spawned }` during serialization.
-2. Create `src/self/serialize.ts`:
-   - Define a versioned `SerializedSelfState` JSON shape (`version: 1`) containing:
-     - `body` (deep-cloned `Body`, including `form: number[]`),
-     - `field` (deep-cloned `Field`, including `pressure`),
-     - `clock: number`,
-     - `rngState: number | null` (`state.rng ? state.rng.getState() : null`),
-     - `trace: TraceEntry[]`,
-     - `channel: Stimulus[]` (any pending queued stimuli),
-     - `tendencies`: ordered array of serialized built-in tendencies (`"breath"`, `"echo-seed"`, `"echo"`) with their internal state.
-   - Export `serialize(state: SelfState): string` (returns JSON string via `JSON.stringify`, throwing on unsupported non-JSON / invalid state if appropriate) and `deserialize(json: string): SelfState`:
-     - Parses and validates the JSON structure and `version` (throwing a clear `Error` on malformed JSON, wrong version, or missing required fields).
-     - Rebuilds `SelfState` with `channel` and `trace` clocks bound to `() => state.clock`, restores `state.rng` via `restoreRng(rngState)` when `rngState !== null`, and reattaches all serialized tendencies in their original order with their restored closure state.
-     - Ensures returned `body`, `field`, `trace`, and `channel` share no mutable references with any input object.
-3. Keep browser behaviour (`src/self/germ.ts`, `src/self/pulse.ts`, `src/self/express.ts`) unchanged.
-4. Write `src/self/serialize.test.ts` running in Node:
-   - **Save / restore / continue equivalence (uninterrupted run test):** run Ray with `createSelfState({ width: 800, height: 600, seed: 2026 })` for 240 steps with `"touch"` and `"signal"` stimuli (some before the split, some after, including crossing the `"echo"` spawn threshold across the boundary AND another test splitting after `"echo"` has already spawned). Split a second run at step 100 via `deserialize(serialize(state))` and continue for the remaining 140 steps. Assert deep equality of `body`, `field`, `clock`, `trace.list()`, `channel.list()`, `membrane.list().map(({ id, attachedAt }) => ({ id, attachedAt }))`, and `rng.getState()` between the uninterrupted run and the resumed run.
-   - **Breath cooldown & note timer continuity:** split right before `breath`'s `"still becoming"` timer (~11s) and right after a touch (`lastTouchNote`) to verify timers do not reset on deserialize.
-   - **Pending queued stimuli preservation:** queue stimuli on `state.channel` before `serialize(state)` without stepping, then `deserialize` and `step` — verify stimuli are drained and applied identically.
-   - **No-seed state (`rng === undefined`) round-trip:** verify `serialize`/`deserialize` preserves `rng: undefined` cleanly.
-   - **Error handling:** invalid JSON, unsupported `version`, and missing required fields throw clear errors.
+1. Choose a lightweight, cross-platform headless Canvas 2D backend that works out of the box in Node 22 on both macOS and Ubuntu Linux CI without requiring system build toolchains:
+   - Prefer `@napi-rs/canvas` (prebuilt Skia binaries for macOS + Linux, full standard Canvas 2D API including `createRadialGradient`, `quadraticCurveTo`, `hsla(...)`, `toBuffer("image/png")`).
+   - Confirm `npm ci`, `npm test`, and `npm run build` succeed cleanly (and keep `vite build` browser-only — never import the Node-only canvas package from browser entry points `germ.ts`, `express.ts`, or `main.ts`).
+2. Share the exact drawing routine between browser and headless Node without changing visual appearance or section 2.1 type contracts:
+   - In `src/self/express.ts`, extract and export `drawFrame(ctx, membrane, frame)` (calling `clearField`, `drawRay`, and `membrane.express`) so `createExpression(canvas, membrane)` delegates to `drawFrame(...)` with zero browser behavior change.
+   - Keep `CanvasRenderingContext2D` compatibility clean (avoid breaking `Tendency.express` signature).
+3. Create `src/self/render.ts`:
+   - Export `renderFrameToPng(state: SelfState, opts?: { width?: number; height?: number; dt?: number; stimuli?: Stimulus[] }): Buffer` (or `Uint8Array`):
+     - Uses `opts.width` / `opts.height` defaulting to `Math.max(1, Math.round(state.field.width))` and `Math.max(1, Math.round(state.field.height))` (falling back to e.g. `512` if `< 2`).
+     - Passes a `field` snapshot with matching `width`/`height` (without mutating the caller's `state.field` unexpectedly) into `drawFrame(...)`.
+     - Returns a valid PNG `Buffer`.
+4. Create `src/self/snapshot.ts` and wire `"snapshot"` in `package.json`:
+   - `npm run snapshot` runs headless in Node (e.g. via `tsx` or Node's built-in TypeScript stripping in Node 22 — verify what works cleanly with `"type": "module"` and `tsconfig.json` without breaking `tsc && vite build`).
+   - Supports sensible defaults (e.g. `width=512`, `height=512`, `seed=1`, `steps=60`, output path defaulting to `out/ray-snapshot.png` or `--out <path>`), plus optional `--state <json-file>` to render a saved `SerializedSelfState` directly.
+   - Ensures parent directory of the output path is created (`fs.mkdirSync(..., { recursive: true })`) and prints the output path, dimensions, and byte size.
+   - Add `out/` to `.gitignore` if generated locally so snapshots are not committed accidentally.
+5. Write `src/self/render.test.ts` running in Node:
+   - Renders a `createSelfState({ width: 256, height: 256, seed: 42 })` after stepping and asserts:
+     - Output starts with the 8-byte PNG magic header (`89 50 4E 47 0D 0A 1A 0A`).
+     - PNG IHDR width and height match the requested `256x256`.
+     - Image is non-blank / non-uniform (contains multiple distinct colors / non-background pixels around Ray's position).
+     - Rendering the same state twice produces byte-for-byte identical PNG output (deterministic).
+     - Rendering a state after `"echo"` has spawned differs from a state without `"echo"` (proves `membrane.express` runs in headless mode).
+6. Update `docs/DEVELOPMENT.md` section 5 if appropriate to document `npm run snapshot`.
 
 ## Acceptance (all must pass)
 
 ```bash
-npm test           # body.test.ts + step.test.ts + rng.test.ts + serialize.test.ts pass in Node
-npm run build      # no type errors
-npm run dev        # browser prototype still renders and responds identically
+npm test             # body.test.ts + step.test.ts + rng.test.ts + serialize.test.ts + render.test.ts pass in Node
+npm run build        # no type errors, Vite browser bundle builds cleanly without bundling Node canvas
+npm run snapshot     # writes a valid, non-blank PNG image of Ray
+npm run dev          # browser prototype still renders and responds identically
 ```
 
 CI on the pull request must be green (prototype build + tests, golden render).
 
 ## Out of scope
 
-- Headless PNG rendering of Ray (that is **P1-5**).
-- Full invariant / property test suite expansion across all self modules (that is **P1-6**).
-- Golden reference frames for Ray (that is **P1-7**).
-- Serializing arbitrary user-defined custom tendency closures (only the built-in tendencies `"breath"`, `"echo-seed"`, and `"echo"` are required in Phase 1).
+- Expanding the full invariant / property test suite across all self modules (that is **P1-6**).
+- Generating and checking golden reference frames for Ray (that is **P1-7**).
+- Compositing Ray over a world render or encoding daily videos with `ffmpeg` (that is Phase 6).
 - Changing any type contract in `docs/DEVELOPMENT.md` section 2.1.
 
 ## When done
 
-- Tick **P1-4** in `docs/DEVELOPMENT.md`, set phase 1 progress to 4/7, add a line to section 8.
-- Rewrite this file for **P1-5: headless PNG rendering of a Ray frame (`npm run snapshot`)**, with the same sections: why, current state, target state, steps, acceptance, out of scope, when done.
+- Tick **P1-5** in `docs/DEVELOPMENT.md`, set phase 1 progress to 5/7, add a line to section 8.
+- Rewrite this file for **P1-6: Vitest test suite for body invariants, determinism, and serialization**, with the same sections: why, current state, target state, steps, acceptance, out of scope, when done.
