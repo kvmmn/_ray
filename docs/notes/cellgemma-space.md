@@ -4,6 +4,16 @@
 
 تاریخ: ۲۰۲۶-۱۲-۰۶ · **هنوز کامل نیست:** زمان واقعی generate روی Space اندازه‌گیری نشده.
 
+## URL شناخته‌شدهٔ Space (کاوه)
+
+| فیلد | مقدار |
+| --- | --- |
+| Space id | `kvmmn/CELLGEMMA_SPACE` |
+| URL | https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE |
+| Clone | `git clone https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` |
+
+کاوه این آدرس را اعلام کرد. منبع اپ همچنان در ریپو: `spaces/cellgemma-ray/`.
+
 ## آنچه در ریپو آماده است
 
 | مسیر | نقش |
@@ -15,31 +25,44 @@
 
 Stage 1 فقط (`+/-GENE`). ExpressionDecoder نیست (P4-6).
 
-## چرا زمان‌سنجی انجام نشد
+## پروب این Agent (۲۰۲۶-۱۲-۰۶)
 
-Agent این محیط (۲۰۲۶-۱۲-۰۶، پس از ساخت توکن جدید توسط کاوه):
+| چک | نتیجه |
+| --- | --- |
+| `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` در env | **unset** (مقدار چاپ نشد؛ فقط حضور) |
+| `CELLGEMMA_SPACE` در Cursor Secrets | unset؛ برای همین نشست دستی set شد به URL بالا |
+| HTTP صفحهٔ Space بدون توکن | **401** |
+| `huggingface_hub.space_info("kvmmn/CELLGEMMA_SPACE")` | **401** / RepositoryNotFound (معمولاً یعنی خصوصی یا نیاز به توکن) |
+| هاست Gradio عمومی `*.hf.space` | 404 بدون توکن |
+| `git clone` بدون توکن | ناموفق (prompt غیرفعال) |
+| cold/warm `call_cellgemma_space.py` | **اجرا نشد** — بدون `HF_TOKEN` |
 
-- `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` هنوز در env نیست (باید در **Cursor Secrets** ذخیره شود — **هرگز در چت پیست نشود**).
-- `CELLGEMMA_SPACE` هم نیست؛ URL اسپیس Deployشده هنوز نیامده.
-- Agent نمی‌تواند به حساب HF کاوه Space بسازد یا ZeroGPU بگیرد.
-- CUDA محلی هم نیست (P4-2).
+نتیجه: Space وجود دارد و URL معلوم است، ولی از این Cloud Agent بدون توکن قابل خواندن/صدا زدن نیست (احتمالاً private). هیچ `wall_sec` جعلی نوشته نمی‌شود.
 
-بنابراین **P4-3 تیک نمی‌خورد** تا: (۱) توکن در Cursor Secrets باشد، (۲) Space صفر‌جی‌پی‌یو Deploy شود و URL برسد، (۳) یک `respond` موفق زمان‌دار ثبت شود.
+## چرا P4-3 هنوز بدون تیک است
 
-## کار کاوه (کوتاه)
+1. `HF_TOKEN` باید در **Runtime secrets همین محیط Cursor** تزریق شود (نه فقط GitHub / Vercel / HF Space secrets).
+2. Agent فعلی توکن تازه‌اضافه‌شده را نمی‌بیند → کاوه باید Secret را Save کند و یک **Agent جدید** روی `_ray` شروع کند.
+3. آن Agent با `CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` (یا id `kvmmn/CELLGEMMA_SPACE`) cold سپس warm را اجرا می‌کند و اعداد را اینجا می‌نویسد.
 
-چیدمان کامل اسرار (Cursor / GitHub / Vercel / Space): [`secrets-layout.md`](secrets-layout.md).
+چیدمان اسرار: [`secrets-layout.md`](secrets-layout.md).
+
+## کار کاوه (باقی‌مانده)
 
 1. **Q-02:** حساب HF ≥ ۳۰ روز + ایمیل تأییدشده؟
-2. توکن HF را فقط در **Cursor Secrets** با نام `HF_TOKEN` ذخیره کن (نه چت، نه گیت). Agent از UI درخواست setup کرده.
-3. از پوشه‌ی `spaces/cellgemma-ray/` یک Space با سخت‌افزار **ZeroGPU** بساز (حداکثر ۲ Space رایگان).
-4. URL را در Secret/Env به نام `CELLGEMMA_SPACE` بگذار — شکل نمونه:
+2. در داشبورد Cursor → Runtime secrets همین محیط: نام دقیق `HF_TOKEN` را بگذار (هرگز در چت).
+3. اختیاری ولی مفید: `CELLGEMMA_SPACE` = `https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE`.
+4. Agent **جدید** شروع کن (این run env قدیمی را نگه می‌دارد).
+5. Agent بعدی: `python3 tools/call_cellgemma_space.py` (cold + warm) و پر کردن جدول زمان‌ها.
 
-```text
-https://huggingface.co/spaces/<user>/cellgemma-ray
-```
+## جدول زمان‌ها (خالی تا تماس موفق)
 
-5. بعد از آن Agent اجرا می‌کند: `python3 tools/call_cellgemma_space.py` و `client_wall_sec` / `response.wall_sec` را اینجا می‌نویسد تا Q-01 از نظر زمان بسته شود.
+| اجرا | `wall_sec` | یادداشت |
+| --- | --- | --- |
+| cold | — | منتظر توکن + تماس |
+| warm | — | منتظر توکن + تماس |
+| برآورد GPU-sec | — | از خروجی Space / لاگ |
+| تماس امن / روز (≤۵ دقیقه) | — | بعد از اندازه‌گیری |
 
 ## بودجهٔ روزانه (برآورد تا قبل از اندازه‌گیری)
 
@@ -49,10 +72,9 @@ https://huggingface.co/spaces/<user>/cellgemma-ray
 | `duration=180` در decorator | سقف رزرو هر تماس؛ مصرف واقعی معمولاً کمتر است اگر generate زود تمام شود |
 | هدف ری | چند تماس کم در هر روز (نه ده‌ها) |
 
-تا `wall_sec` واقعی نیاید، تعداد تماسِ امن در روز حدس است نه عدد.
-
 ## پیوندها
 
+- Space: [kvmmn/CELLGEMMA_SPACE](https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE)
 - کارت مدل: [google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b)
 - ZeroGPU: [Spaces ZeroGPU docs](https://huggingface.co/docs/hub/spaces-zerogpu)
 - پروب محلی: `docs/notes/cellgemma-load.md` (P4-2)

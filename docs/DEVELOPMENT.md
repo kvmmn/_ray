@@ -375,14 +375,14 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 
 | شناسه | موضوع | وضعیت | اقدام |
 | --- | --- | --- | --- |
-| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | نیمه‌پاسخ | P4-2: وزن ≈۱۵٫۶ گیگ بدون کوانتیزه؛ زمان generate منتظر Deploy واقعی Space (P4-3) |
-| Q-02 | حساب Hugging Face کاوه دست‌کم ۳۰ روز سابقه دارد؟ (شرط ZeroGPU) | باز | از کاوه بپرس؛ پیش‌نیاز Host کردن ZeroGPU |
+| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | نیمه‌پاسخ | P4-2: وزن ≈۱۵٫۶ گیگ؛ Space URL معلوم (`kvmmn/CELLGEMMA_SPACE`) ولی بدون `HF_TOKEN` تماس/`wall_sec` ممکن نیست (P4-3) |
+| Q-02 | حساب Hugging Face کاوه دست‌کم ۳۰ روز سابقه دارد؟ (شرط ZeroGPU) | باز | از کاوه بپرس؛ Space ساخته شده؛ تأیید سن حساب هنوز لازم |
 | Q-03 | کانال خبر روزانه: ایمیل، تلگرام یا اعلان GitHub؟ | باز | تصمیم کاوه، پیش از P6-7 |
 | Q-04 | ریپو عمومی است؛ آثار و دفترچه خصوصی بمانند؟ | باز | تصمیم کاوه، پیش از P10 |
 | Q-05 | Gemma در لایه‌ی رایگان Gemini API در دسترس است و سقفش چقدر است؟ | باز | P7-1 در AI Studio بررسی کند |
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
-| Q-08 | Deploy اسپیس `spaces/cellgemma-ray/` + اسرار پایدار برای زمان‌سنجی | مسدود | چیدمان اسرار: `docs/notes/secrets-layout.md`. Cursor: `HF_TOKEN` (الزامی) + `CELLGEMMA_SPACE` (بعد Deploy). درخواست setup ثبت شد؛ هنوز env خالی و URL Space نیست. GitHub/Vercel نام‌ها برای بعداً. P4-3 بدون تیک |
+| Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | مسدود (جزئی) | Space URL از کاوه: `kvmmn/CELLGEMMA_SPACE` (بدون توکن = HTTP 401 / خصوصی). `HF_TOKEN` هنوز در Runtime secrets این Cloud Agent unset. بدون توکن نمی‌توان cold/warm زد؛ P4-3 بدون تیک. کاوه باید `HF_TOKEN` را روی همین env بگذارد و Agent **جدید** شروع کند. `secrets-layout.md` / `cellgemma-space.md` |
 
 ---
 
@@ -409,5 +409,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | — | P4-3 scaffolding: Space Gradio + اسکریپت تماس؛ Deploy/زمان‌سنجی مسدود (Q-08)؛ P4-3 هنوز بدون تیک | P4-3 (Deploy کاوه) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: توکن جدید HF اعلام شد؛ درخواست Cursor Secrets برای `HF_TOKEN` (+ اختیاری `CELLGEMMA_SPACE`)؛ env هنوز خالی؛ Space URL نیست؛ بدون تیک | P4-3 (Secret + Deploy URL) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | چیدمان پایدار اسرار (`docs/notes/secrets-layout.md`): Cursor / GitHub / Vercel / HF Space؛ setup-action برای `HF_TOKEN`+`CELLGEMMA_SPACE`؛ Nest Vercel هنوز ساخته نشده؛ P4-3 بدون تیک | P4-3 (Secret + Deploy URL) |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 زمان‌سنجی: کاوه «انجام شد» گفت؛ env هنوز بدون توکن/URL؛ HF public search برای cellgemma-ray خالی؛ setup دوباره؛ P4-3 بدون تیک | P4-3 (inject secrets + live Space) |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: کاوه Space را اعلام کرد (`kvmmn/CELLGEMMA_SPACE`)؛ پروب بدون توکن 401؛ `HF_TOKEN` هنوز unset؛ docs به‌روز؛ P4-3 بدون تیک | P4-3 (inject `HF_TOKEN` + Agent جدید + cold/warm) |
 
 </div>
