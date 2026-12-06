@@ -1,61 +1,58 @@
-# Next task: P4-3 — ZeroGPU Space timings (token injection remaining)
+# Next task: P4-4 — TypeScript CellGemma client (retry + timeout)
 
-> Any agent: this is the only task to do now. Space **URL is known**; finish by calling it with `HF_TOKEN` and writing real timings. When fully done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-4**.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-5**.
 
-**Phase:** 4, Interaction engines  ·  **Depends on:** P4-2 — done; **`HF_TOKEN` on this Cursor env (Kawe)** ·  **Size:** inject token + one timed cold/warm call
+**Phase:** 4, Interaction engines  ·  **Depends on:** P4-3 — done (live Space + timings)  ·  **Size:** one client module + unit tests (mock + optional live)
 
 ## Why
 
-P4-2 proved ~15.6 GB fits ZeroGPU without quantize. Wall-clock generate still blocks Q-01. The Gradio Space is deployed; this env still cannot authenticate to call it.
+P4-3 proved the ZeroGPU Space answers `/respond` in ~15s wall. Ray’s life graph needs a TypeScript `InteractionEngine` that calls that Space with **timeout**, **retry**, and clean errors — without blocking the rest of the system when GPU is down.
 
-## Current state
+## Context
 
 ```
-Space id / URL (Kawe):
-  kvmmn/CELLGEMMA_SPACE
-  https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE
-
-spaces/cellgemma-ray/          Source scaffold (in-repo)
-tools/call_cellgemma_space.py  Client; needs CELLGEMMA_SPACE + HF_TOKEN
-docs/notes/cellgemma-space.md  URL recorded; wall_sec table empty
-docs/notes/secrets-layout.md   Where secrets live
-
-Probe (2026-12-06, this Cloud Agent):
-  HF_TOKEN / HUGGING_FACE_HUB_TOKEN = unset
-  CELLGEMMA_SPACE Cursor secret = unset (session can export the known URL)
-  Unauthenticated HTTP / space_info = 401 (likely private)
-  No cold/warm timings yet → P4-3 unticked
+Space:  kvmmn/CELLGEMMA_SPACE
+URL:    https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE
+Client (Python timings): tools/call_cellgemma_space.py
+Contract: src/engines/types.ts  (InteractionEngine, GeneShift, Perturbation)
+Mock:     src/engines/mock.ts   (already satisfies the interface)
+Notes:    docs/notes/cellgemma-space.md  (cold≈14.9s, warm≈13.2s)
+Secrets:  HF_TOKEN (+ optional CELLGEMMA_SPACE) — Cursor Runtime secrets
 ```
 
-## Remaining steps
+`InteractionEngine.respond(genome, perturbation) → Promise<GeneShift[]>`.
+GeneShift parsing from raw `+/-GENE` text is **P4-6** — for P4-4 either return empty shifts with a typed raw/debug field, or a minimal provisional parser behind a clear TODO; do not invent P4-6 scope.
 
-1. Kawe: put **`HF_TOKEN`** in **Cursor Runtime secrets for this Cloud Agent environment** (dashboard secrets — not chat, not only GitHub/Vercel/HF Space). Optional but useful: `CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE`.
-2. Start a **new** Cloud Agent on `_ray` (existing runs do not pick up newly added secrets).
-3. In that agent: `export CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` if not already in env; `pip install gradio_client` if needed; run cold then warm:
-   ```bash
-   python3 tools/call_cellgemma_space.py
-   python3 tools/call_cellgemma_space.py
-   ```
-4. Fill real numbers into `docs/notes/cellgemma-space.md` (cold/warm `wall_sec`, GPU-sec estimate, contacts/day under 5 minutes).
-5. Tick **P4-3**, phase 4 → ۳/۷, section 8 line; update Q-01 / Q-08 if budget is answerable.
-6. Rewrite this file for **P4-4: TypeScript CellGemma client with retry + timeout**.
+## Steps
+
+1. Add `src/engines/cellgemma.ts` (name may match repo style) implementing `InteractionEngine`:
+   - Read `CELLGEMMA_SPACE` and `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN` from env (never hardcode).
+   - Call the Gradio Space `/respond` (HTTP or a small JS Gradio client — prefer whatever is already light; no new paid deps).
+   - **Timeout** (suggest default ~120–180s; configurable).
+   - **Retry** with backoff on transient failures (network / 5xx / Space sleeping); cap retries (e.g. 2–3).
+   - Surface clear errors when secrets/URL missing (fail fast in tests without live env).
+2. Wire export from `src/engines/index.ts`; `kind: "cellgemma"`, `requiresGpu: true`.
+3. Tests:
+   - Unit tests with **mock fetch / mock transport** (retry fires, timeout rejects, happy path returns).
+   - Optional live test gated on env (`CELLGEMMA_SPACE` + `HF_TOKEN`) — skip when unset; never print token.
+4. Short note in `docs/notes/` or a subsection in `cellgemma-space.md`: how the TS client is configured.
+5. Tick **P4-4**, phase 4 → ۴/۷, section 8 line; rewrite this file for **P4-5** (Kaggle alternative).
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-test -f docs/notes/cellgemma-space.md
-# Plus: one successful Space respond with recorded wall_sec in the note
-python3 tools/call_cellgemma_space.py   # requires CELLGEMMA_SPACE + HF_TOKEN
+# Live (optional, when secrets present):
+# CELLGEMMA_SPACE=https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE npm test -- cellgemma
 ```
 
 ## Out of scope
 
-- TS client (**P4-4**), Kaggle (**P4-5**), `GeneShift` parsing (**P4-6**).
+- Full `GeneShift[]` parsing / apply (**P4-6**).
+- Kaggle path (**P4-5**).
+- Daily GPU budget / quiet day (**P4-7**).
 
-## If still blocked
+## If blocked
 
-Do not tick P4-3. Keep §7 blockers updated; do not invent timings.
-
-**Current blocker (2026-12-06):** Space URL is known (`kvmmn/CELLGEMMA_SPACE`) but this Cloud Agent env still has no `HF_TOKEN` / `HUGGING_FACE_HUB_TOKEN`. Unauthenticated probe returns 401. Kawe must inject `HF_TOKEN` on **this** env's Runtime secrets and start a **new** agent. Never paste tokens in chat.
+If Gradio JS client is awkward, raw POST to the Space API with the same inputs as `tools/call_cellgemma_space.py` is fine. Do not paste secrets. Do not tick if retries/timeouts are untested.

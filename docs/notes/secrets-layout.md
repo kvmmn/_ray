@@ -17,8 +17,8 @@
 
 | نام | کجا زندگی می‌کند | کی به آن نیاز دارد | الان؟ | یادداشت |
 | --- | --- | --- | --- | --- |
-| `HF_TOKEN` | **Cursor Secrets** (الزامی برای Agent) | Agentها، `tools/call_cellgemma_space.py`، بعداً Actions روزانه | **الان بگذار** | توکن HF با دسترسی خواندن؛ هرگز در چت |
-| `CELLGEMMA_SPACE` | **Cursor Secrets** (یا Env غیرسری؛ می‌تواند URL عمومی باشد) | همان اسکریپت تماس Space | **URL معلوم** — هنوز در env این Agent unset | مقدار شناخته‌شده: `https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` (id: `kvmmn/CELLGEMMA_SPACE`) |
+| `HF_TOKEN` | **Cursor Secrets** (الزامی برای Agent) | Agentها، `tools/call_cellgemma_space.py`، بعداً Actions روزانه | **set در این Agent** | توکن HF؛ هرگز در چت / لاگ |
+| `CELLGEMMA_SPACE` | **Cursor Secrets** (یا Env غیرسری؛ می‌تواند URL عمومی باشد) | همان اسکریپت تماس Space | URL معلوم؛ توصیه می‌شود در Secrets بماند | `https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE` (id: `kvmmn/CELLGEMMA_SPACE`) |
 | `HF_TOKEN` | **GitHub Secrets** (ریپو) | Workflow زندگی روزانه (فاز ۶+) که Space را صدا می‌زند | بعداً، پیش از P6 | همان مقدار منطقی؛ Actions جدا از Cursor است |
 | `CELLGEMMA_SPACE` | **GitHub Secrets** یا متغیر Actions | همان | بعداً | URL ثابت است؛ Secret یا Variable هر دو OK |
 | `HF_TOKEN` | **Vercel** Env (پروژه‌ی Nest، وقتی P8-1 ساخته شد) | فقط اگر Nest خودش Space/Hub را صدا بزند | نه هنوز | Nest سبک است؛ تماس سنگین CellGemma در Actions است — فقط اگر API نگهبان نیاز داشت |
@@ -30,23 +30,22 @@
 
 ## کی کجا تنظیم می‌کند (کاوه)
 
-### ۱) Cursor Cloud Agent — همین الان (مسدودکنندهٔ P4-3)
+### ۱) Cursor Cloud Agent — اسرار Runtime
 
 محیط Agent: [39551d7d-f198-11f1-b7dd-16e7ca6d3c6c](https://cursor.com/dashboard/cloud-agents/environments/e/39551d7d-f198-11f1-b7dd-16e7ca6d3c6c)
 
 | نام | الزامی؟ | وضعیت ۲۰۲۶-۱۲-۰۶ |
 | --- | --- | --- |
-| `HF_TOKEN` | بله | هنوز در Runtime secrets این محیط دیده نشد → Agent جدید بعد از Save |
-| `CELLGEMMA_SPACE` | توصیه می‌شود | URL از کاوه معلوم است؛ در Secrets بگذار تا Agent بعدی خودکار بگیرد |
+| `HF_TOKEN` | بله | **set** — P4-3 با آن کامل شد |
+| `CELLGEMMA_SPACE` | توصیه می‌شود | هنوز اختیاری؛ Agent می‌تواند URL ثابت را export کند |
 
-Agent از طریق UIی Secrets درخواست می‌کند؛ **مقدار را در چت ننویس.** بعد از ذخیره، Agent بعدی (این run توکن تازه را نمی‌بیند) env را می‌بیند.
+**مقدار را در چت ننویس.** Secret تازه‌اضافه‌شده فقط در Agent **جدید** دیده می‌شود.
 
-### ۲) Hugging Face Space — Deploy اسپیس (کار کاوه)
+### ۲) Hugging Face Space
 
-1. Space ساخته شده: **`kvmmn/CELLGEMMA_SPACE`** → https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE (کاوه اعلام کرد؛ بدون توکن پروب Agent = 401/خصوصی).
-2. Q-02: حساب ≥ ۳۰ روز + ایمیل تأییدشده؟
-3. `CELLGEMMA_SPACE` را در Cursor Secrets بگذار (همان URL بالا).
-4. جزئیات: `docs/notes/cellgemma-space.md` و `spaces/cellgemma-ray/README.md`.
+1. Space زنده: **`kvmmn/CELLGEMMA_SPACE`** → https://huggingface.co/spaces/kvmmn/CELLGEMMA_SPACE (خصوصی؛ اپ از `spaces/cellgemma-ray/`؛ ZeroGPU).
+2. Q-02: حساب ≥ ۳۰ روز + ایمیل تأییدشده؟ (Space الان روی `zero-a10g` RUNNING است).
+3. جزئیات زمان‌سنجی: `docs/notes/cellgemma-space.md`.
 
 ### ۳) GitHub Secrets — برای Actions / زندگی روزانه (بعداً)
 
