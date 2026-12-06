@@ -382,7 +382,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | Q-05 | Gemma در لایه‌ی رایگان Gemini API در دسترس است و سقفش چقدر است؟ | باز | P7-1 در AI Studio بررسی کند |
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
-| Q-08 | Deploy اسپیس `spaces/cellgemma-ray/` + `HF_TOKEN` برای زمان‌سنجی | مسدود | Agent توکن/حساب ندارد؛ کاوه Space را بسازد و `tools/call_cellgemma_space.py` را یک‌بار اجرا کند |
+| Q-08 | Deploy اسپیس `spaces/cellgemma-ray/` + اسرار پایدار برای زمان‌سنجی | مسدود | چیدمان اسرار: `docs/notes/secrets-layout.md`. Cursor: `HF_TOKEN` (الزامی) + `CELLGEMMA_SPACE` (بعد Deploy). درخواست setup ثبت شد؛ هنوز env خالی و URL Space نیست. GitHub/Vercel نام‌ها برای بعداً. P4-3 بدون تیک |
 
 ---
 
@@ -407,5 +407,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | — | P3-6: Medium تصویری pale-shelf + تست‌های مشترک روی هر دو دنیا؛ فاز ۳ کامل | P4-2 |
 | ۲۰۲۶-۱۲-۰۶ | — | P4-2: پروب tokenizer/Hub برای cellgemma-e4b؛ وزن ۱۵٫۶ گیگ؛ generate محلی مسدود؛ Q-01 نیمه‌پاسخ | P4-3 |
 | ۲۰۲۶-۱۲-۰۶ | — | P4-3 scaffolding: Space Gradio + اسکریپت تماس؛ Deploy/زمان‌سنجی مسدود (Q-08)؛ P4-3 هنوز بدون تیک | P4-3 (Deploy کاوه) |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: توکن جدید HF اعلام شد؛ درخواست Cursor Secrets برای `HF_TOKEN` (+ اختیاری `CELLGEMMA_SPACE`)؛ env هنوز خالی؛ Space URL نیست؛ بدون تیک | P4-3 (Secret + Deploy URL) |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | چیدمان پایدار اسرار (`docs/notes/secrets-layout.md`): Cursor / GitHub / Vercel / HF Space؛ setup-action برای `HF_TOKEN`+`CELLGEMMA_SPACE`؛ Nest Vercel هنوز ساخته نشده؛ P4-3 بدون تیک | P4-3 (Secret + Deploy URL) |
 
 </div>

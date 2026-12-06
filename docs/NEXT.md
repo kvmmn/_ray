@@ -23,7 +23,7 @@ Q-02 / Q-08                          Account age + token/deploy blocker in DEVEL
 
 1. Kawe: confirm Q-02 (HF account ≥ 30 days, verified email).
 2. Create Space from `spaces/cellgemma-ray/` with **ZeroGPU** hardware.
-3. Set `HF_TOKEN` + `CELLGEMMA_SPACE` locally (never commit).
+3. Store `HF_TOKEN` (required) and `CELLGEMMA_SPACE` (after deploy) in **Cursor Secrets** — see `docs/notes/secrets-layout.md` (never chat-paste, never commit). Same names later go to GitHub Secrets for daily life; Vercel only when Nest needs them (P8-1).
 4. Run `python3 tools/call_cellgemma_space.py` (cold then warm if possible).
 5. Fill real numbers into `docs/notes/cellgemma-space.md` (URL, cold/warm `wall_sec`, GPU-sec estimate, contacts/day under 5 minutes).
 6. Tick **P4-3**, phase 4 → ۳/۷, section 8 line; update Q-01 if budget is answerable.
@@ -46,3 +46,5 @@ python3 tools/call_cellgemma_space.py   # requires CELLGEMMA_SPACE + HF_TOKEN
 ## If still blocked
 
 Do not tick P4-3. Keep §7 blockers updated; do not invent timings.
+
+**Current blocker (2026-12-06):** Durable secrets layout documented (`docs/notes/secrets-layout.md`). Setup-action requested for Cursor `HF_TOKEN` + `CELLGEMMA_SPACE`. Env still empty until Kawe saves them in the UI. ZeroGPU Space deploy URL still missing — that remains the hard P4-3 gate. Never paste tokens in chat.
