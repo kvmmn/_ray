@@ -2,7 +2,7 @@
 
 # جایگزین Kaggle برای CellGemma (P4-5) — وضعیت
 
-تاریخ: ۲۰۲۶-۱۲-۰۷ · **هنوز کامل نیست:** secrets وارد شد ولی API کaggle با **401 Unauthorized** جواب داد → push واقعی ثبت نشد.
+تاریخ: ۲۰۲۶-۱۲-۰۷ · **هنوز کامل نیست:** دو بار secrets وارد شد؛ هر دو بار API با **401 Unauthorized** جواب داد → push واقعی ثبت نشد.
 
 ## چرا
 
@@ -16,13 +16,21 @@ ZeroGPU حدود ۵ دقیقه GPU در روز دارد. اگر Space در دس�
 | `kaggle/ray-cellgemma-fallback/kernel-metadata.json` | متادیتا |
 | `tools/push_kaggle_kernel.py` | push با `KaggleApi` از env |
 
-## تلاش Agent (همین نشست)
+## تلاش Agent
 
 | چک | نتیجه |
 | --- | --- |
-| `KAGGLE_USERNAME` / `KAGGLE_KEY` در Runtime secrets | **set** (مقدار چاپ نشد) |
-| `kernels_list` / `kernels_push` | **HTTP 401 Unauthorized** |
-| طول تقریبی key | ۳۷ کاراکتر (معمولاً key کaggle حدود ۳۲ hex است — احتمال کپی ناقص/غلط از `kaggle.json`) |
+| Secrets (بار اول و دوم) | **set** — مقدار چاپ نشد |
+| `kernels_list` / push | هر دو بار **HTTP 401** |
+| شکل key (بدون افشای مقدار) | طول ۳۷؛ نه hex خالص؛ کاراکتر غیرحرف‌عددی دارد → احتمالاً فیلد غلط کپی شده یا توکن کامل نیست |
+
+کaggle.json معمولاً شبیه این است (مثال ساختگی):
+
+```json
+{"username":"yourname","key":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+```
+
+فقط همان دو رشته را جداگانه در Secrets بگذار. اگر اکانت تازه است، گاهی باید تلفن/ایمیل Kaggle تأیید شود و یک‌بار با سایت لاگین کنی.
 
 ## کار کاوه (دوباره)
 
