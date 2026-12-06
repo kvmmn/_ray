@@ -28,8 +28,9 @@ PREAMBLE = (
     "to the true final expression."
 )
 
-# Default GPU hold: cold first call may include compile/warmup; warm calls are shorter.
-GPU_DURATION_SEC = 180
+# ZeroGPU daily quota counts this reservation, not wall_sec. Keep close to real generate
+# (~15s measured in P4-3) with headroom; 180 burned ~2 contacts/day in practice.
+GPU_DURATION_SEC = 60
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 model = AutoModelForCausalLM.from_pretrained(

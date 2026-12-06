@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۲/۷) در جریان |
+| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۳/۷) در جریان |
 | آخرین به‌روزرسانی | ۲۰۲۶-۱۲-۰۶ |
 | مالک محصول | کاوه |
 | شاخه‌ی اصلی | `main`؛ هر کار در شاخه‌ی خودش و با PR |
@@ -191,7 +191,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 | ۱ خودِ ری | ✅ تمام | ۷/۷ |
 | ۲ ژنوم | ✅ تمام | ۸/۸ |
 | ۳ دنیا و پیمایش | ✅ تمام | ۶/۶ |
-| ۴ موتورهای تعامل | ⏳ در جریان | ۲/۷ |
+| ۴ موتورهای تعامل | ⏳ در جریان | ۳/۷ |
 | ۵ گراف زندگی | ⬜ | ۰/۸ |
 | ۶ خودکارسازی روزانه | ⬜ | ۰/۹ |
 | ۷ ناظر و دفترچه | ⬜ | ۰/۵ |
@@ -247,7 +247,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 
 - [x] **P4-1** رابط `InteractionEngine` و موتور آزمایشی قطعی (`mock`) برای تست. *قبول:* بقیه‌ی سیستم بدون GPU تست می‌شود.
 - [x] **P4-2** آزمایش CellGemma: بار شدن مدل `google/cellgemma-e4b`، یک پیش‌بینی، زمان پاسخ. *قبول:* گزارش در `docs/notes/`.
-- [ ] **P4-3** Space روی Hugging Face ZeroGPU با یک تابع `respond`؛ مصرف GPU هر درخواست اندازه‌گیری شود. *قبول:* از اسکریپت محلی صدا زده می‌شود؛ زیر بودجه‌ی ۵ دقیقه در روز.
+- [x] **P4-3** Space روی Hugging Face ZeroGPU با یک تابع `respond`؛ مصرف GPU هر درخواست اندازه‌گیری شود. *قبول:* از اسکریپت محلی صدا زده می‌شود؛ زیر بودجه‌ی ۵ دقیقه در روز.
 - [ ] **P4-4** کلاینت CellGemma در TypeScript با تلاش دوباره و مهلت. *قبول:* تست با Space واقعی و با mock.
 - [ ] **P4-5** جایگزین Kaggle (`kaggle kernels push`). *قبول:* یک اجرای واقعی.
 - [ ] **P4-6** خواندن خروجی مدل به `GeneShift[]` و اعمال روی رشته‌ی درونی. *قبول:* تست با خروجی‌های واقعی ذخیره‌شده.
@@ -375,14 +375,14 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 
 | شناسه | موضوع | وضعیت | اقدام |
 | --- | --- | --- | --- |
-| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | نیمه‌پاسخ | P4-2: وزن ≈۱۵٫۶ گیگ؛ Space URL معلوم (`kvmmn/CELLGEMMA_SPACE`) ولی بدون `HF_TOKEN` تماس/`wall_sec` ممکن نیست (P4-3) |
+| Q-01 | CellGemma روی ZeroGPU رایگان (۵ دقیقه در روز) کافی است؟ | پاسخ‌داده‌شده (موقت) | P4-3: wall≈۱۵s؛ سهمیه با `duration` رزرو می‌شود (۱۸۰ → فقط ۱–۲ تماس/روز؛ اصلاح به ۶۰ → ≈۵ Contact/روز). برای چند تماس روزانه‌ی ری کافی است (`docs/notes/cellgemma-space.md`) |
 | Q-02 | حساب Hugging Face کاوه دست‌کم ۳۰ روز سابقه دارد؟ (شرط ZeroGPU) | باز | از کاوه بپرس؛ Space ساخته شده؛ تأیید سن حساب هنوز لازم |
 | Q-03 | کانال خبر روزانه: ایمیل، تلگرام یا اعلان GitHub؟ | باز | تصمیم کاوه، پیش از P6-7 |
 | Q-04 | ریپو عمومی است؛ آثار و دفترچه خصوصی بمانند؟ | باز | تصمیم کاوه، پیش از P10 |
 | Q-05 | Gemma در لایه‌ی رایگان Gemini API در دسترس است و سقفش چقدر است؟ | باز | P7-1 در AI Studio بررسی کند |
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
-| Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | مسدود (جزئی) | Space URL از کاوه: `kvmmn/CELLGEMMA_SPACE` (بدون توکن = HTTP 401 / خصوصی). `HF_TOKEN` هنوز در Runtime secrets این Cloud Agent unset. بدون توکن نمی‌توان cold/warm زد؛ P4-3 بدون تیک. کاوه باید `HF_TOKEN` را روی همین env بگذارد و Agent **جدید** شروع کند. `secrets-layout.md` / `cellgemma-space.md` |
+| Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | بسته | Space زنده + `HF_TOKEN` در Cursor Runtime؛ cold/warm ثبت شد. اختیاری: `CELLGEMMA_SPACE` را هم در Secrets بگذار. GitHub/Vercel Secrets برای فاز ۶+ هنوز باقی است (`secrets-layout.md`) |
 
 ---
 
@@ -411,5 +411,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | Cursor | چیدمان پایدار اسرار (`docs/notes/secrets-layout.md`): Cursor / GitHub / Vercel / HF Space؛ setup-action برای `HF_TOKEN`+`CELLGEMMA_SPACE`؛ Nest Vercel هنوز ساخته نشده؛ P4-3 بدون تیک | P4-3 (Secret + Deploy URL) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 زمان‌سنجی: کاوه «انجام شد» گفت؛ env هنوز بدون توکن/URL؛ HF public search برای cellgemma-ray خالی؛ setup دوباره؛ P4-3 بدون تیک | P4-3 (inject secrets + live Space) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: کاوه Space را اعلام کرد (`kvmmn/CELLGEMMA_SPACE`)؛ پروب بدون توکن 401؛ `HF_TOKEN` هنوز unset؛ docs به‌روز؛ P4-3 بدون تیک | P4-3 (inject `HF_TOKEN` + Agent جدید + cold/warm) |
+| ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 تمام: `HF_TOKEN`؛ Space از اسکفولد؛ cold≈۱۴٫۹s / warm≈۱۳٫۲s؛ سهمیه با duration؛ کاهش به ۶۰s؛ تیک P4-3 | P4-4 |
 
 </div>

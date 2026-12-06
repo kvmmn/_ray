@@ -33,6 +33,7 @@ Gradio endpoint `respond`:
 | `perturbation` | Free-text perturbation block (artistic labels OK) |
 | `mean_global` | Optional ranked mean-shift genes; empty → copy of `genes` |
 | `max_new_tokens` | Default 256 (card allows up to 8192; keep small for quota) |
+| (decorator) | `@spaces.GPU(duration=60)` — ZeroGPU daily quota counts this reservation |
 | `temperature` | Default 0.7 |
 
 Output JSON string: `{ text, wall_sec, gpu_duration_budget_sec, n_prompt_tokens }`.
