@@ -383,6 +383,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
 | Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | بسته | Space زنده + `HF_TOKEN` در Cursor Runtime؛ cold/warm ثبت شد. اختیاری: `CELLGEMMA_SPACE` را هم در Secrets بگذار. GitHub/Vercel Secrets برای فاز ۶+ هنوز باقی است (`secrets-layout.md`) |
+| Q-09 | `KAGGLE_USERNAME` / `KAGGLE_KEY` برای `kaggle kernels push` (P4-5) | مسدود | اسکفولد در `kaggle/ray-cellgemma-fallback/`؛ کاوه توکن را در Runtime secrets بگذارد؛ بعد یک push واقعی |
 
 ---
 
@@ -413,5 +414,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: کاوه Space را اعلام کرد (`kvmmn/CELLGEMMA_SPACE`)؛ پروب بدون توکن 401؛ `HF_TOKEN` هنوز unset؛ docs به‌روز؛ P4-3 بدون تیک | P4-3 (inject `HF_TOKEN` + Agent جدید + cold/warm) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 تمام: `HF_TOKEN`؛ Space از اسکفولد؛ cold≈۱۴٫۹s / warm≈۱۳٫۲s؛ سهمیه با duration؛ کاهش به ۶۰s؛ تیک P4-3 | P4-4 |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-4: کلاینت TS CellGemma با timeout/retry + تست mock و live اختیاری؛ NEXT → P4-5 | P4-5 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5 scaffolding: کرنل Kaggle + اسکریپت push؛ بدون credentials؛ Q-09؛ P4-5 بدون تیک | P4-5 (Kaggle secrets + push) |
 
 </div>
