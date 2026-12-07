@@ -1,0 +1,11 @@
+{
+  "eventCount": 5,
+  "deaths": 0,
+  "lastEventId": "heartbeat-mxcne0ex-lbhpgx",
+  "kinds": {
+    "contact": 1,
+    "gene_shift": 1,
+    "heartbeat": 2,
+    "turn_leave": 1
+  }
+}

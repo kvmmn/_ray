@@ -1,0 +1,6 @@
+{"id":"contact-mxcne0e9-nke2bw","at":"2026-12-07T02:25:06.177Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"gene_shift-mxcne0e9-j9kf2e","at":"2026-12-07T02:25:06.177Z","kind":"gene_shift","genes":["VIM","GAPDH","HSPA1A","ACTB","FN1","MYC","TP53","COL1A1"],"previousHead":["VIM","HSPA1A","GAPDH","ACTB","FN1","MYC","TP53","COL1A1"]}
+{"id":"heartbeat-mxcne0e9-96wm6j","at":"2026-12-07T02:25:06.177Z","kind":"heartbeat","mediumId":"crimson-reef","day":3,"deaths":0}
+{"id":"contact-mxcne0eg-4wd16c","at":"2026-12-07T02:25:06.184Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"gene_shift-mxcne0eg-qvnftc","at":"2026-12-07T02:25:06.184Z","kind":"gene_shift","genes":["VIM","HSPA1A","GAPDH","ACTB","FN1","MYC","TP53","COL1A1"],"previousHead":["VIM","GAPDH","HSPA1A","ACTB","FN1","MYC","TP53","COL1A1"]}
+{"id":"heartbeat-mxcne0eg-myk99b","at":"2026-12-07T02:25:06.184Z","kind":"heartbeat","mediumId":"crimson-reef","day":4,"deaths":0}
