@@ -30,6 +30,7 @@
 - **P6-8:** زنده نگه‌داشتن زمان‌بند — [`scheduler-keepalive.md`](scheduler-keepalive.md)
 - **P6-9:** ممیزی اسرار — [`secrets-audit.md`](secrets-audit.md)
 - **فاز ۷:** ناظر — [`observer.md`](observer.md)؛ auto — [`auto-journal.md`](auto-journal.md)؛ واقعیت / قالب / کاوه
-- **فاز ۸:** آشیانه — [`nest-vercel.md`](nest-vercel.md) (P8-1…)
+- **فاز ۸:** آشیانه — [`nest-vercel.md`](nest-vercel.md) (تمام)
+- **فاز ۹:** مانیتورینگ — [`langfuse.md`](langfuse.md) (P9-1…)
 
 </div>

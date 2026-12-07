@@ -82,6 +82,17 @@ export {
   type HeartbeatGraph,
   type RunHeartbeatOptions,
 } from "./heartbeat";
+export {
+  DEFAULT_LANGFUSE_HOST,
+  createDayTraceCallbacks,
+  ensureLangfuseTracing,
+  flushLangfuse,
+  isLangfuseConfigured,
+  resolveLangfuseEnv,
+  syncLangfuseBaseUrlEnv,
+  type DayTraceOptions,
+  type LangfuseEnv,
+} from "./langfuse";
 export { hydrateLifeState } from "./hydrate";
 export {
   applyDeathKeeper,
