@@ -1,31 +1,32 @@
-# Next task: P5-1 — LangGraph.js + `LifeState`
+# Next task: P5-2 — SQLite file checkpointer
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-2** (SQLite checkpointer).
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-3** (heartbeat nodes with mock).
 
-**Phase:** 5, Life graph  ·  **Depends on:** phase 4 engines usable (mock + CellGemma + GeneShift + GPU budget) — done; **P4-5** Kaggle still deferred  ·  **Size:** medium
+**Phase:** 5, Life graph  ·  **Depends on:** P5-1 (LangGraph + `LifeState`) — done  ·  **Size:** medium
 
 ## Why
 
-Daily life is a graph of agents (orchestrator, turn navigator, surveyor, translator, interaction engine, self). P5-1 stands up **LangGraph.js** with a typed `LifeState` and proves an empty (or minimal) graph can run and persist state — the skeleton every later P5 node hangs on.
+Ray’s life is one LangGraph thread. After each node, state must land on disk so a crash, death rollback, or next day’s wake can resume. P5-1 only had a JSON snapshot helper; P5-2 wires a **SQLite file checkpointer** and proves restore from a saved point.
 
 ## Context
 
 ```
-docs/DEVELOPMENT.md §2.1     LifeState = { body, genome, turn, queue, deaths }
-docs/architecture/02-stack.md  LangGraph.js persistence
-docs/architecture/04-code-layout.md  nest/ for the graph
-src/engines/*                mock / cellgemma / gene-shifts / gpu-budget (P4)
-package.json                 no LangGraph dep yet
+src/nest/graph.ts            createLifeGraph / LifeStateAnnotation
+src/nest/state.ts            serializeLifeState (JSON helper — keep)
+docs/architecture/02-stack.md  LangGraph persistence + time travel
+docs/notes/life-graph.md     P5-1 note
 ```
+
+Prefer LangGraph’s SQLite saver if the JS package exposes one (or a small `better-sqlite3` / `node:sqlite` adapter implementing `BaseCheckpointSaver`). Stay free/local — no paid hosted checkpointer.
 
 ## Steps
 
-1. Add LangGraph.js (and minimal peers if required) as a dependency; keep the install free/light — no paid services.
-2. Create `src/nest/` (or the layout name in architecture): define `LifeState` matching the type contract in `docs/DEVELOPMENT.md` §2.1 (change only with a line in `docs/decisions.md`).
-3. Build a minimal graph: at least one no-op / identity node that accepts `LifeState` and returns it; compile and invoke once in a test.
-4. Persist: simplest in-memory or file snapshot of the run result is enough for P5-1; full SQLite checkpointer is **P5-2**.
-5. Short Persian note `docs/notes/life-graph.md` (what ran, where state lives).
-6. Tick **P5-1**, phase 5 → ۱/۸, section 8; rewrite NEXT for **P5-2**.
+1. Add a SQLite checkpointer module under `src/nest/` (e.g. `checkpointer.ts`) that opens a file path and plugs into `graph.compile({ checkpointer })`.
+2. Run a minimal graph with `thread_id`; after invoke, open a fresh graph/checkpointer and resume / read the checkpoint — state matches.
+3. Document where the DB file should live later on the `life` branch (`state/` …) but for tests use a temp path.
+4. Tests: save → reload; two thread ids stay isolated.
+5. Short update to `docs/notes/life-graph.md` (or `docs/notes/checkpointer.md`).
+6. Tick **P5-2**, phase 5 → ۲/۸, section 8; rewrite NEXT for **P5-3**.
 
 ## Acceptance
 
@@ -36,7 +37,6 @@ npm run build
 
 ## Out of scope
 
-- SQLite checkpointer (**P5-2**).
-- Full heartbeat nodes (**P5-3**).
-- `npm run day` (**P5-7**).
-- Observer / journal (**P7**).
+- Full agent nodes (**P5-3**).
+- Death time-travel policy (**P5-5**).
+- `life` branch layout (**P6-1**).

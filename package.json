@@ -14,5 +14,9 @@
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/langgraph": "^1.7.7"
   }
 }
