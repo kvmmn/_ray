@@ -7,6 +7,10 @@ import {
   resolveGeminiApiKey,
 } from "./gemini";
 import { createMockObserverModel } from "./mock";
+import {
+  factCheckJournal,
+  formatFactCheckReport,
+} from "./factcheck";
 import { observeDayFromEvents } from "./observer";
 import type { ObserverModel } from "./types";
 
@@ -16,6 +20,8 @@ export type ObserverCliOptions = {
   outDir: string;
   mock: boolean;
   model?: string;
+  /** After writing, verify facts against the archive (P7-2). */
+  factcheck: boolean;
   help: boolean;
 };
 
@@ -30,6 +36,7 @@ export const OBSERVER_USAGE = [
   "  --out-dir <path>        Journal output dir (default: <archive>/../journal)",
   "  --mock                  Force mock model (CI / no key)",
   "  --model <id>            Gemini/Gemma model id (default: gemma-3-4b-it)",
+  "  --factcheck             Verify page numbers against archive (P7-2)",
   "  -h, --help              Show this help",
   "",
   "Live path needs GEMINI_API_KEY (never commit the value).",
@@ -41,6 +48,7 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
   let outDir = "";
   let mock = false;
   let model: string | undefined;
+  let factcheck = false;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -77,6 +85,10 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
       model = raw;
       continue;
     }
+    if (arg === "--factcheck") {
+      factcheck = true;
+      continue;
+    }
     throw new Error(`Unknown argument: ${arg}`);
   }
 
@@ -84,7 +96,7 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
     throw new Error("--archive-dir is required");
   }
 
-  return { date, archiveDir, outDir, mock, model, help };
+  return { date, archiveDir, outDir, mock, model, factcheck, help };
 }
 
 function loadEvents(archiveDir: string): ArchiveEvent[] {
@@ -117,6 +129,8 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
   path: string;
   modelId: string;
   eventCount: number;
+  factcheckOk?: boolean;
+  factcheckSummary?: string;
 }> {
   const events = loadEvents(options.archiveDir);
   const outDir =
@@ -133,20 +147,38 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
     outDir,
   });
   if (!path) throw new Error("observe-day failed to write page");
-  return {
+  const result: {
+    path: string;
+    modelId: string;
+    eventCount: number;
+    factcheckOk?: boolean;
+    factcheckSummary?: string;
+  } = {
     path,
     modelId: page.modelId,
     eventCount: page.brief.eventCount,
   };
+  if (options.factcheck) {
+    const report = factCheckJournal(page.markdown, page.brief);
+    result.factcheckOk = report.ok;
+    result.factcheckSummary = formatFactCheckReport(report);
+    if (!report.ok) {
+      throw new Error(result.factcheckSummary);
+    }
+  }
+  return result;
 }
 
 export function formatObserverSummary(result: {
   path: string;
   modelId: string;
   eventCount: number;
+  factcheckSummary?: string;
 }): string {
-  return (
+  const base =
     `observe-day ok path=${result.path} model=${result.modelId} ` +
-    `events=${result.eventCount}`
-  );
+    `events=${result.eventCount}`;
+  return result.factcheckSummary
+    ? `${base}\n${result.factcheckSummary}`
+    : base;
 }
