@@ -417,5 +417,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5 scaffolding: کرنل Kaggle + اسکریپت push؛ بدون credentials؛ Q-09؛ P4-5 بدون تیک | P4-5 (Kaggle secrets + push) |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets آمد؛ `kernels_push` → 401؛ توکن را دوباره بساز؛ P4-5 بدون تیک | P4-5 (توکن معتبر + push) |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets دوم هم 401؛ key_len=۳۷ غیرhex؛ P4-5 بدون تیک | P4-5 یا رد شدن به P4-6 با تصمیم کاوه |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets سوم هم 401 (همان شکل key)؛ حلقه‌ی secret متوقف؛ منتظر تصمیم کاوه | P4-5 یا P4-6 |
 
 </div>
