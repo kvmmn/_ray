@@ -40,5 +40,6 @@ src/
 ```
 
 شاخه‌ی `life` جدا از کد است و فقط حافظه‌ی زندگی را نگه می‌دارد: چک‌پوینت‌ها، دفترچه، تصویرها.
+اسکفولد: `state/`، `journal/`، `frames/`، `events/` — جزئیات در [`docs/notes/life-branch.md`](../notes/life-branch.md).
 
 </div>

@@ -20,6 +20,7 @@
 
 ## بعد
 
-- **P6-1:** شاخه‌ی `life`
+- **P6-1:** شاخه‌ی `life` — [`life-branch.md`](life-branch.md)
+- **P6-2:** `life.yml`
 
 </div>

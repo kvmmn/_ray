@@ -1,8 +1,8 @@
 import { SqliteSaver } from "@langchain/langgraph-checkpoint-sqlite";
 
 /**
- * Planned path on the `life` branch once P6-1 lands.
- * Tests should use a temp file instead.
+ * Path on the `life` branch for the daily SQLite checkpointer (P6-1 layout).
+ * Tests should use a temp file instead; Actions write here from P6-2+.
  */
 export const LIFE_CHECKPOINT_RELPATH = "state/life-checkpoints.sqlite";
 

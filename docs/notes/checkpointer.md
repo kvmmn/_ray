@@ -14,9 +14,9 @@
 | باز کردن | `openLifeCheckpointer(dbPath)` در `src/nest/checkpointer.ts` |
 | کامپایل | `createLifeGraph({ checkpointer })` |
 | خواندن | `loadLifeThread(checkpointer, threadId)` + `hydrateLifeState` |
-| مسیر بعدی روی شاخه‌ی `life` | `state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`) |
+| مسیر روی شاخه‌ی `life` | `state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`) — اسکفولد در **P6-1**؛ نوشتن واقعی از Actions در P6-2+ |
 
-تست‌ها از مسیر موقت استفاده می‌کنند، نه شاخه‌ی `life` (آن کار **P6-1** است).
+تست‌ها از مسیر موقت استفاده می‌کنند، نه از شاخه‌ی `life`. جزئیات شاخه: [`life-branch.md`](life-branch.md).
 
 ## هیدرات
 
