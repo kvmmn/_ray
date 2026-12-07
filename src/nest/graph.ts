@@ -1,6 +1,14 @@
-import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
+import {
+  Annotation,
+  END,
+  START,
+  StateGraph,
+  type BaseCheckpointSaver,
+} from "@langchain/langgraph";
 import type { Genome } from "../genome/types";
 import type { Body } from "../self/types";
+import { hydrateLifeState } from "./hydrate";
+import { lifeThreadConfig } from "./checkpointer";
 import { createLifeState } from "./state";
 import type { LifeState, Turn } from "./types";
 
@@ -43,28 +51,47 @@ export function nestIdentity(_state: LifeGraphState): Partial<LifeGraphState> {
   return {};
 }
 
+export type CreateLifeGraphOptions = {
+  /** When set, each node writes a SQLite (or other) checkpoint. */
+  checkpointer?: BaseCheckpointSaver;
+};
+
 /** Build and compile the minimal life graph (START → nest → END). */
-export function createLifeGraph() {
-  return new StateGraph(LifeStateAnnotation)
+export function createLifeGraph(options: CreateLifeGraphOptions = {}) {
+  const builder = new StateGraph(LifeStateAnnotation)
     .addNode("nest", nestIdentity)
     .addEdge(START, "nest")
-    .addEdge("nest", END)
-    .compile();
+    .addEdge("nest", END);
+  return options.checkpointer
+    ? builder.compile({ checkpointer: options.checkpointer })
+    : builder.compile();
 }
 
 export type LifeGraph = ReturnType<typeof createLifeGraph>;
 
+function toLifeState(result: LifeGraphState): LifeState {
+  return hydrateLifeState(result);
+}
+
 /** Invoke the empty graph once with a LifeState seed. */
 export async function runEmptyLifeGraph(
   seed: LifeState = createLifeState(),
+  options: CreateLifeGraphOptions & { threadId?: string } = {},
 ): Promise<LifeState> {
-  const graph = createLifeGraph();
-  const result = await graph.invoke(seed);
-  return {
-    body: result.body,
-    genome: result.genome,
-    turn: result.turn,
-    queue: result.queue,
-    deaths: result.deaths,
-  };
+  const graph = createLifeGraph(options);
+  const result = options.threadId
+    ? await graph.invoke(seed, lifeThreadConfig(options.threadId))
+    : await graph.invoke(seed);
+  return toLifeState(result);
+}
+
+/** Load the latest checkpointed LifeState for a thread (P5-2). */
+export async function loadLifeThread(
+  checkpointer: BaseCheckpointSaver,
+  threadId: string,
+): Promise<LifeState | null> {
+  const graph = createLifeGraph({ checkpointer });
+  const snap = await graph.getState(lifeThreadConfig(threadId));
+  if (!snap.values || Object.keys(snap.values).length === 0) return null;
+  return hydrateLifeState(snap.values);
 }
