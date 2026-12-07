@@ -7,6 +7,11 @@ export const DEFAULT_SNAPSHOT_HEIGHT = 512;
 export type SnapshotOptions = {
   width?: number;
   height?: number;
+  /**
+   * Optional RGBA backdrop (length width*height*4). When set, Ray is drawn
+   * on top instead of the default dark field (used for daily world frames).
+   */
+  background?: Uint8Array;
 };
 
 type RgbaColor = readonly [number, number, number, number];
@@ -272,6 +277,24 @@ export function renderFrame(
 
   const rgb = new Float32Array(width * height * 3);
   const contourBound = maxContourR * 1.25 + 3;
+  const background = options?.background;
+  if (background !== undefined) {
+    const expected = width * height * 4;
+    if (background.length !== expected) {
+      throw new RangeError(
+        `background RGBA length mismatch: expected ${expected}, got ${background.length}`,
+      );
+    }
+    for (let i = 0, p = 0; i < width * height; i += 1, p += 4) {
+      const o = i * 3;
+      // Premultiply-ish: treat alpha as coverage over default backdrop
+      const a = background[p + 3]! / 255;
+      const inv = 1 - a;
+      rgb[o] = (background[p]! / 255) * a + BACKDROP_R * inv;
+      rgb[o + 1] = (background[p + 1]! / 255) * a + BACKDROP_G * inv;
+      rgb[o + 2] = (background[p + 2]! / 255) * a + BACKDROP_B * inv;
+    }
+  }
 
   // Main per-pixel pass: backdrop, ambient field, aura, organic contour, ember
   for (let y = 0; y < height; y++) {
@@ -284,9 +307,19 @@ export function renderFrame(
       const dx = px - cx;
       const dist = Math.hypot(dx, dy);
 
-      let r = BACKDROP_R;
-      let g = BACKDROP_G;
-      let b = BACKDROP_B;
+      let r: number;
+      let g: number;
+      let b: number;
+      if (background !== undefined) {
+        const o = rowOffset + x * 3;
+        r = rgb[o]!;
+        g = rgb[o + 1]!;
+        b = rgb[o + 2]!;
+      } else {
+        r = BACKDROP_R;
+        g = BACKDROP_G;
+        b = BACKDROP_B;
+      }
 
       // Ambient field radial gradient
       if (dist < ambientMaxR) {

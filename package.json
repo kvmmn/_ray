@@ -9,7 +9,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "snapshot": "node scripts/snapshot.mjs",
-    "day": "node scripts/day.mjs"
+    "day": "node scripts/day.mjs",
+    "daily-frame": "node scripts/daily-frame.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

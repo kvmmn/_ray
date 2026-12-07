@@ -44,14 +44,34 @@ jobs:
         working-directory: code
         run: npm ci
 
+      - name: Install world-render deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
+          pip install numpy pillow
+
+      - name: Build world engine
+        working-directory: code
+        run: make -C engine
+
       - name: Run mock day
         working-directory: code
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/life/events" "$GITHUB_WORKSPACE/life/state"
+          mkdir -p \
+            "$GITHUB_WORKSPACE/life/events" \
+            "$GITHUB_WORKSPACE/life/state" \
+            "$GITHUB_WORKSPACE/life/frames"
           npm run day -- \
             --beats 6 \
             --archive-dir "$GITHUB_WORKSPACE/life/events" \
             --checkpoint "$GITHUB_WORKSPACE/life/state/life-checkpoints.sqlite"
+
+      - name: Render daily frame (world + Ray)
+        working-directory: code
+        run: |
+          npm run daily-frame -- \
+            --archive-dir "$GITHUB_WORKSPACE/life/events" \
+            --out-dir "$GITHUB_WORKSPACE/life/frames"
 
       - name: Commit and push life memory
         working-directory: life
