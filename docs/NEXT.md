@@ -1,40 +1,36 @@
-# Next task: P10-4 — Quarterly evaluation checkpoint in the calendar
+# Next: phase 10 complete — await Kawe
 
-> Any agent: do exactly this task. Phase 10 final item after formal birth (P10-3).
+> Any agent: **do not invent the next product task.** Phase 10 (formal birth) is done. Wait for Kawe to pick from the backlog or name a new id.
 
-**Phase:** 10, Formal birth  ·  **Depends on:** P10-3  ·  **Size:** small (docs + calendar note)
+**Phase:** post–10  ·  **Depends on:** P10-4  ·  **Size:** n/a (gate)
 
 ## Why
 
-Formal day 1 has started. Kawe needs a fixed three-month look-back so Ray’s first season is reviewed on purpose, not forgotten.
+Ray has a recorded formal birth (P10-3) and a quarterly look-back date (P10-4 / ۲۰۲۷-۰۳-۰۷). The DEVELOPMENT waitlist has themes but no task ids yet.
 
 ## Context
 
 ```
 docs/notes/formal-birth.md
-docs/DEVELOPMENT.md          # phase 10 / P10-4
-docs/notes/kawe-trial-review.md
-# Optional: Google Calendar / GitHub Issue milestone — Kawe’s channel
+docs/notes/quarterly-review.md
+docs/DEVELOPMENT.md          # «بعدها (فهرست انتظار)» + open Qs (Q-02, Q-04, Q-05, Q-06, Q-11)
 ```
 
-Acceptance from DEVELOPMENT: ثبت (recorded).
+## Steps (only when Kawe asks)
 
-## Steps
+1. Kawe names the next work (waitlist item, open question, or new phase).
+2. Write a full `docs/NEXT.md` task (context, files, steps, acceptance) and a new task id in DEVELOPMENT §4 if needed.
+3. Then implement that task in its own PR.
 
-1. Pick a concrete date ≈ three months after formal birth (P10-3 / ۲۰۲۶-۱۲-۰۷ → ~۲۰۲۷-۰۳-۰۷ Europe/Berlin) and write it in a short Persian note under `docs/notes/` (e.g. `quarterly-review.md`).
-2. Record what to review then (aesthetics, GPU budget, journal quality, Nest/Vercel health, death/revive count) — checklist only, no new runtime.
-3. Tick **P10-4**, mark phase 10 complete (۴/۴); rewrite NEXT for the first backlog / post-phase item Kawe wants, or a short “phase 10 done — await Kawe” stub if the waitlist has no next id.
-
-## Acceptance
+## Until then
 
 ```bash
+# No code change required. Optional health:
 npm test
 npm run build
-# Plus: quarterly date + checklist committed in docs
 ```
 
 ## Out of scope
 
-- Building a new dashboard product.
-- Changing type contracts.
-- Running paid services.
+- Starting waitlist items without Kawe.
+- Skipping the quarterly date in `quarterly-review.md`.

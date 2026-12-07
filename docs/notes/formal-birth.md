@@ -46,4 +46,6 @@
 2. Actions → Life → Run workflow (روز ۱ واقعی روی `life`).
 3. Nest `/home` را باز کن و پنل وضعیت را چک کن؛ Issue `Ray — daily life` را Watch کن.
 
+ارزیابی سه‌ماهه: [`quarterly-review.md`](quarterly-review.md) — **۲۰۲۷-۰۳-۰۷** Europe/Berlin.
+
 </div>
