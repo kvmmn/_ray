@@ -1,42 +1,40 @@
-# Next task: P6-7 — daily notify Kawe
+# Next task: P6-8 — keep the daily scheduler alive
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-8** (keep scheduler alive) — next task of phase 6.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-9** (secrets audit) — next task of phase 6.
 
-**Phase:** 6, Daily automation  ·  **Depends on:** P6-6 (quiet day) — done  ·  **Size:** small–medium
+**Phase:** 6, Daily automation  ·  **Depends on:** P6-7 (notify) — done  ·  **Size:** small
 
 ## Why
 
-Kawe should get a short daily ping: one sentence, today’s still, link to the video — without opening the repo. Channel is Kawe’s call (email / Telegram / GitHub notification).
+GitHub disables cron on public repos that look inactive. The daily `life` commit is the heartbeat that keeps the schedule alive; document the policy and any watcher/fallback so Kawe knows what to check if a morning is missed.
 
 ## Context
 
 ```
-docs/architecture/05-daily-life.md   notify Kawe
+docs/architecture/05-daily-life.md   scheduler keep-alive
 docs/notes/life-yml.md
-docs/notes/quiet-day.md
+docs/notes/notify.md
 .github/workflows/life.yml
-life/frames/ latest.png + latest.mp4
+Q-07 in DEVELOPMENT.md
 ```
 
-Acceptance from DEVELOPMENT: one real message delivered.
+Acceptance from DEVELOPMENT: document.
 
 ## Steps
 
-1. Ask / use an existing decision for the channel; if none, pick a minimal GitHub issue comment or `repository_dispatch` / email via Actions that Kawe already has secrets for — document in `docs/notes/notify.md` and `docs/decisions.md` if new.
-2. Add a notify step to `life.yml` after quality gates (skip or soften when media was unpublished).
-3. Prove one manual workflow run delivers a real message.
-4. Tick **P6-7**, phase 6 → ۷/۹, section 8; rewrite NEXT for **P6-8**.
+1. Write Persian note `docs/notes/scheduler-keepalive.md`: why the daily life commit matters, how to re-enable Actions if cron slept, pointer to nest guardian (P8-7) as later backup.
+2. Optionally add a short checklist to `life-yml.md` / README for Kawe.
+3. Tick **P6-8**, phase 6 → ۸/۹, section 8; rewrite NEXT for **P6-9**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: one real notify from a workflow_dispatch run
+# Doc exists and is linked from DEVELOPMENT / life notes
 ```
 
 ## Out of scope
 
-- Scheduler keep-alive write-up (**P6-8**).
-- Secrets layout audit (**P6-9**).
-- Observer journal (**P7**).
+- Implementing the Vercel nest guardian (**P8-7**).
+- Secrets search audit (**P6-9**).

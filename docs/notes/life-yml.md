@@ -28,7 +28,8 @@
 6. `npm run daily-frame` → `life/frames/YYYY-MM-DD.png` و `latest.png` ([جزئیات](daily-render.md)).
 7. `npm run daily-video` → `life/frames/YYYY-MM-DD.mp4` و `latest.mp4` ([جزئیات](daily-video.md)).
 8. `npm run quality-gates` → گزارش در `journal/`؛ روی fail رسانه حذف می‌شود ([جزئیات](quality-gates.md)).
-9. اگر تغییری بود، commit و push فقط به `life`.
+9. `npm run notify-day` → کامنت روی Issue ثابت + `journal/YYYY-MM-DD.notify.md` ([جزئیات](notify.md)).
+10. اگر تغییری بود، commit و push فقط به `life`.
 
 ## اجرای دستی (قبول P6-2)
 
@@ -44,6 +45,6 @@
 
 ## خارج از این تسک
 
-خبر به کاوه — تسک‌های بعدی فاز ۶.
+زنده نگه‌داشتن زمان‌بند (P6-8)، ممیزی اسرار (P6-9).
 
 </div>

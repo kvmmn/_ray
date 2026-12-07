@@ -26,6 +26,7 @@
 - **P6-4:** ویدیوی کوتاه روزانه — [`daily-video.md`](daily-video.md)
 - **P6-5:** دروازه‌های کیفیت روزانه — [`quality-gates.md`](quality-gates.md)
 - **P6-6:** تلاش دوباره و روز آرام — [`quiet-day.md`](quiet-day.md)
-- **P6-7:** خبر روزانه به کاوه
+- **P6-7:** خبر روزانه به کاوه — [`notify.md`](notify.md)
+- **P6-8:** زنده نگه‌داشتن زمان‌بند
 
 </div>

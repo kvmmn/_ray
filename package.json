@@ -12,7 +12,8 @@
     "day": "node scripts/day.mjs",
     "daily-frame": "node scripts/daily-frame.mjs",
     "daily-video": "node scripts/daily-video.mjs",
-    "quality-gates": "node scripts/quality-gates.mjs"
+    "quality-gates": "node scripts/quality-gates.mjs",
+    "notify-day": "node scripts/notify-day.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
