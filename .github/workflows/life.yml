@@ -47,7 +47,7 @@ jobs:
       - name: Install world-render deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang zlib1g-dev
+          sudo apt-get install -y clang zlib1g-dev ffmpeg
           pip install numpy pillow
 
       - name: Build world engine
@@ -70,6 +70,13 @@ jobs:
         working-directory: code
         run: |
           npm run daily-frame -- \
+            --archive-dir "$GITHUB_WORKSPACE/life/events" \
+            --out-dir "$GITHUB_WORKSPACE/life/frames"
+
+      - name: Render daily video (ffmpeg)
+        working-directory: code
+        run: |
+          npm run daily-video -- \
             --archive-dir "$GITHUB_WORKSPACE/life/events" \
             --out-dir "$GITHUB_WORKSPACE/life/frames"
 

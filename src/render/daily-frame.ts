@@ -142,15 +142,21 @@ function renderWorldWithEngine(
   return existsSync(outPng);
 }
 
-/**
- * Build today's still: Medium surface (engine or committed PNG) + Ray on top.
- */
-export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
-  if (!options.outDir.trim()) {
-    throw new RangeError("outDir must be non-empty");
-  }
+export type DailyScene = {
+  mediumId: string;
+  width: number;
+  height: number;
+  background: Uint8Array;
+  usedEngine: boolean;
+  /** Warm SelfState ready for further stepping / frames. */
+  self: ReturnType<typeof createSelfState>;
+};
 
-  const events = loadEvents(options);
+/** Resolve Medium backdrop + warmed Ray (shared by still + video). */
+export function prepareDailyScene(
+  options: Omit<DailyFrameOptions, "outDir"> & { outDir?: string },
+): DailyScene {
+  const events = loadEvents(options as DailyFrameOptions);
   const mediumId =
     options.mediumId?.trim() ||
     mediumIdFromEvents(events) ||
@@ -184,7 +190,6 @@ export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
         height = decoded.height;
       }
     } catch (err) {
-      // Fall back to committed surface so the day still produces a frame.
       usedEngine = false;
       background = new Uint8Array(world.surface.data);
       width = world.surface.width;
@@ -212,7 +217,6 @@ export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
   if (options.body) {
     Object.assign(self.body, options.body);
   } else {
-    // Place Ray mid-field; sync LivingForces from the Medium when present.
     const forces = world.manifest?.forces;
     if (forces) {
       self.body.vitality = forces.vitality;
@@ -237,6 +241,20 @@ export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
     step(self, 1 / 60);
   }
 
+  return { mediumId, width, height, background, usedEngine, self };
+}
+
+/**
+ * Build today's still: Medium surface (engine or committed PNG) + Ray on top.
+ */
+export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
+  if (!options.outDir.trim()) {
+    throw new RangeError("outDir must be non-empty");
+  }
+
+  const scene = prepareDailyScene(options);
+  const { mediumId, width, height, background, usedEngine, self } = scene;
+
   const rgba = renderFrame(self, { width, height, background });
   const png = encodePng(width, height, rgba);
 
@@ -257,6 +275,8 @@ export function renderDailyFrame(options: DailyFrameOptions): DailyFrameResult {
     usedEngine,
   };
 }
+
+export { utcDateStamp };
 
 /** Re-export for CLI that only wants Ray PNG (tests / debug). */
 export function renderRayOnlyPng(seed = "daily"): Uint8Array {

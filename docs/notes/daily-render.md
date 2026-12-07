@@ -31,6 +31,6 @@ npm run daily-frame -- --medium pale-shelf --out-dir tmp/frames --no-engine
 
 ## در `life.yml`
 
-بعد از `npm run day`: ساخت موتور، سپس `npm run daily-frame` به `life/frames/`؛ commit همراه بقیه‌ی حافظه روی شاخه‌ی `life`.
+بعد از `npm run day`: ساخت موتور، سپس `npm run daily-frame` به `life/frames/`؛ ویدیو در [`daily-video.md`](daily-video.md).
 
 </div>

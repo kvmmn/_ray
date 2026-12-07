@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "snapshot": "node scripts/snapshot.mjs",
     "day": "node scripts/day.mjs",
-    "daily-frame": "node scripts/daily-frame.mjs"
+    "daily-frame": "node scripts/daily-frame.mjs",
+    "daily-video": "node scripts/daily-video.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
