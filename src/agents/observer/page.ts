@@ -1,12 +1,20 @@
+import {
+  JOURNAL_FOOTER,
+  JOURNAL_TEMPLATE_VERSION,
+  KAWE_NOTES_PLACEHOLDER,
+  assertJournalTemplate,
+} from "./template";
 import type { DayBrief, JournalPage } from "./types";
 
-/** Draft Markdown journal page (full template polish is P7-3). */
+/** Render the locked P7-3 journal Markdown page. */
 export function renderJournalMarkdown(input: {
   brief: DayBrief;
   narrative: string;
   modelId: string;
   writtenAt: string;
   author?: string;
+  /** Optional Kawe notes block body (default placeholder until P7-4). */
+  kaweNotes?: string;
 }): string {
   const { brief, narrative, modelId, writtenAt, author } = input;
   const kindLines = Object.entries(brief.kinds)
@@ -30,12 +38,13 @@ export function renderJournalMarkdown(input: {
       : "- (بدون برجستگی ثبت‌شده)";
 
   const authorLine = author?.trim() || "ناظر (ایجنت)";
+  const kaweBody = input.kaweNotes?.trim() || KAWE_NOTES_PLACEHOLDER;
 
-  return [
+  const markdown = [
     `# دفترچه — ${brief.date}`,
     "",
     `نویسنده: ${authorLine}`,
-    `مدل: \`${modelId}\` · نوشته‌شده: ${writtenAt}`,
+    `مدل: \`${modelId}\` · نوشته‌شده: ${writtenAt} · قالب: \`${JOURNAL_TEMPLATE_VERSION}\``,
     "",
     "## خلاصه",
     "",
@@ -53,11 +62,21 @@ export function renderJournalMarkdown(input: {
     "",
     highlightBlock,
     "",
-    "---",
+    "## یادداشت کاوه",
     "",
-    "_پیش‌نویس قالب P7-1؛ بررسی واقعیت اعداد = P7-2؛ قالب نهایی = P7-3._",
+    kaweBody,
+    "",
+    JOURNAL_FOOTER,
     "",
   ].join("\n");
+
+  const missing = assertJournalTemplate(markdown);
+  if (missing.length > 0) {
+    throw new Error(
+      `Journal template missing sections: ${missing.join(", ")}`,
+    );
+  }
+  return markdown;
 }
 
 export function buildJournalPage(input: {
@@ -65,6 +84,7 @@ export function buildJournalPage(input: {
   narrative: string;
   modelId: string;
   author?: string;
+  kaweNotes?: string;
 }): JournalPage {
   const writtenAt = new Date().toISOString();
   return {
@@ -78,6 +98,7 @@ export function buildJournalPage(input: {
       modelId: input.modelId,
       writtenAt,
       author: input.author,
+      kaweNotes: input.kaweNotes,
     }),
   };
 }

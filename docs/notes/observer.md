@@ -45,8 +45,12 @@ GEMINI_API_KEY=… npm run observe-day -- \
 
 اعداد بلوک حقایق با آرشیو سنجیده می‌شوند: [`journal-factcheck.md`](journal-factcheck.md) · `npm run journal-factcheck` · پرچم `--factcheck` روی `observe-day`.
 
+## قالب
+
+قفل P7-3: [`journal-template.md`](journal-template.md) (`p7-3` + صفحه‌ی `.tech.md`).
+
 ## خارج از این تسک
 
-قالب نهایی (P7-3)، یادداشت کاوه (P7-4)، دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
+یادداشت کاوه (P7-4)، دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
 
 </div>
