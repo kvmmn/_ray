@@ -56,8 +56,8 @@ export type CreateLifeGraphOptions = {
   checkpointer?: BaseCheckpointSaver;
 };
 
-/** Build and compile the minimal life graph (START → nest → END). */
-export function createLifeGraph(options: CreateLifeGraphOptions = {}) {
+/** Empty nest graph from P5-1 (identity only). Prefer `createHeartbeatGraph` for life. */
+export function createEmptyLifeGraph(options: CreateLifeGraphOptions = {}) {
   const builder = new StateGraph(LifeStateAnnotation)
     .addNode("nest", nestIdentity)
     .addEdge(START, "nest")
@@ -67,7 +67,7 @@ export function createLifeGraph(options: CreateLifeGraphOptions = {}) {
     : builder.compile();
 }
 
-export type LifeGraph = ReturnType<typeof createLifeGraph>;
+export type EmptyLifeGraph = ReturnType<typeof createEmptyLifeGraph>;
 
 function toLifeState(result: LifeGraphState): LifeState {
   return hydrateLifeState(result);
@@ -78,7 +78,7 @@ export async function runEmptyLifeGraph(
   seed: LifeState = createLifeState(),
   options: CreateLifeGraphOptions & { threadId?: string } = {},
 ): Promise<LifeState> {
-  const graph = createLifeGraph(options);
+  const graph = createEmptyLifeGraph(options);
   const result = options.threadId
     ? await graph.invoke(seed, lifeThreadConfig(options.threadId))
     : await graph.invoke(seed);
@@ -90,7 +90,7 @@ export async function loadLifeThread(
   checkpointer: BaseCheckpointSaver,
   threadId: string,
 ): Promise<LifeState | null> {
-  const graph = createLifeGraph({ checkpointer });
+  const graph = createEmptyLifeGraph({ checkpointer });
   const snap = await graph.getState(lifeThreadConfig(threadId));
   if (!snap.values || Object.keys(snap.values).length === 0) return null;
   return hydrateLifeState(snap.values);

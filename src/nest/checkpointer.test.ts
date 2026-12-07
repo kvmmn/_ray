@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  createLifeGraph,
+  createEmptyLifeGraph,
   createLifeState,
   lifeThreadConfig,
   loadLifeThread,
@@ -56,7 +56,7 @@ describe("SQLite life checkpointer (P5-2)", () => {
   it("keeps two thread ids isolated in one SQLite file", async () => {
     const dbPath = tempDb();
     const checkpointer = openLifeCheckpointer(dbPath);
-    const graph = createLifeGraph({ checkpointer });
+    const graph = createEmptyLifeGraph({ checkpointer });
 
     await graph.invoke(
       createLifeState({ deaths: 1, queue: ["a"] }),
