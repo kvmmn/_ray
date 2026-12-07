@@ -1,28 +1,29 @@
 <div dir="rtl">
 
-# گراف زندگی خالی (P5-1)
+# گراف زندگی (P5-1 / P5-2)
 
 ## چه ساخته شد
 
 | | |
 | --- | --- |
-| وابستگی | `@langchain/langgraph` + `@langchain/core` |
+| وابستگی | `@langchain/langgraph` + `@langchain/core` + `@langchain/langgraph-checkpoint-sqlite` |
 | پوشه | `src/nest/` |
 | حالت | `LifeState` / `Turn` مطابق قرارداد §۲٫۱ |
 | گراف | `START → nest (identity) → END` |
-| ذخیره | JSON اسنپ‌شات (`serializeLifeState` / `parseLifeState`) — نه SQLite |
+| اسنپ‌شات JSON | `serializeLifeState` / `parseLifeState` (کمک‌ی P5-1) |
+| چک‌پوینت | SQLite فایل — ببین [`checkpointer.md`](checkpointer.md) |
 
 ## اجرا
 
 ```bash
-npm test -- src/nest/graph.test.ts
+npm test -- src/nest/graph.test.ts src/nest/checkpointer.test.ts
 ```
 
-`runEmptyLifeGraph(seed)` یک بار گراف را `invoke` می‌کند و همان `LifeState` را برمی‌گرداند. برای پایداری موقت، خروجی را با `serializeLifeState` روی فایل می‌نویسیم.
+`runEmptyLifeGraph(seed, { checkpointer, threadId })` گراف را با پایداری دیسک اجرا می‌کند؛ `loadLifeThread` همان thread را بعد از باز کردن دوباره‌ی DB می‌خواند.
 
 ## بعد
 
-- **P5-2:** checkpointer فایل SQLite و بازیابی از هر گره
-- **P5-3:** گره‌های واقعی (هماهنگ‌کننده، راهبر نوبت، …)
+- **P5-3:** گره‌های ضربان با موتور mock
+- **P5-4:** راهبر نوبت / تازگی / صف
 
 </div>
