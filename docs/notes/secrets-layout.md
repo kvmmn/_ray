@@ -69,10 +69,10 @@ CI فعلی (`.github/workflows/ci.yml`) **هیچ سری نیاز ندارد** �
 
 | نام | هدف | وضعیت |
 | --- | --- | --- |
-| `NEST_PASSWORD` | ورود اپ (P8-2)؛ کوکی `ray_nest_session` | **لازم** — کاوه در Vercel Env می‌گذارد |
+| `NEST_PASSWORD` | ورود اپ (P8-2)؛ کوکی `ray_nest_session` | **لازم — هنوز خالی**؛ کاوه در Vercel Env می‌گذارد (P10-3) |
 | `BLOB_READ_WRITE_TOKEN` | stub دنیای تازه (P8-3) روی Blob خصوصی `ray-nest-intake` | **وصل به پروژه** — از Storage؛ مقدار را کپی نکن |
-| `LIFE_REPO` / `LIFE_BRANCH` | منبع دفترچه/ویدیو (P8-6) | اختیاری — پیش‌فرض `kvmmn/_ray` + `life` |
-| `GITHUB_TOKEN` | Contents API + کامنت Issue نگهبان (P8-7) | **لازم برای notify نگهبان** (`issues: write`) |
+| `LIFE_REPO` / `LIFE_BRANCH` | منبع دفترچه/ویدیو (P8-6) | P10-3: plain `kvmmn/_ray` / `life` |
+| `GITHUB_TOKEN` | Contents API + کامنت Issue نگهبان (P8-7) | **لازم — هنوز خالی**؛ PAT با `contents:read` + `issues:write` |
 | `CRON_SECRET` | Bearer برای `/api/guardian` | Vercel معمولاً می‌سازد |
 
 1. Project → Settings → Environment Variables.

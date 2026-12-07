@@ -1,12 +1,12 @@
 {
   "name": "ray-nest",
   "private": true,
-  "version": "0.0.8",
+  "version": "0.0.9",
   "type": "module",
-  "description": "Ray nest (Vercel Hobby shell) — P8-8 mobile e2e",
+  "description": "Ray nest (Vercel Hobby shell) — P10-3 ops status",
   "scripts": {
     "build": "mkdir -p dist && cp index.html home.html new.html journal.html video.html styles.css main.js gate.js new.js journal.js video.js dist/",
-    "test": "node --test lib/gate.test.mjs lib/intake.test.mjs lib/doorman.test.mjs lib/preview.test.mjs lib/queue.test.mjs lib/life-media.test.mjs lib/guardian.test.mjs",
+    "test": "node --test lib/gate.test.mjs lib/intake.test.mjs lib/doorman.test.mjs lib/preview.test.mjs lib/queue.test.mjs lib/life-media.test.mjs lib/guardian.test.mjs lib/status.test.mjs",
     "test:e2e": "npm run build && playwright test -c playwright.config.mjs"
   },
 

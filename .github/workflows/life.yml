@@ -69,6 +69,18 @@ jobs:
             --checkpoint "$GITHUB_WORKSPACE/life/state/life-checkpoints.sqlite" \
             --state-out "$GITHUB_WORKSPACE/life/state/life-state.json"
 
+      - name: Observer journal page
+        working-directory: code
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          npm run observe-day -- \
+            --archive-dir "$GITHUB_WORKSPACE/life/events" \
+            --out-dir "$GITHUB_WORKSPACE/life/journal" \
+            --date "$DATE"
+
       - name: Render daily frame (world + Ray)
         working-directory: code
         run: |

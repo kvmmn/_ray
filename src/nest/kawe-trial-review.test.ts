@@ -5,12 +5,13 @@ import { describe, expect, it } from "vitest";
 const FIXTURE = resolve("docs/fixtures/trial-7d");
 const PACKET = resolve("docs/notes/kawe-trial-review.md");
 
-describe("Kawe trial review packet (P10-2)", () => {
-  it("ships a 7/7 fixture report and an awaiting-Kawe checklist", () => {
+describe("Kawe trial review packet (P10-2 → P10-3)", () => {
+  it("ships a 7/7 fixture and records Kawe تأیید for formal birth", () => {
     expect(existsSync(PACKET)).toBe(true);
     const packet = readFileSync(PACKET, "utf8");
-    expect(packet).toContain("در انتظار");
+    expect(packet).toContain("تأیید");
     expect(packet).toContain("P10-3");
+    expect(packet).not.toContain("در انتظار");
 
     const report = JSON.parse(
       readFileSync(resolve(FIXTURE, "trial-report.json"), "utf8"),
