@@ -71,14 +71,18 @@ function linkItem(ul, href, label, external = false) {
       "نگهبان",
       data.env?.guardianConfigured
         ? "آماده"
-        : "GITHUB_TOKEN / CRON_SECRET ناقص",
+        : "GITHUB_TOKEN ناقص",
     );
 
     const missing = data.env?.missingRequired || [];
-    note.textContent = missing.length
-      ? `Env ناقص روی Vercel: ${missing.join(", ")} — در Settings → Environment Variables بگذار و Redeploy کن.`
-      : "Envهای لازم Nest ست شده‌اند (مقدار نشان داده نمی‌شود).";
-
+    if (missing.length) {
+      note.textContent = `Env ناقص روی Vercel: ${missing.join(", ")} — در Settings → Environment Variables بگذار و Redeploy کن.`;
+    } else if (data.env?.cronSecretOnThisRoute === false) {
+      note.textContent =
+        "Envهای Nest ست شده‌اند. CRON_SECRET روی مسیر Cron نگهبان است (این پنل لزوماً نمی‌بیندش) — اگر در Vercel گذاشته‌ای درست است.";
+    } else {
+      note.textContent = "Envهای لازم Nest ست شده‌اند (مقدار نشان داده نمی‌شود).";
+    }
     if (data.links?.journal) linkItem(links, data.links.journal, "دفترچه");
     if (data.links?.video) linkItem(links, data.links.video, "ویدیو");
     if (data.links?.lifeTree)

@@ -7,12 +7,11 @@ import {
 } from "./status.js";
 
 describe("nest status env readiness (P10-3)", () => {
-  it("lists required env keys", () => {
+  it("lists required env keys (CRON_SECRET is cron-route only)", () => {
     assert.deepEqual(REQUIRED_NEST_ENV, [
       "NEST_PASSWORD",
       "BLOB_READ_WRITE_TOKEN",
       "GITHUB_TOKEN",
-      "CRON_SECRET",
     ]);
   });
 
@@ -22,8 +21,8 @@ describe("nest status env readiness (P10-3)", () => {
     assert.equal(ready.BLOB_READ_WRITE_TOKEN, true);
     assert.equal(ready.NEST_PASSWORD, false);
     assert.equal(ready.GITHUB_TOKEN, false);
+    assert.equal(ready.CRON_SECRET, false);
     assert.deepEqual(missingRequiredEnv(env).sort(), [
-      "CRON_SECRET",
       "GITHUB_TOKEN",
       "NEST_PASSWORD",
     ]);
