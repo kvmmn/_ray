@@ -140,7 +140,7 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
     mock: options.mock,
     model: options.model,
   });
-  const { page, path } = await observeDayFromEvents({
+  const { page, path, techPath } = await observeDayFromEvents({
     date: options.date,
     events,
     model,
@@ -149,12 +149,14 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
   if (!path) throw new Error("observe-day failed to write page");
   const result: {
     path: string;
+    techPath?: string;
     modelId: string;
     eventCount: number;
     factcheckOk?: boolean;
     factcheckSummary?: string;
   } = {
     path,
+    techPath,
     modelId: page.modelId,
     eventCount: page.brief.eventCount,
   };
@@ -171,12 +173,14 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
 
 export function formatObserverSummary(result: {
   path: string;
+  techPath?: string;
   modelId: string;
   eventCount: number;
   factcheckSummary?: string;
 }): string {
+  const tech = result.techPath ? ` tech=${result.techPath}` : "";
   const base =
-    `observe-day ok path=${result.path} model=${result.modelId} ` +
+    `observe-day ok path=${result.path}${tech} model=${result.modelId} ` +
     `events=${result.eventCount}`;
   return result.factcheckSummary
     ? `${base}\n${result.factcheckSummary}`

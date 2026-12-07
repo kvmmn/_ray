@@ -21,7 +21,19 @@ export {
   observeDay,
   observeDayFromEvents,
   writeJournalPage,
+  writeTechnicalJournalPage,
 } from "./observer";
+export {
+  JOURNAL_FOOTER,
+  JOURNAL_SECTION_HEADINGS,
+  JOURNAL_TEMPLATE_VERSION,
+  KAWE_NOTES_PLACEHOLDER,
+  assertJournalTemplate,
+  narrativeJournalFileName,
+  technicalJournalFileName,
+  type JournalSectionHeading,
+} from "./template";
+export { renderTechnicalJournalMarkdown } from "./technical-page";
 export {
   OBSERVER_USAGE,
   formatObserverSummary,
