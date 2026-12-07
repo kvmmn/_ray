@@ -22,6 +22,7 @@
 
 - **P6-1:** شاخه‌ی `life` — [`life-branch.md`](life-branch.md)
 - **P6-2:** `life.yml` — [`life-yml.md`](life-yml.md)
-- **P6-3:** رندر روزانه‌ی دنیا + ری
+- **P6-3:** رندر روزانه‌ی دنیا + ری — [`daily-render.md`](daily-render.md)
+- **P6-4:** ویدیوی کوتاه روزانه
 
 </div>

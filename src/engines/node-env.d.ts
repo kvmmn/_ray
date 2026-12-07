@@ -1,4 +1,5 @@
-/** Minimal Node `process.env` typing without pulling in @types/node. */
+/** Minimal Node `process` typing without pulling in @types/node. */
 declare const process: {
+  cwd(): string;
   env: Record<string, string | undefined>;
 };

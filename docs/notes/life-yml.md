@@ -22,10 +22,11 @@
 
 1. کد را از شاخه‌ی پیش‌فرض در `code/` چک‌اوت می‌کند.
 2. شاخه‌ی `life` را در `life/` چک‌اوت می‌کند.
-3. `npm ci` و `npm run day` (۶ ضربان mock، بدون GPU).
+3. `npm ci`، ساخت موتور دنیا، و `npm run day` (۶ ضربان mock، بدون GPU).
 4. آرشیو → `life/events/` (`events.jsonl`، `lineage.json`).
 5. چک‌پوینت → `life/state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`).
-6. اگر تغییری بود، commit و push فقط به `life`.
+6. `npm run daily-frame` → `life/frames/YYYY-MM-DD.png` و `latest.png` ([جزئیات](daily-render.md)).
+7. اگر تغییری بود، commit و push فقط به `life`.
 
 ## اجرای دستی (قبول P6-2)
 
@@ -39,6 +40,6 @@
 
 ## خارج از این تسک
 
-رندر دنیا، ویدیو، دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
+ویدیو، دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
 
 </div>

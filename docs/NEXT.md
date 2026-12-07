@@ -1,45 +1,44 @@
-# Next task: P6-3 — daily world + Ray render
+# Next task: P6-4 — short daily video (ffmpeg)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-4** (short ffmpeg video) — next task of phase 6.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-5** (daily quality gates) — next task of phase 6.
 
-**Phase:** 6, Daily automation  ·  **Depends on:** P6-2 (`life.yml`) — done  ·  **Size:** medium
+**Phase:** 6, Daily automation  ·  **Depends on:** P6-3 (daily still) — done  ·  **Size:** medium
 
 ## Why
 
-Each wake should leave a still of today’s Medium with Ray expressed on it, committed under `life/frames/`. That image is what the nest and the daily note will show.
+A few seconds of motion (Ray on today’s Medium) is the daily artifact viewers and Kawe’s notification will link to. ffmpeg on Actions is free and already fits the Linux runner that builds the world engine.
 
 ## Context
 
 ```
-.github/workflows/life.yml     mock day already writes events/ + state/
-docs/notes/life-yml.md
-docs/notes/life-branch.md      frames/ reserved
-engine/ + tools/render.py      world SDF render
-src/self/express.ts / png      Ray visual
-worlds/<id>/                   medium + surface
+.github/workflows/life.yml     day + daily-frame already run
+docs/notes/daily-render.md
+src/render/daily-frame.ts      still PNG
+src/self/snapshot.ts           headless Ray frames
 docs/architecture/05-daily-life.md
 ```
 
-Acceptance from DEVELOPMENT: a day image exists.
+Acceptance from DEVELOPMENT: correct length, no black frames.
 
 ## Steps
 
-1. Add a small render step (script or TS+Python) that, given `mediumId` from the day’s LifeState (or archive), renders the world surface with current forces and composites Ray’s body/expression.
-2. Wire it into `life.yml` after `npm run day` (or as part of an expanded day runner). Write PNG under `life/frames/` (stable name e.g. `YYYY-MM-DD.png` plus optional `latest.png`).
-3. Keep CI/local path runnable without GPU; use existing engine golden path / `tools/render.py`.
-4. Persian note `docs/notes/daily-render.md`; tick **P6-3**, phase 6 → ۳/۹, section 8; rewrite NEXT for **P6-4**.
+1. Add a short video builder (e.g. `npm run daily-video` / `src/render/daily-video.ts`) that:
+   - Takes today’s Medium + Ray state (or regenerates N soft-clock frames onto the world background).
+   - Writes an image sequence then runs ffmpeg → a few seconds of mp4/webm under `life/frames/` (or `life/` video path documented in the note).
+2. Wire into `life.yml` after daily-frame (install ffmpeg on the runner).
+3. Assert duration ≈ target (e.g. 3–6s) and that average luma is above a black-frame threshold (unit test with a tiny fixture or ffprobe).
+4. Persian note `docs/notes/daily-video.md`; tick **P6-4**, phase 6 → ۴/۹, section 8; rewrite NEXT for **P6-5**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# life.yml (or local script) produces a non-empty PNG under frames/
-python3 tools/check_golden.py   # if engine touched; update golden only if intentional
+# local or Actions: non-black video of expected duration under life frames/
 ```
 
 ## Out of scope
 
-- ffmpeg multi-second video (**P6-4**).
-- Quality gates (**P6-5**).
-- Observer journal text (**P7**).
+- Quality gate publication block (**P6-5**).
+- Observer narration (**P7**).
+- Notify Kawe (**P6-7**).
