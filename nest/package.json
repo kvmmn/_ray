@@ -1,12 +1,12 @@
 {
   "name": "ray-nest",
   "private": true,
-  "version": "0.0.6",
+  "version": "0.0.7",
   "type": "module",
-  "description": "Ray nest (Vercel Hobby shell) — P8-6 journal/video",
+  "description": "Ray nest (Vercel Hobby shell) — P8-7 guardian",
   "scripts": {
     "build": "mkdir -p dist && cp index.html home.html new.html journal.html video.html styles.css main.js gate.js new.js journal.js video.js dist/",
-    "test": "node --test lib/gate.test.mjs lib/intake.test.mjs lib/doorman.test.mjs lib/preview.test.mjs lib/queue.test.mjs lib/life-media.test.mjs"
+    "test": "node --test lib/gate.test.mjs lib/intake.test.mjs lib/doorman.test.mjs lib/preview.test.mjs lib/queue.test.mjs lib/life-media.test.mjs lib/guardian.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^1.1.1",

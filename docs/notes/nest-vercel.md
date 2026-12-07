@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# آشیانه روی Vercel (P8-1 … P8-6)
+# آشیانه روی Vercel (P8-1 … P8-7)
 
 ## پروژه
 
@@ -68,7 +68,14 @@ Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل
 | --- | --- | --- |
 | `LIFE_REPO` | Vercel Env (اختیاری) | پیش‌فرض `kvmmn/_ray` |
 | `LIFE_BRANCH` | Vercel Env (اختیاری) | پیش‌فرض `life` |
-| `GITHUB_TOKEN` | Vercel Env (اختیاری) | افزایش سقف rate Contents API؛ برای ریپوی عمومی لازم نیست |
+| `GITHUB_TOKEN` | Vercel Env (اختیاری برای list؛ **لازم برای نگهبان**) | Contents API + کامنت Issue (`issues: write`) |
+| `CRON_SECRET` | Vercel Env (معمولاً خودکار) | محافظ `/api/guardian` |
+
+## نگهبان روز جاافتاده (P8-7)
+
+- Cron: `0 8 * * *` UTC → `GET /api/guardian` (Bearer `CRON_SECRET`)
+- اگر برای تاریخ UTC روز، نه journal و نه frame باشد → کامنت روی Issue `Ray — daily life`
+- جزئیات: [`nest-guardian.md`](nest-guardian.md)
 
 ## بازآرایی / redeploy
 
@@ -84,7 +91,7 @@ cd nest && npm ci && npm test && npm run build   # خروجی استاتیک د�
 
 ## بعداً
 
-- نگهبان روز جاافتاده (**P8-7**)
+- تست Playwright موبایل (**P8-8**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 
 </div>
