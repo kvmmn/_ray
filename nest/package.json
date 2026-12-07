@@ -1,7 +1,7 @@
 {
   "name": "ray-nest",
   "private": true,
-  "version": "0.0.9",
+  "version": "0.0.10",
   "type": "module",
   "description": "Ray nest (Vercel Hobby shell) — P10-3 ops status",
   "scripts": {

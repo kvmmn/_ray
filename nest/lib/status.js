@@ -11,11 +11,15 @@ import {
   rawUrl,
 } from "./life-media.js";
 
+/**
+ * Env keys that must be visible on ordinary Nest API routes (e.g. /api/status).
+ * `CRON_SECRET` is intentionally excluded: Vercel injects/uses it for the Cron
+ * route `/api/guardian`. Absence on /api/status is not a misconfiguration.
+ */
 export const REQUIRED_NEST_ENV = [
   "NEST_PASSWORD",
   "BLOB_READ_WRITE_TOKEN",
   "GITHUB_TOKEN",
-  "CRON_SECRET",
 ];
 
 /** Boolean presence map — never include values. */
@@ -113,7 +117,9 @@ export async function buildNestStatus(env = process.env) {
       ready,
       missingRequired: missing,
       nestConfigured: ready.NEST_PASSWORD,
-      guardianConfigured: ready.CRON_SECRET && ready.GITHUB_TOKEN,
+      // Guardian needs GITHUB_TOKEN here; CRON_SECRET is enforced on /api/guardian.
+      guardianConfigured: ready.GITHUB_TOKEN,
+      cronSecretOnThisRoute: ready.CRON_SECRET,
     },
     links: {
       nestHome: "/home",
