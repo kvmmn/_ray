@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# گراف زندگی (P5-1 … P5-3)
+# گراف زندگی (P5-1 … P5-4)
 
 ## چه ساخته شد
 
@@ -12,10 +12,11 @@
 | گراف خالی | `createEmptyLifeGraph` (`nest` identity) — P5-1 |
 | چک‌پوینت | [`checkpointer.md`](checkpointer.md) — P5-2 |
 | ضربان | [`heartbeat.md`](heartbeat.md) — P5-3 |
+| راهبر نوبت | [`turn-guide.md`](turn-guide.md) — P5-4 |
 
 ## بعد
 
-- **P5-4:** راهبر نوبت / تازگی / سقف هفته / صف
 - **P5-5:** نگهبان مرگ و time travel
+- **P5-6:** بایگان / JSONL
 
 </div>
