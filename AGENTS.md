@@ -42,6 +42,7 @@ npm run build                 # type check + build
 npm test                      # unit tests (Vitest)
 npm run test:nest             # nest node:test suite
 npm run test:nest:e2e         # Playwright mobile intake (npx --prefix nest playwright install chromium)
+npm run trial-7d              # P10-1 seven mock days on crimson-reef
 pip install -r requirements.txt
 make -C engine
 python3 tools/check_golden.py # golden render test

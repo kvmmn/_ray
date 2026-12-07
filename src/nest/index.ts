@@ -153,6 +153,24 @@ export {
   type KaweReactionCliOptions,
   type KaweReactionCliResult,
 } from "./kawe-reaction-cli";
+export {
+  TRIAL_DAYS,
+  TRIAL_QUEUE,
+  TRIAL_VERSION,
+  formatTrialSummary,
+  renderTrialReportMarkdown,
+  runSevenDayTrial,
+  writeTrialReport,
+  type RunSevenDayTrialOptions,
+  type TrialDayResult,
+  type TrialReport,
+} from "./trial-7d";
+export {
+  TRIAL_7D_USAGE,
+  parseTrial7dArgs,
+  runTrial7dCli,
+  type Trial7dCliOptions,
+} from "./trial-7d-cli";
 export { hydrateLifeState } from "./hydrate";
 export {
   applyDeathKeeper,
