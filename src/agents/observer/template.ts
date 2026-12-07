@@ -16,9 +16,9 @@ export const JOURNAL_SECTION_HEADINGS = [
 
 export type JournalSectionHeading = (typeof JOURNAL_SECTION_HEADINGS)[number];
 
-/** Placeholder until P7-4 wires real Kawe notes. */
+/** Empty Kawe section body until `npm run kawe-note` (or nest UI) fills it. */
 export const KAWE_NOTES_PLACEHOLDER =
-  "_(خالی — یادداشت‌های کاوه در P7-4 با برچسب جدا اضافه می‌شوند.)_";
+  "_(خالی — با `npm run kawe-note` یا بعداً از آشیانه پر می‌شود.)_";
 
 export const JOURNAL_FOOTER = [
   "---",

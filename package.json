@@ -15,7 +15,8 @@
     "quality-gates": "node scripts/quality-gates.mjs",
     "notify-day": "node scripts/notify-day.mjs",
     "observe-day": "node scripts/observe-day.mjs",
-    "journal-factcheck": "node scripts/journal-factcheck.mjs"
+    "journal-factcheck": "node scripts/journal-factcheck.mjs",
+    "kawe-note": "node scripts/kawe-note.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
