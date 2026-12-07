@@ -4,9 +4,8 @@ Lightweight Vercel Hobby shell for Ray.
 
 - P8-1: static home
 - P8-2: Kawe-only password gate (`NEST_PASSWORD`)
-- P8-3: mobile “دنیای تازه” upload → `/api/intake`
-- P8-4: doorman — type/size/dedupe, HEIC→PNG, strip GPS, long edge 1024
-- P8-5: dry-run navigation preview → confirm → durable queue + reorder
+- P8-3–P8-5: world intake, doorman, preview → queue
+- P8-6: `/journal` + `/video` reading `life` branch artifacts via `/api/life`
 
 Life / GPU / cron stay in GitHub Actions + `life` branch.
 
@@ -17,7 +16,7 @@ cd nest
 npm ci
 npm test
 npm run build
-# Full gate + intake: vercel dev (needs env)
+# Full gate + APIs: vercel dev (needs env)
 ```
 
 ## Deploy

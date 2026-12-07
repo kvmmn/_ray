@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ویدیوی روز · آشیانه Ray</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <main class="nest nest-read">
+      <p class="brand">Ray</p>
+      <h1 class="title">ویدیوی روز</h1>
+      <p class="lede">فریم و ویدیوی کوتاه روزانه از شاخه‌ی <code>life</code>.</p>
+
+      <label class="gate-label" for="video-date">روز</label>
+      <select id="video-date" class="life-select"></select>
+
+      <p id="video-status" class="intake-hint" aria-live="polite">در حال بارگذاری…</p>
+
+      <figure id="still-wrap" class="media-wrap" hidden>
+        <img id="still-img" class="life-still" alt="فریم روز" />
+      </figure>
+
+      <div id="video-wrap" class="media-wrap" hidden>
+        <video id="day-video" class="life-video" controls playsinline preload="metadata"></video>
+      </div>
+
+      <nav class="intake-nav" aria-label="nest">
+        <a href="/home">آشیانه</a>
+        <a href="/journal">دفترچه</a>
+        <a href="/new">دنیای تازه</a>
+      </nav>
+    </main>
+    <script type="module" src="./video.js"></script>
+  </body>
+</html>
