@@ -20,8 +20,8 @@ npm run day -- --checkpoint tmp/day/life.sqlite
 | صف | `crimson-reef`, `pale-shelf` |
 | آرشیو | `tmp/day/events.jsonl` + `lineage.json` |
 
-خروجی یک خط: `day ok beats=… deaths=… events=… medium=… langfuse=on|off`.
+خروجی یک خط: `day ok beats=… deaths=… events=… medium=… langfuse=on|off contacts=… quiet=… gpuSec=… wallMs=…`.
 
-ردگیری Langfuse وقتی `LANGFUSE_*` تنظیم باشد: [`langfuse.md`](langfuse.md) (P9-1).
+ردگیری Langfuse وقتی `LANGFUSE_*` تنظیم باشد: [`langfuse.md`](langfuse.md) (P9-1 + متریک GPU P9-2).
 
 </div>

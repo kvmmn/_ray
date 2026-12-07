@@ -26,8 +26,11 @@ describe("runDay (P5-7)", () => {
     const raw = readFileSync(result.eventsPath, "utf8");
     expect(raw.trim().split("\n").length).toBe(result.events);
     expect(result.langfuseEnabled).toBe(false);
+    expect(result.contacts.length).toBeGreaterThan(0);
+    expect(result.contactSummary.contacts).toBe(result.contacts.length);
     expect(formatDaySummary(result)).toMatch(/day ok beats=3/);
     expect(formatDaySummary(result)).toMatch(/langfuse=off/);
+    expect(formatDaySummary(result)).toMatch(/gpuSec=/);
   });
 
   it("parses CLI args with defaults", () => {

@@ -1,46 +1,44 @@
-# Next task: P9-2 — Record GPU cost and time in Langfuse
+# Next task: P9-3 — Weekly contact sheet for Kawe
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P9-3** (weekly contact sheet). Phase 9 is in progress (1/4).
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P9-4** (Kawe score / reaction labels). Phase 9 is in progress (2/4 after P9-2).
 
-**Phase:** 9, Monitoring  ·  **Depends on:** P9-1 (Langfuse on the graph)  ·  **Size:** medium
+**Phase:** 9, Monitoring  ·  **Depends on:** P9-2 (GPU metrics on Langfuse)  ·  **Size:** medium
 
 ## Why
 
-Hobby budget is tiny (ZeroGPU minutes). Kawe needs to see Contact wall time and reserved GPU seconds on the same Langfuse day trace that P9-1 already opens — so quiet days and over-budget days are visible without digging through archives alone.
+Kawe needs one real weekly sheet: how many Contacts, quiet days, GPU seconds, deaths, worlds — without opening Langfuse or digging JSONL. The sheet is the human-facing digest; Langfuse stays the machine trace.
 
 ## Context
 
 ```
-docs/notes/langfuse.md                 # P9-1 wiring
-docs/notes/secrets-layout.md
+docs/architecture/03-observer-journal.md
 docs/architecture/05-daily-life.md
-docs/notes/cellgemma-space.md          # GPU duration / quota
-src/engines/gpu-budget.ts
-src/engines/cellgemma*.ts
-src/nest/langfuse.ts
-src/nest/nodes.ts                      # interaction / quiet-day
-src/nest/day.ts
+docs/notes/langfuse.md
+docs/notes/run-day.md
+life/                                  # journal + frames when present
+src/archive/
+src/nest/contact-metrics.ts
+scripts/
 ```
 
-Acceptance from DEVELOPMENT: chart (or equivalent observations) in Langfuse.
+Acceptance from DEVELOPMENT: one real sheet.
 
 ## Steps
 
-1. On each Contact (and quiet-day fallback), attach observations/metadata to the active Langfuse day trace: wall ms, reserved GPU seconds, medium id, quiet reason when applicable.
-2. Keep CI secret-free: missing Langfuse keys still no-op; unit-test the recording path with a mock handler or in-memory sink.
-3. Document the field names and how they appear in the Hobby UI (notes under `docs/notes/`).
-4. Tick **P9-2**, phase 9 → ۲/۴; rewrite NEXT for **P9-3**.
+1. Define a weekly contact-sheet format (Markdown, Persian-friendly for Kawe) summarizing Contacts, quiet reasons, GPU reserve seconds, deaths, media links if any.
+2. Implement a script/CLI that builds the sheet from archive / life artifacts for a given week (or last 7 days); fixture-friendly for CI.
+3. Document where the sheet lives (e.g. `life/sheets/` or notes) and how Kawe regenerates it.
+4. Tick **P9-3**, phase 9 → ۳/۴; rewrite NEXT for **P9-4**.
 
 ## Acceptance
 
 ```bash
 npm test
-npm run test:nest
 npm run build
-# Optional with LANGFUSE_* + mock/real Contact: npm run day — GPU/time fields on the day trace
+# Plus: generate one sample weekly sheet checked into docs or life fixture
 ```
 
 ## Out of scope
 
-- Weekly contact sheet (P9-3), Kawe score labels (P9-4).
-- Paid Langfuse or new GPU providers.
+- Kawe score/reaction labels (P9-4).
+- Changing Langfuse schemas beyond what P9-2 already records.
