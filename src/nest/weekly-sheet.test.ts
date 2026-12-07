@@ -95,7 +95,10 @@ describe("weekly sheet (P9-3)", () => {
       },
       writtenAt: "2026-12-07T12:00:00.000Z",
     });
-    const onDisk = readFileSync(resolve(FIXTURE, "sheet.md"), "utf8");
+    const onDisk = readFileSync(resolve(FIXTURE, "sheet.md"), "utf8")
+      // P9-4 may embed Kawe reaction blocks into the same fixture sheet.
+      .replace(/<!--\s*kawe-reaction[\s\S]*?<!--\s*\/kawe-reaction\s*-->\n*/g, "")
+      .replace(/\n{3,}/g, "\n\n");
     expect(onDisk).toBe(pinned.markdown);
 
     const sheet = await runWeeklySheetCli({

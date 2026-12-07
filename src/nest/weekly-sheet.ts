@@ -301,7 +301,7 @@ export function renderWeeklySheetMarkdown(input: {
   lines.push(
     `## یادداشت برای کاوه`,
     ``,
-    `امتیاز یا واکنش کوتاهت را اینجا (یا با \`npm run kawe-note\`) بگذار — برچسب واکنش در **P9-4** می‌آید.`,
+    `امتیاز و برچسب: \`npm run kawe-react -- add --end <YYYY-MM-DD> --score <1-5> --label …\` (جزئیات: docs/notes/kawe-reaction.md).`,
     ``,
     `</div>`,
     ``,
