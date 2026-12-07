@@ -1,0 +1,9 @@
+{
+  "name": "ray-nest",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Ray nest (Vercel Hobby shell) — P8-1",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html styles.css main.js dist/"
+  }
+}
