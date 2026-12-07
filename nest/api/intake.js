@@ -1,9 +1,7 @@
 import Busboy from "busboy";
-import {
-  slugifyTitle,
-  validateImageMeta,
-  validateTitle,
-} from "../lib/intake.js";
+import { INTAKE_MAX_BYTES, slugifyTitle, validateTitle } from "../lib/intake.js";
+import { normalizeWorldImage, validateUploadMeta } from "../lib/doorman.js";
+import { fingerprintSeen } from "../lib/fingerprints.js";
 import { persistIntakeStub } from "../lib/intake-store.js";
 import { hasValidSession } from "../lib/session.js";
 
@@ -11,7 +9,7 @@ function parseMultipart(req) {
   return new Promise((resolve, reject) => {
     const bb = Busboy({
       headers: req.headers,
-      limits: { files: 1, fields: 8, fileSize: 4 * 1024 * 1024 },
+      limits: { files: 1, fields: 8, fileSize: INTAKE_MAX_BYTES },
     });
     const fields = {};
     let file = null;
@@ -80,17 +78,39 @@ export default async function handler(req, res) {
   }
 
   const image = parsed.file;
-  const imageCheck = validateImageMeta(
+  const metaCheck = validateUploadMeta(
     image
       ? {
           name: image.filename,
           type: image.mimeType,
           size: image.buffer.length,
+          buffer: image.buffer,
         }
       : null,
   );
-  if (!imageCheck.ok) {
-    json(res, 400, { ok: false, error: imageCheck.code });
+  if (!metaCheck.ok) {
+    json(res, metaCheck.code === "image_too_large" ? 413 : 400, {
+      ok: false,
+      error: metaCheck.code,
+    });
+    return;
+  }
+
+  let normalized;
+  try {
+    normalized = await normalizeWorldImage({
+      buffer: image.buffer,
+      mimeType: image.mimeType,
+      filename: image.filename,
+    });
+  } catch (err) {
+    const code = err?.code || "image_corrupt";
+    json(res, 400, { ok: false, error: code });
+    return;
+  }
+
+  if (await fingerprintSeen(normalized.fingerprint)) {
+    json(res, 409, { ok: false, error: "image_duplicate" });
     return;
   }
 
@@ -99,9 +119,9 @@ export default async function handler(req, res) {
     const stub = await persistIntakeStub({
       title: titleCheck.title,
       slug,
-      filename: image.filename || "image.bin",
-      contentType: image.mimeType,
-      buffer: image.buffer,
+      fingerprint: normalized.fingerprint,
+      surface: normalized.surface,
+      original: normalized.original,
     });
     json(res, 200, {
       ok: true,
@@ -111,6 +131,8 @@ export default async function handler(req, res) {
         title: stub.title,
         slug: stub.slug,
         status: stub.status,
+        fingerprint: stub.fingerprint,
+        surface: stub.surface,
         stored: stub.stored?.backend,
         createdAt: stub.createdAt,
       },
