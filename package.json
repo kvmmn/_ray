@@ -16,7 +16,8 @@
     "notify-day": "node scripts/notify-day.mjs",
     "observe-day": "node scripts/observe-day.mjs",
     "journal-factcheck": "node scripts/journal-factcheck.mjs",
-    "kawe-note": "node scripts/kawe-note.mjs"
+    "kawe-note": "node scripts/kawe-note.mjs",
+    "test:nest": "npm --prefix nest test"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
