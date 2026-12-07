@@ -18,6 +18,7 @@ export {
   createHeartbeatGraph as createLifeGraph,
   runHeartbeat,
   type HeartbeatGraph,
+  type RunHeartbeatOptions,
 } from "./heartbeat";
 export { hydrateLifeState } from "./hydrate";
 export {

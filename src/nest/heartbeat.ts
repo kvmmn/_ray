@@ -1,4 +1,5 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
+import type { JsonlArchivist } from "../archive/archivist";
 import { lifeThreadConfig } from "./checkpointer";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import {
@@ -16,7 +17,7 @@ import {
   translatorNode,
   turnGuideNode,
 } from "./nodes";
-import { createLifeState } from "./state";
+import { cloneLifeState, createLifeState } from "./state";
 import type { LifeState } from "./types";
 
 /**
@@ -53,14 +54,23 @@ export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
 
 export type HeartbeatGraph = ReturnType<typeof createHeartbeatGraph>;
 
+export type RunHeartbeatOptions = CreateLifeGraphOptions & {
+  threadId?: string;
+  /** When set, append JSONL facts for this beat (P5-6). */
+  archivist?: JsonlArchivist;
+};
+
 /** One deterministic mock heartbeat advancing genome + body. */
 export async function runHeartbeat(
   seed: LifeState = createLifeState(),
-  options: CreateLifeGraphOptions & { threadId?: string } = {},
+  options: RunHeartbeatOptions = {},
 ): Promise<LifeState> {
+  const before = cloneLifeState(seed);
   const graph = createHeartbeatGraph(options);
   const result: LifeGraphState = options.threadId
     ? await graph.invoke(seed, lifeThreadConfig(options.threadId))
     : await graph.invoke(seed);
-  return hydrateLifeState(result);
+  const after = hydrateLifeState(result);
+  options.archivist?.recordHeartbeat(before, after);
+  return after;
 }
