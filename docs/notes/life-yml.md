@@ -1,0 +1,44 @@
+<div dir="rtl">
+
+# بیداری روزانه (`life.yml`) — P6-2
+
+## نقش
+
+هر روز Actions ری را بدون دخالت انسان بیدار می‌کند: یک روز mock اجرا می‌شود و خروجی روی شاخه‌ی [`life`](life-branch.md) commit می‌شود.
+
+فایل: `.github/workflows/life.yml`
+
+## زمان‌بندی
+
+| | |
+| --- | --- |
+| کرون | `17 5 * * *` (UTC) |
+| نیت | حدود ۰۶:۱۷ به وقت برلین در CET (زمستان) |
+| دستی | `workflow_dispatch` از تب Actions → Life → Run workflow |
+
+در CEST همان کرون حدود ۰۷:۱۷ برلین می‌شود؛ دقیقه‌ی غیررُند برای کم‌کردن صف سر ساعت است.
+
+## چه می‌کند
+
+1. کد را از شاخه‌ی پیش‌فرض در `code/` چک‌اوت می‌کند.
+2. شاخه‌ی `life` را در `life/` چک‌اوت می‌کند.
+3. `npm ci` و `npm run day` (۶ ضربان mock، بدون GPU).
+4. آرشیو → `life/events/` (`events.jsonl`، `lineage.json`).
+5. چک‌پوینت → `life/state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`).
+6. اگر تغییری بود، commit و push فقط به `life`.
+
+## اجرای دستی (قبول P6-2)
+
+بعد از ادغام در `main`:
+
+1. GitHub → Actions → **Life**
+2. **Run workflow**
+3. منتظر موفقیت بمان؛ روی `life` یک commit جدید با پیشوند `life: day …` ببین
+
+بدون نیاز به Secret اضافه برای مسیر mock.
+
+## خارج از این تسک
+
+رندر دنیا، ویدیو، دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
+
+</div>

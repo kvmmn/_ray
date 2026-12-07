@@ -1,0 +1,67 @@
+# Daily life wake (P6-2).
+# Intent: ~06:17 Europe/Berlin. GitHub cron is UTC — 05:17 UTC ≈ 06:17 CET
+# (winter). In CEST that lands at 07:17 Berlin; prefer a non-round minute.
+name: Life
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ray-life
+  cancel-in-progress: false
+
+jobs:
+  day:
+    name: Mock day → life branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (default branch)
+        uses: actions/checkout@v4
+        with:
+          path: code
+
+      - name: Checkout life memory branch
+        uses: actions/checkout@v4
+        with:
+          ref: life
+          path: life
+          # Needed so the later push can update `life`.
+          persist-credentials: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: code/package-lock.json
+
+      - name: Install
+        working-directory: code
+        run: npm ci
+
+      - name: Run mock day
+        working-directory: code
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/life/events" "$GITHUB_WORKSPACE/life/state"
+          npm run day -- \
+            --beats 6 \
+            --archive-dir "$GITHUB_WORKSPACE/life/events" \
+            --checkpoint "$GITHUB_WORKSPACE/life/state/life-checkpoints.sqlite"
+
+      - name: Commit and push life memory
+        working-directory: life
+        run: |
+          git config user.name "ray-life[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No life changes to commit"
+            exit 0
+          fi
+          git commit -m "life: day $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:life

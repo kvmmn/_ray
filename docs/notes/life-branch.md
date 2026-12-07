@@ -32,7 +32,7 @@
 | --- | --- |
 | کد و مستندات | `main` (و PRهای ویژگی) |
 | حافظه‌ی روزانه | شاخه‌ی `life` |
-| بیداری روزانه | `.github/workflows/life.yml` (**P6-2**) — checkout `life`، اجرا، commit/push به `life` |
+| بیداری روزانه | [`.github/workflows/life.yml`](life-yml.md) — checkout `life`، روز mock، commit/push به `life` |
 
 تست‌های محلی همچنان از مسیر موقت استفاده می‌کنند، نه از شاخه‌ی `life`.
 
