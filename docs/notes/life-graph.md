@@ -24,6 +24,7 @@
 - **P6-2:** `life.yml` — [`life-yml.md`](life-yml.md)
 - **P6-3:** رندر روزانه‌ی دنیا + ری — [`daily-render.md`](daily-render.md)
 - **P6-4:** ویدیوی کوتاه روزانه — [`daily-video.md`](daily-video.md)
-- **P6-5:** دروازه‌های کیفیت روزانه
+- **P6-5:** دروازه‌های کیفیت روزانه — [`quality-gates.md`](quality-gates.md)
+- **P6-6:** تلاش دوباره و روز آرام
 
 </div>

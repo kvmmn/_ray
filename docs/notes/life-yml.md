@@ -27,7 +27,8 @@
 5. چک‌پوینت → `life/state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`).
 6. `npm run daily-frame` → `life/frames/YYYY-MM-DD.png` و `latest.png` ([جزئیات](daily-render.md)).
 7. `npm run daily-video` → `life/frames/YYYY-MM-DD.mp4` و `latest.mp4` ([جزئیات](daily-video.md)).
-8. اگر تغییری بود، commit و push فقط به `life`.
+8. `npm run quality-gates` → گزارش در `journal/`؛ روی fail رسانه حذف می‌شود ([جزئیات](quality-gates.md)).
+9. اگر تغییری بود، commit و push فقط به `life`.
 
 ## اجرای دستی (قبول P6-2)
 
@@ -41,6 +42,6 @@
 
 ## خارج از این تسک
 
-دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
+روز آرام / تلاش دوباره، خبر به کاوه — تسک‌های بعدی فاز ۶.
 
 </div>

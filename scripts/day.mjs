@@ -29,6 +29,9 @@ async function main() {
       checkpointPath: options.checkpointPath
         ? resolve(process.cwd(), options.checkpointPath)
         : undefined,
+      stateOutPath: options.stateOutPath
+        ? resolve(process.cwd(), options.stateOutPath)
+        : undefined,
     });
 
     console.log(cli.formatDaySummary(result));

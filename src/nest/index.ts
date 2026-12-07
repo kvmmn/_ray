@@ -24,6 +24,30 @@ export {
   type RunDayResult,
 } from "./day";
 export {
+  MOCK_GENE_COUNT_BAND,
+  checkBody,
+  checkGenomeDistance,
+  checkInnerStrand,
+  checkOuterStrand,
+  checkStill,
+  checkVideo,
+  loadLifeStateFile,
+  runQualityGates,
+  runQualityGatesFromLifeState,
+  unpublishDailyMedia,
+  writeGateReport,
+  type GateCheck,
+  type QualityGateInput,
+  type QualityGateReport,
+} from "./quality-gates";
+export {
+  QUALITY_GATES_USAGE,
+  formatQualityGatesSummary,
+  parseQualityGatesArgs,
+  runQualityGatesCli,
+  type QualityGatesCliOptions,
+} from "./quality-gates-cli";
+export {
   DEFAULT_SIM_BEATS_PER_DAY,
   DEFAULT_SIM_DAYS,
   runSimulation,
