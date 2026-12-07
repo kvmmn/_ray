@@ -16,6 +16,14 @@ export {
   type CellGemmaEngineOptions,
   type CellGemmaFetch,
 } from "./cellgemma";
+export {
+  applyGeneShiftsToGenome,
+  applyGeneShiftsToInner,
+  extractStage1Text,
+  parseGeneShifts,
+  type ApplyGeneShiftsOptions,
+  type ParseGeneShiftsOptions,
+} from "./gene-shifts";
 export type {
   GeneShift,
   InteractionEngine,

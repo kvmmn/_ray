@@ -6,8 +6,8 @@
 
 | | |
 | --- | --- |
-| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۴/۷) در جریان |
-| آخرین به‌روزرسانی | ۲۰۲۶-۱۲-۰۶ |
+| وضعیت کلی | فاز ۱ تمام (۷/۷)؛ فاز ۲ تمام (۸/۸)؛ فاز ۳ تمام (۶/۶)؛ فاز ۴ (۵/۷) در جریان — P4-5 معوق |
+| آخرین به‌روزرسانی | ۲۰۲۶-۱۲-۰۷ |
 | مالک محصول | کاوه |
 | شاخه‌ی اصلی | `main`؛ هر کار در شاخه‌ی خودش و با PR |
 
@@ -191,7 +191,7 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 | ۱ خودِ ری | ✅ تمام | ۷/۷ |
 | ۲ ژنوم | ✅ تمام | ۸/۸ |
 | ۳ دنیا و پیمایش | ✅ تمام | ۶/۶ |
-| ۴ موتورهای تعامل | ⏳ در جریان | ۴/۷ |
+| ۴ موتورهای تعامل | ⏳ در جریان | ۵/۷ (P4-5 معوق) |
 | ۵ گراف زندگی | ⬜ | ۰/۸ |
 | ۶ خودکارسازی روزانه | ⬜ | ۰/۹ |
 | ۷ ناظر و دفترچه | ⬜ | ۰/۵ |
@@ -249,8 +249,8 @@ type JournalEntry = { date: string; observer: string; kaweNotes: string[]; facts
 - [x] **P4-2** آزمایش CellGemma: بار شدن مدل `google/cellgemma-e4b`، یک پیش‌بینی، زمان پاسخ. *قبول:* گزارش در `docs/notes/`.
 - [x] **P4-3** Space روی Hugging Face ZeroGPU با یک تابع `respond`؛ مصرف GPU هر درخواست اندازه‌گیری شود. *قبول:* از اسکریپت محلی صدا زده می‌شود؛ زیر بودجه‌ی ۵ دقیقه در روز.
 - [x] **P4-4** کلاینت CellGemma در TypeScript با تلاش دوباره و مهلت. *قبول:* تست با Space واقعی و با mock.
-- [ ] **P4-5** جایگزین Kaggle (`kaggle kernels push`). *قبول:* یک اجرای واقعی.
-- [ ] **P4-6** خواندن خروجی مدل به `GeneShift[]` و اعمال روی رشته‌ی درونی. *قبول:* تست با خروجی‌های واقعی ذخیره‌شده.
+- [ ] **P4-5** جایگزین Kaggle (`kaggle kernels push`). *قبول:* یک اجرای واقعی. *(معوق ۲۰۲۶-۱۲-۰۷ — فعلاً فقط HF؛ اسکفولد در ریپو)*
+- [x] **P4-6** خواندن خروجی مدل به `GeneShift[]` و اعمال روی رشته‌ی درونی. *قبول:* تست با خروجی‌های واقعی ذخیره‌شده.
 - [ ] **P4-7** بودجه‌ی روزانه‌ی GPU و «روز آرام» وقتی GPU نیست. *قبول:* تست.
 
 ### فاز ۵: گراف زندگی ⬜
@@ -383,6 +383,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
 | Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | بسته | Space زنده + `HF_TOKEN` در Cursor Runtime؛ cold/warm ثبت شد. اختیاری: `CELLGEMMA_SPACE` را هم در Secrets بگذار. GitHub/Vercel Secrets برای فاز ۶+ هنوز باقی است (`secrets-layout.md`) |
+| Q-09 | `KAGGLE_USERNAME` / `KAGGLE_KEY` برای `kaggle kernels push` (P4-5) | معوق | ۲۰۲۶-۱۲-۰۷ کاوه: فعلاً بیخیال Kaggle، فقط HF؛ اسکفولد در ریپو؛ P4-5 بدون تیک؛ روز آرام مستقیم بعد از شکست HF (P4-7) |
 
 ---
 
@@ -413,5 +414,11 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3: کاوه Space را اعلام کرد (`kvmmn/CELLGEMMA_SPACE`)؛ پروب بدون توکن 401؛ `HF_TOKEN` هنوز unset؛ docs به‌روز؛ P4-3 بدون تیک | P4-3 (inject `HF_TOKEN` + Agent جدید + cold/warm) |
 | ۲۰۲۶-۱۲-۰۶ | Cursor | P4-3 تمام: `HF_TOKEN`؛ Space از اسکفولد؛ cold≈۱۴٫۹s / warm≈۱۳٫۲s؛ سهمیه با duration؛ کاهش به ۶۰s؛ تیک P4-3 | P4-4 |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-4: کلاینت TS CellGemma با timeout/retry + تست mock و live اختیاری؛ NEXT → P4-5 | P4-5 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5 scaffolding: کرنل Kaggle + اسکریپت push؛ بدون credentials؛ Q-09؛ P4-5 بدون تیک | P4-5 (Kaggle secrets + push) |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets آمد؛ `kernels_push` → 401؛ توکن را دوباره بساز؛ P4-5 بدون تیک | P4-5 (توکن معتبر + push) |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets دوم هم 401؛ key_len=۳۷ غیرhex؛ P4-5 بدون تیک | P4-5 یا رد شدن به P4-6 با تصمیم کاوه |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets سوم هم 401 (همان شکل key)؛ حلقه‌ی secret متوقف؛ منتظر تصمیم کاوه | P4-5 یا P4-6 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | کاوه: Kaggle معوق، فقط HF؛ اسکفولد می‌ماند؛ NEXT → P4-6؛ P4-5 بدون تیک | P4-6 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | P4-6: پارس/اعمال GeneShift + فیکسچر Stage-1؛ کلاینت CellGemma به پارس سخت؛ NEXT → P4-7 | P4-7 |
 
 </div>
