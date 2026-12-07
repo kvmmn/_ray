@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# آشیانه روی Vercel (P8-1 / P8-2)
+# آشیانه روی Vercel (P8-1 … P8-3)
 
 ## پروژه
 
@@ -12,13 +12,13 @@
 | Root Directory | `nest` (برای deploy از گیت) |
 | آدرس production | https://ray-nest-kercel274.vercel.app |
 
-کد: پوشه‌ی [`nest/`](../../nest/) — HTML/CSS/JS سبک + API ورود.
+کد: پوشه‌ی [`nest/`](../../nest/) — HTML/CSS/JS سبک + API ورود و intake.
 
 زندگی روزانه و GPU همچنان در GitHub Actions + شاخه‌ی `life` است. Nest فقط خانهٔ وب است.
 
 ## ورود با رمز (P8-2)
 
-بدون نشست معتبر فقط صفحه‌ی ورود (`/`) دیده می‌شود. `/home` با middleware به `/` برمی‌گردد.
+بدون نشست معتبر فقط صفحه‌ی ورود (`/`) دیده می‌شود. `/home` و `/new` با middleware به `/` برمی‌گردند.
 
 | نام Env | کجا | نقش |
 | --- | --- | --- |
@@ -36,7 +36,20 @@
 
 ### لایه‌ی اختیاری: Vercel Password Protection
 
-اگر پلن اجازه دهد: Project → Deployment Protection → Password Protection. این لایه‌ی پلتفرم جدا از فرم ورود Nest است و ممکن است برای Hobby هزینه داشته باشد. برای P8-2 **لازم نیست**؛ گیت اپ کافی است. اگر روشن کردی، مقدار رمز پلتفرم را هم در گیت نگذار.
+اگر پلن اجازه دهد: Project → Deployment Protection → Password Protection. این لایه‌ی پلتفرم جدا از فرم ورود Nest است و ممکن است برای Hobby هزینه داشته باشد. برای گیت اپ **لازم نیست**.
+
+## دنیای تازه (P8-3)
+
+- صفحهٔ موبایل‌محور: `/new` (پشت گیت)
+- `POST /api/intake` با `multipart/form-data`: فیلد `title` + فایل `image`
+- فقط چک سبک: عنوان غیرخالی + فایل `image/*` تا حدود ۴ مگ (سقف بدنه‌ی Function روی Hobby). دربان کامل = **P8-4**.
+- ذخیره‌ی stub صف: ترجیحاً Vercel Blob خصوصی `ray-nest-intake`؛ بدون توکن، پوشه‌ی موقت فرایند.
+
+| نام Env | کجا | نقش |
+| --- | --- | --- |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Env (از اتصال Blob Store به پروژه) | نوشتن stub تصویر دنیا؛ مقدار را در گیت نگذار |
+
+Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل به `ray-nest`.
 
 ## بازآرایی / redeploy
 
@@ -52,7 +65,8 @@ cd nest && npm ci && npm test && npm run build   # خروجی استاتیک د�
 
 ## بعداً
 
-- آپلود دنیا (**P8-3+**)
+- دربان کامل (**P8-4**)
+- پیش‌نمایش پیمایش و صف (**P8-5**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 
 </div>

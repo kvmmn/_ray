@@ -4,5 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-  "rewrites": [{ "source": "/home", "destination": "/home.html" }]
+  "rewrites": [
+    { "source": "/home", "destination": "/home.html" },
+    { "source": "/new", "destination": "/new.html" }
+  ]
 }
