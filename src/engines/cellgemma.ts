@@ -1,4 +1,5 @@
 import type { Genome } from "../genome/types";
+import { extractStage1Text, parseGeneShifts } from "./gene-shifts";
 import type {
   GeneShift,
   InteractionEngine,
@@ -39,11 +40,8 @@ export type CellGemmaEngineOptions = {
   maxNewTokens?: number;
   /** Sampling temperature (default 0.7). */
   temperature?: number;
-  /**
-   * When true (default), apply a provisional +/-GENE → GeneShift parse.
-   * Full mapping / validation is P4-6 — this is enough for engine smoke.
-   */
-  provisionalParse?: boolean;
+  /** When true (default), parse Stage-1 text into GeneShift[] (P4-6). */
+  parseShifts?: boolean;
 };
 
 export class CellGemmaConfigError extends Error {
@@ -118,28 +116,9 @@ function formatPerturbation(p: Perturbation): string {
   );
 }
 
-/**
- * Provisional Stage-1 text parser (P4-4).
- * TODO(P4-6): harden against vocab, ranks, and ExpressionDecoder paths.
- */
+/** @deprecated Use `parseGeneShifts` from `./gene-shifts` (P4-6). */
 export function provisionalParseGeneShifts(text: string): GeneShift[] {
-  const shifts: GeneShift[] = [];
-  const seen = new Set<string>();
-  for (const token of text.split(/\s+/)) {
-    if (!token) continue;
-    const sign = token[0];
-    if (sign !== "+" && sign !== "-") continue;
-    const gene = token.slice(1).toUpperCase();
-    if (!/^[A-Z][A-Z0-9-]*$/.test(gene)) continue;
-    if (seen.has(gene)) continue;
-    seen.add(gene);
-    shifts.push({
-      gene,
-      direction: sign === "+" ? 1 : -1,
-      rank: shifts.length + 1,
-    });
-  }
-  return shifts;
+  return parseGeneShifts(text, { requireKnown: false });
 }
 
 function parseSseCompletePayload(body: string): string {
@@ -171,22 +150,6 @@ function parseSseCompletePayload(body: string): string {
   throw new CellGemmaRequestError("Gradio SSE response missing complete data", {
     retryable: true,
   });
-}
-
-function extractTextFromSpaceJson(raw: string): string {
-  try {
-    const obj = JSON.parse(raw) as { text?: unknown; error?: unknown };
-    if (typeof obj.error === "string" && obj.error.length > 0) {
-      throw new CellGemmaRequestError(`Space error: ${obj.error}`, {
-        retryable: false,
-      });
-    }
-    if (typeof obj.text === "string") return obj.text;
-  } catch (err) {
-    if (err instanceof CellGemmaRequestError) throw err;
-    // Not JSON — treat whole string as model text.
-  }
-  return raw;
 }
 
 function isRetryableStatus(status: number): boolean {
@@ -288,7 +251,7 @@ export function createCellGemmaEngine(
   const sleep = options.sleep ?? defaultSleep;
   const maxNewTokens = options.maxNewTokens ?? 256;
   const temperature = options.temperature ?? 0.7;
-  const provisionalParse = options.provisionalParse ?? true;
+  const parseShifts = options.parseShifts ?? true;
 
   if (!Number.isFinite(timeoutMs) || timeoutMs < 1) {
     throw new RangeError(`timeoutMs must be a positive number, got ${timeoutMs}`);
@@ -336,9 +299,16 @@ export function createCellGemmaEngine(
             fetchImpl,
             timeoutMs,
           );
-          const text = extractTextFromSpaceJson(raw);
-          if (!provisionalParse) return [];
-          return provisionalParseGeneShifts(text);
+          try {
+            const text = extractStage1Text(raw);
+            if (!parseShifts) return [];
+            return parseGeneShifts(text);
+          } catch (err) {
+            throw new CellGemmaRequestError(
+              err instanceof Error ? err.message : String(err),
+              { retryable: false },
+            );
+          }
         } catch (err) {
           lastError = err;
           const retryable =

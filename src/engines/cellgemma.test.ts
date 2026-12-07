@@ -64,7 +64,7 @@ describe("cellgemma helpers (P4-4)", () => {
     expect(() => normalizeSpaceId("not-a-space")).toThrow(CellGemmaConfigError);
   });
 
-  it("provisionally parses +/-GENE tokens into GeneShift ranks", () => {
+  it("alias provisionalParseGeneShifts keeps legacy no-vocab parse", () => {
     const shifts = provisionalParseGeneShifts(
       "+ACTB -GAPDH +TP53 garbage -ACTB +HLA-A",
     );
