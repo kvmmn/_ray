@@ -43,8 +43,12 @@
 
 اختیاری: `RAY_FORCE_QUIET=quota` (یا `1`) برای اجبار روز آرام در Actions — [`quiet-day.md`](quiet-day.md).
 
+## زنده ماندن زمان‌بند
+
+commit روزانه‌ی شاخه‌ی `life` همان نبض فعالیت برای GitHub است. چک‌لیست و بازیابی کرون خاموش‌شده: [`scheduler-keepalive.md`](scheduler-keepalive.md).
+
 ## خارج از این تسک
 
-زنده نگه‌داشتن زمان‌بند (P6-8)، ممیزی اسرار (P6-9).
+ممیزی اسرار (P6-9).
 
 </div>
