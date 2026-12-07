@@ -7,6 +7,7 @@ export type {
 export { eventsForDate, summarizeDay } from "./summarize";
 export { buildJournalPage, renderJournalMarkdown } from "./page";
 export { createMockObserverModel } from "./mock";
+export { createAutoObserverModel, narrateFromBrief } from "./auto";
 export {
   DEFAULT_GEMINI_OBSERVER_MODEL,
   GeminiObserverConfigError,

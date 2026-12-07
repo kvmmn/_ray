@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { readJsonl } from "../../archive/jsonl";
 import type { ArchiveEvent } from "../../archive/types";
+import { createAutoObserverModel } from "./auto";
 import {
   createGeminiObserverModel,
   resolveGeminiApiKey,
@@ -19,6 +20,8 @@ export type ObserverCliOptions = {
   archiveDir: string;
   outDir: string;
   mock: boolean;
+  /** Force fact-only auto journal (P7-5). */
+  auto: boolean;
   model?: string;
   /** After writing, verify facts against the archive (P7-2). */
   factcheck: boolean;
@@ -28,18 +31,20 @@ export type ObserverCliOptions = {
 export const OBSERVER_USAGE = [
   "Usage: npm run observe-day -- [options]",
   "",
-  "Write one Observer journal page from archive events (P7-1).",
+  "Write one Observer journal page from archive events (P7-1 / P7-5).",
   "",
   "Options:",
   "  --date <YYYY-MM-DD>     Day stamp (default: UTC today)",
   "  --archive-dir <path>    Dir with events.jsonl (required)",
   "  --out-dir <path>        Journal output dir (default: <archive>/../journal)",
-  "  --mock                  Force mock model (CI / no key)",
+  "  --mock                  Force mock model (CI)",
+  "  --auto                  Force fact-only auto journal (no LLM)",
   "  --model <id>            Gemini/Gemma model id (default: gemma-3-4b-it)",
   "  --factcheck             Verify page numbers against archive (P7-2)",
   "  -h, --help              Show this help",
   "",
-  "Live path needs GEMINI_API_KEY (never commit the value).",
+  "If GEMINI_API_KEY is unset and neither --mock nor a forced live path,",
+  "the CLI falls back to --auto (P7-5).",
 ].join("\n");
 
 export function parseObserverArgs(argv: string[]): ObserverCliOptions {
@@ -47,6 +52,7 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
   let archiveDir = "";
   let outDir = "";
   let mock = false;
+  let auto = false;
   let model: string | undefined;
   let factcheck = false;
   let help = false;
@@ -79,6 +85,10 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
       mock = true;
       continue;
     }
+    if (arg === "--auto") {
+      auto = true;
+      continue;
+    }
     if (arg === "--model") {
       const raw = argv[++i];
       if (!raw) throw new Error("--model requires an id");
@@ -96,13 +106,12 @@ export function parseObserverArgs(argv: string[]): ObserverCliOptions {
     throw new Error("--archive-dir is required");
   }
 
-  return { date, archiveDir, outDir, mock, model, factcheck, help };
+  return { date, archiveDir, outDir, mock, auto, model, factcheck, help };
 }
 
 function loadEvents(archiveDir: string): ArchiveEvent[] {
   const path = join(archiveDir, "events.jsonl");
   if (!existsSync(path)) {
-    // Also accept a bare file path for fixtures.
     if (archiveDir.endsWith(".jsonl") && existsSync(archiveDir)) {
       return readJsonl(archiveDir);
     }
@@ -111,22 +120,24 @@ function loadEvents(archiveDir: string): ArchiveEvent[] {
   return readJsonl(path);
 }
 
+/**
+ * Resolve Observer model: mock → auto → Gemini key → auto fallback.
+ */
 export function pickObserverModel(options: {
   mock: boolean;
+  auto?: boolean;
   model?: string;
 }): ObserverModel {
   if (options.mock) return createMockObserverModel();
+  if (options.auto) return createAutoObserverModel();
   const key = resolveGeminiApiKey();
-  if (!key) {
-    throw new Error(
-      "GEMINI_API_KEY unset — pass --mock for offline, or set the secret",
-    );
-  }
+  if (!key) return createAutoObserverModel();
   return createGeminiObserverModel({ apiKey: key, model: options.model });
 }
 
 export async function runObserverCli(options: ObserverCliOptions): Promise<{
   path: string;
+  techPath?: string;
   modelId: string;
   eventCount: number;
   factcheckOk?: boolean;
@@ -138,6 +149,7 @@ export async function runObserverCli(options: ObserverCliOptions): Promise<{
     join(options.archiveDir, "..", "journal");
   const model = pickObserverModel({
     mock: options.mock,
+    auto: options.auto,
     model: options.model,
   });
   const { page, path, techPath } = await observeDayFromEvents({

@@ -1,41 +1,42 @@
-# Next task: P7-5 — automatic journal when the model is missing
+# Next task: P8-1 — Vercel nest project (`nest/`)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-1** (Vercel nest project) — first task of phase 8.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-2** (password gate for Kawe) — next task of phase 8.
 
-**Phase:** 7, Observer & journal  ·  **Depends on:** P7-4 (Kawe notes) — done  ·  **Size:** small–medium
+**Phase:** 8, Nest web & world intake  ·  **Depends on:** P7-5 (auto journal) — done  ·  **Size:** medium
 
 ## Why
 
-If Gemini/Gemma is down or `GEMINI_API_KEY` is unset, the day must still get a readable journal page from archive facts alone — then the model can enrich it later.
+Ray needs a small public nest on Vercel Hobby: a home for journal, video, and later world upload — without turning Vercel into the life engine (Actions stay the heartbeat).
 
 ## Context
 
 ```
-docs/architecture/05-daily-life.md   observer fallback
-docs/notes/observer.md
-docs/notes/kawe-notes.md
-src/agents/observer/mock.ts
-src/agents/observer/cli.ts
+docs/architecture/04-code-layout.md
+docs/architecture/05-daily-life.md
+docs/architecture/06-world-intake.md
+docs/notes/secrets-layout.md   Vercel env names
+docs/constraints.md            Hobby limits
 ```
 
-Acceptance from DEVELOPMENT: test without a model.
+Acceptance from DEVELOPMENT: a live URL.
 
 ## Steps
 
-1. Define an auto/fallback Observer path that builds the narrative only from `DayBrief` (extend mock or add `createAutoObserverModel`) and is selected when live model is unavailable.
-2. Wire CLI default: no key → auto (or explicit `--auto`); keep `--mock` for tests.
-3. Unit-test: page generated with no API key; factcheck still passes.
-4. Persian note update; tick **P7-5**, phase 7 → ۵/۵ (done); rewrite NEXT for **P8-1**.
+1. Scaffold `nest/` (lightweight Vite/Next or static+API as fits Hobby) linked from the monorepo; document deploy target.
+2. Create / connect the Vercel project for this repo (Kawe’s account) and deploy a minimal page that proves the nest is alive.
+3. Persian note `docs/notes/nest-vercel.md` with URL and how to redeploy; tick **P8-1**, phase 8 → ۱/۸; rewrite NEXT for **P8-2**.
+4. Do not put secrets in the repo; use Vercel Env for anything sensitive later.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: observe-day without GEMINI_API_KEY yields a valid page
+# Plus: live nest URL reachable
 ```
 
 ## Out of scope
 
-- Nest on Vercel (**P8-1**).
-- Live Gemini quota policy beyond documenting fallback.
+- Password login (**P8-2**).
+- World upload / gatekeeper (**P8-3+**).
+- Daily guardian cron (**P8-7**).
