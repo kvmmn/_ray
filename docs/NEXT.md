@@ -1,30 +1,31 @@
-# Next task: P8-3 — mobile “new world” upload page
+# Next task: P8-4 — doorman (type / size / dedupe / HEIC→PNG / strip GPS / 1024px)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-4** (doorman: type/size/dedupe/HEIC→PNG/strip GPS/1024px) — next task of phase 8.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-5** (navigation preview + confirm; queue order) — next task of phase 8.
 
-**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-2 (password gate) — done  ·  **Size:** medium
+**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-3 (mobile upload page) — done  ·  **Size:** medium
 
 ## Why
 
-Kawe must add a world from a phone in under a minute: pick from gallery, give a title, send. This is the main intake path in `docs/architecture/06-world-intake.md`. Later tasks harden the doorman and navigation preview; this task ships the mobile page shell + submit path into a queue stub.
+Phone uploads must be safe for a public repo: reject bad types/sizes/duplicates, convert HEIC, strip GPS/metadata, and resize the long edge to 1024px before anything joins the world queue.
 
 ## Context
 
 ```
 docs/architecture/06-world-intake.md
+nest/api/intake.js
+nest/lib/intake.js
+nest/lib/intake-store.js
 docs/notes/nest-vercel.md
-nest/                 # gated shell (login → /home)
-docs/concept/02-glossary.md   # world/nest terms — never biological names
 ```
 
-Acceptance from DEVELOPMENT: works on iPhone and Android (viewport + file picker).
+Acceptance from DEVELOPMENT: test with a photo that has GPS — metadata must be gone after intake.
 
 ## Steps
 
-1. Behind the nest gate, add a “دنیای تازه” page (mobile-first): gallery image picker, title field, submit.
-2. On submit, accept the file client-side and POST to a nest API that stores an intake stub (e.g. Blob or temporary store) and returns a clear “رسید” / error — full doorman rules are **P8-4**; here validate only “image present + title non-empty”.
-3. Keep glossary names (world / nest / medium). Document any new Vercel Env in `secrets-layout.md` / `nest-vercel.md` if Blob or similar is required.
-4. Tick **P8-3**, phase 8 → ۳/۸; rewrite NEXT for **P8-4**.
+1. Harden `/api/intake` (or a shared doorman module): type allow-list, size cap (architecture: 20MB when platform allows; document Hobby limits), content fingerprint dedupe, HEIC→PNG, strip EXIF/GPS, long edge 1024px (keep original bytes only if architecture still requires — prefer strip+resize for the queued surface).
+2. Clear Persian error messages on the `/new` form for each reject reason.
+3. Add a fixture image with GPS in tests; assert GPS tags are absent on the stored/normalized output.
+4. Tick **P8-4**, phase 8 → ۴/۸; rewrite NEXT for **P8-5**.
 
 ## Acceptance
 
@@ -33,11 +34,11 @@ npm test
 npm run test:nest
 npm run build
 npm --prefix nest run build
-# Plus: on a phone-sized viewport, pick image + title → success ack (manual or Playwright smoke)
+# Plus: GPS fixture stripped in doorman unit/integration test
 ```
 
 ## Out of scope
 
-- Full doorman (HEIC, GPS strip, 1024px, dedupe) — **P8-4**.
 - Navigation preview / queue reorder — **P8-5**.
 - Journal / video pages — **P8-6**.
+- Playwright mobile timing — **P8-8**.

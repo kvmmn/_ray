@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دنیای تازه · آشیانه Ray</title>
+    <meta
+      name="description"
+      content="افزودن دنیای تازه از گالری گوشی — عنوان بگذار و بفرست."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <main class="nest nest-intake">
+      <p class="brand">Ray</p>
+      <h1 class="title">دنیای تازه</h1>
+      <p class="lede">از گالری انتخاب کن، یک عنوان بگذار، بفرست. دربان کامل در مرحلهٔ بعد می‌آید.</p>
+
+      <form id="intake-form" class="intake-form">
+        <label class="gate-label" for="title">عنوان دنیا</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          required
+          maxlength="120"
+          autocomplete="off"
+          placeholder="مثلاً صخرهٔ سرخ"
+        />
+
+        <label class="gate-label" for="image">تصویر از گالری</label>
+        <input
+          id="image"
+          name="image"
+          type="file"
+          accept="image/*"
+          capture="environment"
+          required
+        />
+        <p id="image-hint" class="intake-hint" aria-live="polite"></p>
+
+        <button type="submit" id="intake-submit">ارسال</button>
+        <p id="intake-status" class="intake-status" hidden></p>
+      </form>
+
+      <nav class="intake-nav" aria-label="nest">
+        <a href="/home">بازگشت به آشیانه</a>
+      </nav>
+    </main>
+    <script type="module" src="./new.js"></script>
+  </body>
+</html>

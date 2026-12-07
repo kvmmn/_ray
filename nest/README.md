@@ -1,10 +1,12 @@
 # Nest (`nest/`)
 
-Lightweight Vercel Hobby shell for Ray (P8-1) with a Kawe-only password gate (P8-2).
+Lightweight Vercel Hobby shell for Ray.
 
-- Life / GPU / cron stay in GitHub Actions + `life` branch.
-- Public surface without a session: login page only (`index.html`).
-- Authenticated home: `home.html` behind Edge Middleware + `NEST_PASSWORD`.
+- P8-1: static home
+- P8-2: Kawe-only password gate (`NEST_PASSWORD`)
+- P8-3: mobile “دنیای تازه” upload → `/api/intake` stub (Blob when `BLOB_READ_WRITE_TOKEN` is set)
+
+Life / GPU / cron stay in GitHub Actions + `life` branch.
 
 ## Local
 
@@ -13,10 +15,8 @@ cd nest
 npm ci
 npm test
 npm run build
-# open dist/index.html — login UI only; /api/* needs `vercel dev` for a full gate
+# Full gate + intake: vercel dev (needs env)
 ```
-
-Set `NEST_PASSWORD` in the environment when exercising `/api/login` locally (e.g. `vercel env pull` or export by hand — never commit the value).
 
 ## Deploy
 
