@@ -1,0 +1,21 @@
+{"id":"w1-hb","at":"2026-12-01T08:00:00.000Z","kind":"heartbeat","mediumId":"crimson-reef","day":1,"deaths":0}
+{"id":"w1-te","at":"2026-12-01T08:01:00.000Z","kind":"turn_enter","mediumId":"crimson-reef","checkpointId":"c1","day":1}
+{"id":"w1-c","at":"2026-12-01T08:02:00.000Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"w1-g","at":"2026-12-01T08:03:00.000Z","kind":"gene_shift","genes":["ACTB","TP53"],"previousHead":["GAPDH"]}
+{"id":"w2-hb","at":"2026-12-02T09:00:00.000Z","kind":"heartbeat","mediumId":"crimson-reef","day":2,"deaths":0}
+{"id":"w2-c","at":"2026-12-02T09:02:00.000Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"w2-q","at":"2026-12-02T09:05:00.000Z","kind":"quiet_day","reason":"quota","mediumId":"crimson-reef","detail":"daily GPU budget exhausted","attempts":0}
+{"id":"w3-hb","at":"2026-12-03T10:00:00.000Z","kind":"heartbeat","mediumId":"pale-shelf","day":1,"deaths":0}
+{"id":"w3-te","at":"2026-12-03T10:01:00.000Z","kind":"turn_enter","mediumId":"pale-shelf","checkpointId":"c2","day":1}
+{"id":"w3-c","at":"2026-12-03T10:02:00.000Z","kind":"contact","mediumId":"pale-shelf","perturbation":"medium:pale-shelf","intensity":0.65}
+{"id":"w4-hb","at":"2026-12-04T11:00:00.000Z","kind":"heartbeat","mediumId":"pale-shelf","day":2,"deaths":0}
+{"id":"w4-c1","at":"2026-12-04T11:02:00.000Z","kind":"contact","mediumId":"pale-shelf","perturbation":"medium:pale-shelf","intensity":0.65}
+{"id":"w4-c2","at":"2026-12-04T11:03:00.000Z","kind":"contact","mediumId":"pale-shelf","perturbation":"medium:pale-shelf","intensity":0.65}
+{"id":"w5-hb","at":"2026-12-05T12:00:00.000Z","kind":"heartbeat","mediumId":"pale-shelf","day":3,"deaths":1}
+{"id":"w5-d","at":"2026-12-05T12:10:00.000Z","kind":"death","cause":"vitality","deaths":1,"rollback":"entry_checkpoint"}
+{"id":"w5-q","at":"2026-12-05T12:12:00.000Z","kind":"quiet_day","reason":"space_error","mediumId":null,"detail":"forced quiet day","attempts":0}
+{"id":"w6-hb","at":"2026-12-06T13:00:00.000Z","kind":"heartbeat","mediumId":"crimson-reef","day":3,"deaths":1}
+{"id":"w6-c","at":"2026-12-06T13:02:00.000Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"w7-hb","at":"2026-12-07T14:00:00.000Z","kind":"heartbeat","mediumId":"crimson-reef","day":4,"deaths":1}
+{"id":"w7-c","at":"2026-12-07T14:02:00.000Z","kind":"contact","mediumId":"crimson-reef","perturbation":"medium:crimson-reef","intensity":0.65}
+{"id":"w7-g","at":"2026-12-07T14:03:00.000Z","kind":"gene_shift","genes":["ACTB"],"previousHead":["TP53"]}
