@@ -1,42 +1,40 @@
-# Next task: P7-2 — fact-check journal numbers against the archive
+# Next task: P7-3 — journal page template
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P7-3** (journal page template) — next task of phase 7.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P7-4** (Kawe’s notes in the journal) — next task of phase 7.
 
-**Phase:** 7, Observer & journal  ·  **Depends on:** P7-1 (observer) — done  ·  **Size:** small–medium
+**Phase:** 7, Observer & journal  ·  **Depends on:** P7-2 (fact-check) — done  ·  **Size:** small
 
 ## Why
 
-The Observer must not invent counts. Every number in a journal page (contacts, deaths, gene shifts, …) has to match the day’s archive events. Reject or flag pages that drift.
+P7-1 shipped a draft Markdown shape. Lock a stable journal template (sections, headings, fact block) so daily pages stay consistent for readers and for fact-check / nest UI.
 
 ## Context
 
 ```
 docs/architecture/03-observer-journal.md
-docs/architecture/07-quality.md
 docs/notes/observer.md
-src/agents/observer/   DayBrief + page facts block
-src/archive/types.ts
+docs/notes/journal-factcheck.md
+src/agents/observer/page.ts
 ```
 
-Acceptance from DEVELOPMENT: test with a deliberately wrong text.
+Acceptance from DEVELOPMENT: document the template.
 
 ## Steps
 
-1. Add a pure checker: given Markdown (or structured facts) + `DayBrief` / events, verify listed numbers.
-2. Unit-test: good page passes; page with wrong `deaths` / `contacts` fails.
-3. Optional CLI flag or `npm run` helper to validate a written page.
-4. Persian note update or `docs/notes/journal-factcheck.md`; tick **P7-2**, phase 7 → ۲/۵; rewrite NEXT for **P7-3**.
+1. Write Persian note `docs/notes/journal-template.md` defining required sections (title, summary, facts, kinds, highlights, footer).
+2. Align `renderJournalMarkdown` with that template if anything drifts; keep fact-check keys stable.
+3. Tick **P7-3**, phase 7 → ۳/۵; rewrite NEXT for **P7-4**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: failing fixture with intentional wrong numbers
+# Doc exists and page renderer matches the documented sections
 ```
 
 ## Out of scope
 
-- Final journal template layout (**P7-3**).
-- Kawe notes UI (**P7-4**).
+- Kawe note tagging UI (**P7-4**).
 - Model-less auto journal (**P7-5**).
+- Wiring observe-day into `life.yml` (can be a later note / phase 7 follow-up).

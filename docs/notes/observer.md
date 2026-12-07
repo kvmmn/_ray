@@ -41,8 +41,12 @@ GEMINI_API_KEY=… npm run observe-day -- \
 - `src/agents/observer/` — خلاصه، صفحه، mock، Gemini، CLI
 - اسرار: فقط `GEMINI_API_KEY` (نام در [`secrets-layout.md`](secrets-layout.md))
 
+## بررسی واقعیت
+
+اعداد بلوک حقایق با آرشیو سنجیده می‌شوند: [`journal-factcheck.md`](journal-factcheck.md) · `npm run journal-factcheck` · پرچم `--factcheck` روی `observe-day`.
+
 ## خارج از این تسک
 
-بررسی واقعیت اعداد (P7-2)، قالب نهایی (P7-3)، یادداشت کاوه (P7-4)، دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
+قالب نهایی (P7-3)، یادداشت کاوه (P7-4)، دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
 
 </div>

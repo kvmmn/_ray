@@ -30,3 +30,20 @@ export {
   runObserverCli,
   type ObserverCliOptions,
 } from "./cli";
+export {
+  JOURNAL_FACT_KEYS,
+  expectedFactsFromBrief,
+  factCheckJournal,
+  factCheckJournalAgainstEvents,
+  formatFactCheckReport,
+  parseJournalFacts,
+  type FactCheckReport,
+  type FactMismatch,
+  type JournalFactKey,
+} from "./factcheck";
+export {
+  FACTCHECK_USAGE,
+  parseFactcheckArgs,
+  runFactcheckCli,
+  type FactcheckCliOptions,
+} from "./factcheck-cli";
