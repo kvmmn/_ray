@@ -93,6 +93,14 @@ export {
   type DayTraceOptions,
   type LangfuseEnv,
 } from "./langfuse";
+export {
+  contactMetricsToLangfuseAttributes,
+  recordContactMetrics,
+  subscribeContactMetrics,
+  summarizeContactMetrics,
+  type ContactMetrics,
+  type ContactMetricsSink,
+} from "./contact-metrics";
 export { hydrateLifeState } from "./hydrate";
 export {
   applyDeathKeeper,

@@ -8,6 +8,10 @@ import {
 import type { InteractionEngine, Perturbation } from "../engines/types";
 import { createSelfState, step } from "../self/step";
 import type { Body } from "../self/types";
+import {
+  recordContactMetrics,
+  type ContactMetrics,
+} from "./contact-metrics";
 import { applyDeathKeeper } from "./death-keeper";
 import type { EntryCheckpointStore } from "./entry-checkpoints";
 import type { LifeGraphState } from "./graph";
@@ -114,6 +118,8 @@ export type InteractionNodeOptions = {
   forceQuiet?: boolean | QuietDayReason;
   /** Observer hook when inner Contact is skipped (P6-6). */
   onQuiet?: (quiet: BudgetedContactQuiet, mediumId: string | null) => void;
+  /** Observer hook for every Contact / quiet attempt (P9-2 metrics). */
+  onContact?: (metrics: ContactMetrics) => void;
 };
 
 function resolveForceQuiet(
@@ -142,9 +148,28 @@ export function forceQuietFromEnv(
   return "space_error";
 }
 
+function budgetSnapshot(budget: GpuBudget): ContactMetrics["budget"] {
+  const snap = budget.toSnapshot();
+  return {
+    dayKey: snap.dayKey,
+    spentSec: snap.spentSec,
+    remainingSec: Math.max(0, snap.capSec - snap.spentSec),
+    capSec: snap.capSec,
+  };
+}
+
+async function emitContactMetrics(
+  options: InteractionNodeOptions,
+  metrics: ContactMetrics,
+): Promise<void> {
+  options.onContact?.(metrics);
+  await recordContactMetrics(metrics);
+}
+
 /**
  * Interaction: budgeted CellGemma (or mock) → GeneShift[] → inner strand.
  * On quiet day: no GeneShift; outer/self still run downstream.
+ * Emits Contact metrics for Langfuse (P9-2) on every attempt.
  */
 export function createInteractionNode(options: InteractionNodeOptions = {}) {
   const engine = options.engine ?? createMockEngine({ id: "heartbeat-mock" });
@@ -156,6 +181,7 @@ export function createInteractionNode(options: InteractionNodeOptions = {}) {
     const perturbation = perturbationFromTurn(state.turn);
     if (perturbation.intensity <= 0) return {};
 
+    const mediumId = state.turn?.mediumId ?? null;
     const forced =
       resolveForceQuiet(options.forceQuiet) ?? forceQuietFromEnv();
     if (forced) {
@@ -166,7 +192,16 @@ export function createInteractionNode(options: InteractionNodeOptions = {}) {
         attempts: 0,
         spentSec: 0,
       };
-      options.onQuiet?.(quiet, state.turn?.mediumId ?? null);
+      options.onQuiet?.(quiet, mediumId);
+      await emitContactMetrics(options, {
+        mediumId,
+        wallMs: 0,
+        spentSec: 0,
+        attempts: 0,
+        ok: false,
+        quiet: forced,
+        detail: quiet.detail,
+      });
       return {};
     }
 
@@ -178,6 +213,7 @@ export function createInteractionNode(options: InteractionNodeOptions = {}) {
         reserveSec: 60,
       });
 
+    const t0 = Date.now();
     const result = await respondWithBudget(
       engine,
       state.genome,
@@ -185,11 +221,33 @@ export function createInteractionNode(options: InteractionNodeOptions = {}) {
       budget,
       { retries },
     );
+    const wallMs = Math.max(0, Date.now() - t0);
+    const budgetMeta = budgetSnapshot(budget);
 
     if (!result.ok) {
-      options.onQuiet?.(result, state.turn?.mediumId ?? null);
+      options.onQuiet?.(result, mediumId);
+      await emitContactMetrics(options, {
+        mediumId,
+        wallMs,
+        spentSec: result.spentSec,
+        attempts: result.attempts,
+        ok: false,
+        quiet: result.quiet,
+        detail: result.detail,
+        budget: budgetMeta,
+      });
       return {};
     }
+
+    await emitContactMetrics(options, {
+      mediumId,
+      wallMs,
+      spentSec: result.spentSec,
+      attempts: result.attempts,
+      ok: true,
+      budget: budgetMeta,
+    });
+
     if (result.shifts.length === 0) return {};
 
     const genome = applyGeneShiftsToGenome(state.genome, result.shifts);

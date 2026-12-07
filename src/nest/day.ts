@@ -7,6 +7,11 @@ import { openLifeCheckpointer } from "./checkpointer";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import { runHeartbeat } from "./heartbeat";
 import {
+  summarizeContactMetrics,
+  subscribeContactMetrics,
+  type ContactMetrics,
+} from "./contact-metrics";
+import {
   createDayTraceCallbacks,
   flushLangfuse,
   isLangfuseConfigured,
@@ -56,6 +61,10 @@ export type RunDayResult = {
   state: LifeState;
   /** Whether Langfuse callbacks were attached for this day. */
   langfuseEnabled: boolean;
+  /** Contact / quiet metrics collected during the day (P9-2). */
+  contacts: ContactMetrics[];
+  /** Rollup of {@link contacts}. */
+  contactSummary: ReturnType<typeof summarizeContactMetrics>;
 };
 
 /**
@@ -111,6 +120,11 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
     callbacks: options.callbacks,
   });
 
+  const contacts: ContactMetrics[] = [];
+  const unsubscribe = subscribeContactMetrics((m) => {
+    contacts.push(m);
+  });
+
   try {
     for (let i = 0; i < beats; i += 1) {
       state = await runHeartbeat(state, {
@@ -125,6 +139,7 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
       });
     }
   } finally {
+    unsubscribe();
     if (dayTrace.enabled) {
       await flushLangfuse();
     }
@@ -136,6 +151,7 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
   }
 
   const lineage = archivist.getLineage();
+  const contactSummary = summarizeContactMetrics(contacts);
   return {
     beats,
     deaths: state.deaths,
@@ -147,6 +163,8 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
     lineagePath: archivist.lineagePath,
     state,
     langfuseEnabled: dayTrace.enabled,
+    contacts,
+    contactSummary,
   };
 }
 
@@ -220,10 +238,13 @@ export function parseDayArgs(argv: string[]): DayCliOptions {
 }
 
 export function formatDaySummary(result: RunDayResult): string {
+  const c = result.contactSummary;
   return (
     `day ok beats=${result.beats} deaths=${result.deaths} ` +
     `events=${result.events} medium=${result.mediumId ?? "-"} ` +
     `turnDay=${result.day ?? "-"} archive=${result.archiveDir}` +
-    ` langfuse=${result.langfuseEnabled ? "on" : "off"}`
+    ` langfuse=${result.langfuseEnabled ? "on" : "off"}` +
+    ` contacts=${c.contacts} quiet=${c.quiet}` +
+    ` gpuSec=${c.spentSec} wallMs=${c.wallMs}`
   );
 }
