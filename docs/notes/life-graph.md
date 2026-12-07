@@ -1,29 +1,21 @@
 <div dir="rtl">
 
-# گراف زندگی (P5-1 / P5-2)
+# گراف زندگی (P5-1 … P5-3)
 
 ## چه ساخته شد
 
 | | |
 | --- | --- |
-| وابستگی | `@langchain/langgraph` + `@langchain/core` + `@langchain/langgraph-checkpoint-sqlite` |
+| وابستگی | `@langchain/langgraph` + checkpointer SQLite |
 | پوشه | `src/nest/` |
-| حالت | `LifeState` / `Turn` مطابق قرارداد §۲٫۱ |
-| گراف | `START → nest (identity) → END` |
-| اسنپ‌شات JSON | `serializeLifeState` / `parseLifeState` (کمک‌ی P5-1) |
-| چک‌پوینت | SQLite فایل — ببین [`checkpointer.md`](checkpointer.md) |
-
-## اجرا
-
-```bash
-npm test -- src/nest/graph.test.ts src/nest/checkpointer.test.ts
-```
-
-`runEmptyLifeGraph(seed, { checkpointer, threadId })` گراف را با پایداری دیسک اجرا می‌کند؛ `loadLifeThread` همان thread را بعد از باز کردن دوباره‌ی DB می‌خواند.
+| حالت | `LifeState` / `Turn` مطابق §۲٫۱ |
+| گراف خالی | `createEmptyLifeGraph` (`nest` identity) — P5-1 |
+| چک‌پوینت | [`checkpointer.md`](checkpointer.md) — P5-2 |
+| ضربان | [`heartbeat.md`](heartbeat.md) — P5-3 |
 
 ## بعد
 
-- **P5-3:** گره‌های ضربان با موتور mock
-- **P5-4:** راهبر نوبت / تازگی / صف
+- **P5-4:** راهبر نوبت / تازگی / سقف هفته / صف
+- **P5-5:** نگهبان مرگ و time travel
 
 </div>

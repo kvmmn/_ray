@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  createLifeGraph,
+  createEmptyLifeGraph,
   createLifeState,
   parseLifeState,
   runEmptyLifeGraph,
@@ -33,7 +33,7 @@ describe("life graph (P5-1)", () => {
   });
 
   it("exposes a compiled StateGraph with a nest node", () => {
-    const graph = createLifeGraph();
+    const graph = createEmptyLifeGraph();
     expect(graph).toBeTruthy();
     expect(typeof graph.invoke).toBe("function");
   });
