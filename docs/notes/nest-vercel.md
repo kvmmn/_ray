@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# آشیانه روی Vercel (P8-1 … P8-5)
+# آشیانه روی Vercel (P8-1 … P8-6)
 
 ## پروژه
 
@@ -58,6 +58,18 @@ Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل
 - UI در `/new`: پیش‌نمایش + تأیید/رد؛ `POST /api/queue` با `action=confirm|discard|reorder`؛ `GET /api/queue` فهرست صف.
 - صف پایدار در `intake/queue.json` روی همان Blob (یا tmp محلی).
 
+## دفترچه و ویدیو (P8-6)
+
+- صفحات پشت گیت: `/journal`، `/video`
+- `GET /api/life?kind=summary|journal` محتوای شاخه‌ی `life` را از GitHub می‌خواند (`raw.githubusercontent.com` + Contents API).
+- اگر هنوز فایلی نباشد، UI حالت خالی نشان می‌دهد (اسکفولد فعلی life فقط `.gitkeep` دارد).
+
+| نام Env | کجا | نقش |
+| --- | --- | --- |
+| `LIFE_REPO` | Vercel Env (اختیاری) | پیش‌فرض `kvmmn/_ray` |
+| `LIFE_BRANCH` | Vercel Env (اختیاری) | پیش‌فرض `life` |
+| `GITHUB_TOKEN` | Vercel Env (اختیاری) | افزایش سقف rate Contents API؛ برای ریپوی عمومی لازم نیست |
+
 ## بازآرایی / redeploy
 
 1. تغییر در `nest/` را در PR بگذار و به `main` ادغام کن.
@@ -72,7 +84,7 @@ cd nest && npm ci && npm test && npm run build   # خروجی استاتیک د�
 
 ## بعداً
 
-- صفحات دفترچه و ویدیو (**P8-6**)
+- نگهبان روز جاافتاده (**P8-7**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 
 </div>

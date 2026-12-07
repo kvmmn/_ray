@@ -6,6 +6,8 @@
   "installCommand": "npm install",
   "rewrites": [
     { "source": "/home", "destination": "/home.html" },
-    { "source": "/new", "destination": "/new.html" }
+    { "source": "/new", "destination": "/new.html" },
+    { "source": "/journal", "destination": "/journal.html" },
+    { "source": "/video", "destination": "/video.html" }
   ]
 }

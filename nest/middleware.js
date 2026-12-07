@@ -3,7 +3,16 @@ import { SESSION_COOKIE, sessionTokenFromPassword } from "./lib/gate.js";
 import { cookieValue } from "./lib/session.js";
 
 export const config = {
-  matcher: ["/home", "/home.html", "/new", "/new.html"],
+  matcher: [
+    "/home",
+    "/home.html",
+    "/new",
+    "/new.html",
+    "/journal",
+    "/journal.html",
+    "/video",
+    "/video.html",
+  ],
 };
 
 export default async function middleware(request) {
@@ -13,7 +22,12 @@ export default async function middleware(request) {
     return next();
   }
   const url = new URL("/", request.url);
-  const nextPath = request.nextUrl?.pathname || new URL(request.url).pathname;
-  url.searchParams.set("next", nextPath.startsWith("/new") ? "/new" : "/home");
+  const pathname =
+    request.nextUrl?.pathname || new URL(request.url).pathname;
+  let nextPath = "/home";
+  if (pathname.startsWith("/new")) nextPath = "/new";
+  else if (pathname.startsWith("/journal")) nextPath = "/journal";
+  else if (pathname.startsWith("/video")) nextPath = "/video";
+  url.searchParams.set("next", nextPath);
   return Response.redirect(url, 302);
 }

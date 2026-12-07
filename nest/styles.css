@@ -398,3 +398,76 @@ body {
   opacity: 0.35;
   cursor: default;
 }
+
+.nest-read {
+  max-width: 36rem;
+}
+
+.life-select {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--paper) 28%, transparent);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: var(--paper);
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  width: min(100%, 16rem);
+  margin-bottom: 0.85rem;
+}
+
+.journal-body {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  animation: rise 0.7s ease-out both;
+}
+
+.journal-body h1,
+.journal-body h2,
+.journal-body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.journal-body p {
+  margin: 0.55rem 0;
+}
+
+.journal-body ul {
+  margin: 0.4rem 0 0.8rem;
+  padding-inline-start: 1.2rem;
+}
+
+.journal-body code {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+.journal-body a {
+  color: color-mix(in srgb, var(--paper) 85%, var(--ember));
+}
+
+.media-wrap {
+  margin: 0.75rem 0 1.25rem;
+  animation: rise 0.7s ease-out both;
+}
+
+.life-still,
+.life-video {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+  background: #0a0908;
+}
+
+.intake-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.lede code {
+  font-size: 0.85em;
+}
