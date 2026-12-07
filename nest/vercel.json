@@ -9,5 +9,11 @@
     { "source": "/new", "destination": "/new.html" },
     { "source": "/journal", "destination": "/journal.html" },
     { "source": "/video", "destination": "/video.html" }
+  ],
+  "crons": [
+    {
+      "path": "/api/guardian",
+      "schedule": "0 8 * * *"
+    }
   ]
 }

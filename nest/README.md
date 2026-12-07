@@ -6,8 +6,9 @@ Lightweight Vercel Hobby shell for Ray.
 - P8-2: Kawe-only password gate (`NEST_PASSWORD`)
 - P8-3–P8-5: world intake, doorman, preview → queue
 - P8-6: `/journal` + `/video` reading `life` branch artifacts via `/api/life`
+- P8-7: Vercel cron `/api/guardian` — missed UTC day → Issue comment
 
-Life / GPU / cron stay in GitHub Actions + `life` branch.
+Life / GPU / daily wake stay in GitHub Actions + `life` branch; nest guardian is the outside watchdog.
 
 ## Local
 

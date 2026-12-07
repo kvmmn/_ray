@@ -11,7 +11,7 @@
 1. **هرگز commit نکن** — نه `.env`، نه مقدار در کد، نه در PR، نه در چت.
 2. **هر مصرف‌کننده یک انبار پایدار دارد** — Agentها → Cursor Secrets؛ Actions → GitHub Secrets؛ Nest وب → Vercel Env؛ خود Space → تنظیمات HF Space در صورت نیاز.
 3. **همان نام در همه‌جا** مگر سرویس قرارداد دیگری بخواهد (مثلاً `HUGGING_FACE_HUB_TOKEN` فقط به‌عنوان alias خوانده می‌شود؛ canonical = `HF_TOKEN`).
-4. Nest روی Vercel (**P8-1…P8-6**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). `NEST_PASSWORD` + `BLOB_READ_WRITE_TOKEN` (+ اختیاری `LIFE_*` / `GITHUB_TOKEN`) فقط در Vercel Env.
+4. Nest روی Vercel (**P8-1…P8-7**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). `NEST_PASSWORD` + `BLOB_READ_WRITE_TOKEN` + `CRON_SECRET` / `GITHUB_TOKEN` برای نگهبان.
 
 ## جدول اصلی
 
@@ -72,7 +72,8 @@ CI فعلی (`.github/workflows/ci.yml`) **هیچ سری نیاز ندارد** �
 | `NEST_PASSWORD` | ورود اپ (P8-2)؛ کوکی `ray_nest_session` | **لازم** — کاوه در Vercel Env می‌گذارد |
 | `BLOB_READ_WRITE_TOKEN` | stub دنیای تازه (P8-3) روی Blob خصوصی `ray-nest-intake` | **وصل به پروژه** — از Storage؛ مقدار را کپی نکن |
 | `LIFE_REPO` / `LIFE_BRANCH` | منبع دفترچه/ویدیو (P8-6) | اختیاری — پیش‌فرض `kvmmn/_ray` + `life` |
-| `GITHUB_TOKEN` | rate Contents API برای `/api/life` | اختیاری برای ریپوی عمومی |
+| `GITHUB_TOKEN` | Contents API + کامنت Issue نگهبان (P8-7) | **لازم برای notify نگهبان** (`issues: write`) |
+| `CRON_SECRET` | Bearer برای `/api/guardian` | Vercel معمولاً می‌سازد |
 
 1. Project → Settings → Environment Variables.
 2. برای Production / Preview فقط نام‌های لازم Nest را بگذار (نه همه‌ی GPU secrets مگر Nest واقعاً بخواند).

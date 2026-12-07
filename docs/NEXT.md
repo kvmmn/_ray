@@ -1,31 +1,30 @@
-# Next task: P8-7 — nest guardian (missed-day notify)
+# Next task: P8-8 — Playwright mobile browser test with per-step timings
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-8** (Playwright mobile browser test with per-step timings) — next task of phase 8.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for the **first open task of phase 9** (P9-1 Langfuse) — or the next unticked item if phase 8 still has gaps. Phase 8 ends after P8-8.
 
-**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-6 (journal + video pages) — done  ·  **Size:** small–medium
+**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-7 (guardian) — done  ·  **Size:** medium
 
 ## Why
 
-If the daily life run did not land (no journal/frame for “today”), Kawe should hear about it. A nest-side or Vercel cron guardian checks and notifies — backup to the Actions keepalive story in P6-8 / Q-07.
+The phone intake path needs an automated browser test at mobile viewport that exercises gallery → title → submit → preview → confirm → queue, and records timings against the goals in `docs/architecture/06-world-intake.md`.
 
 ## Context
 
 ```
-docs/notes/nest-vercel.md
-docs/notes/scheduler-keepalive.md
-docs/notes/life-yml.md
-nest/api/life.js          # already reads life-branch listing
-src/nest/notify.ts        # daily notify pattern (GitHub issue comment)
+docs/architecture/06-world-intake.md   # speed table
+docs/architecture/07-quality.md
+nest/                                 # gated UI + APIs
+.github/workflows/ci.yml
 ```
 
-Acceptance from DEVELOPMENT: test with a missing day.
+Acceptance from DEVELOPMENT: in CI; under intake timing goals.
 
 ## Steps
 
-1. Add a guardian check (Vercel Cron on Hobby if available, or documented GitHub Actions cron calling a nest/API or script) that detects a missing `life` journal/frame for the expected UTC date.
-2. On miss, send a clear notify (reuse issue-comment channel or nest-documented path) — no secrets in git.
-3. Add a test that simulates a missing day and asserts the notify path fires.
-4. Tick **P8-7**, phase 8 → ۷/۸; rewrite NEXT for **P8-8**.
+1. Add a Playwright (or equivalent) mobile-viewport smoke that walks the nest intake happy path (mock/auth as needed for CI without real secrets).
+2. Record per-step timings; fail soft or assert against the architecture targets where practical in CI.
+3. Wire into CI; never skip/disable to force green.
+4. Tick **P8-8**, phase 8 → ۸/۸ (complete); rewrite NEXT for **P9-1**.
 
 ## Acceptance
 
@@ -33,9 +32,9 @@ Acceptance from DEVELOPMENT: test with a missing day.
 npm test
 npm run test:nest
 npm run build
-# Plus: missing-day fixture triggers notify in test
+# Plus: Playwright mobile intake smoke in CI
 ```
 
 ## Out of scope
 
-- Full Playwright mobile timing suite — **P8-8**.
+- Langfuse / monitoring phase 9 work beyond writing NEXT for P9-1.
