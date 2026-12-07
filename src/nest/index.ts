@@ -24,6 +24,13 @@ export {
   type RunDayResult,
 } from "./day";
 export {
+  DEFAULT_SIM_BEATS_PER_DAY,
+  DEFAULT_SIM_DAYS,
+  runSimulation,
+  type RunSimulationOptions,
+  type RunSimulationResult,
+} from "./sim";
+export {
   createHeartbeatGraph,
   createHeartbeatGraph as createLifeGraph,
   runHeartbeat,
