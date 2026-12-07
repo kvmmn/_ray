@@ -14,6 +14,16 @@ export {
   type LifeGraphState,
 } from "./graph";
 export {
+  DAY_USAGE,
+  DEFAULT_DAY_BEATS,
+  formatDaySummary,
+  parseDayArgs,
+  runDay,
+  type DayCliOptions,
+  type RunDayOptions,
+  type RunDayResult,
+} from "./day";
+export {
   createHeartbeatGraph,
   createHeartbeatGraph as createLifeGraph,
   runHeartbeat,

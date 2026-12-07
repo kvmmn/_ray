@@ -1,44 +1,40 @@
-# Next task: P5-7 — `npm run day` (local full day with mock)
+# Next task: P5-8 — 30-day mock simulation
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-8** (30-day mock simulation).
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-1** (`life` branch layout) — first task of phase 6.
 
-**Phase:** 5, Life graph  ·  **Depends on:** P5-3…P5-6 (heartbeat, turn guide, death, archivist) — done  ·  **Size:** medium
+**Phase:** 5, Life graph  ·  **Depends on:** P5-7 (`npm run day`) — done  ·  **Size:** medium
 
 ## Why
 
-Kawe and CI need one command that runs a complete local “day” under a minute with the mock engine — graph beats, archive writes, optional checkpoint — without GPU or network.
+Prove the life loop is stable over a longer mock horizon: ~30 days of heartbeats without errors, genome distance grows, and at least one death+rollback is observed.
 
 ## Context
 
 ```
-src/nest/heartbeat.ts       runHeartbeat
-src/archive/                JsonlArchivist
-package.json                scripts
-docs/notes/archivist.md
+src/nest/day.ts              runDay
+src/nest/death-keeper.ts     deaths / rollback
+src/genome/distance.ts       genomeDistance
+docs/notes/run-day.md
 ```
 
 ## Steps
 
-1. Add `npm run day` (e.g. `tsx`/`node` script under `scripts/day.mjs` or `src/nest/day.ts`) that:
-   - loads/creates LifeState;
-   - runs N mock heartbeats (document default, e.g. 6);
-   - writes archive under a temp or `tmp/day/` path;
-   - prints a one-line summary (beats, deaths, events).
-2. Keep under ~1 minute on CI/mock; no HF/Kaggle calls.
-3. Tests: invoke the day runner (or its pure core) once; assert archive non-empty and exit path success.
-4. Short Persian note `docs/notes/run-day.md`.
-5. Tick **P5-7**, phase 5 → ۷/۸, section 8; rewrite NEXT for **P5-8**.
+1. Add a simulation helper (e.g. `runSimulation({ days: 30, beatsPerDay })` or extend `runDay`) that chains days on one LifeState + archive.
+2. Force or naturally hit at least one death (fixture vitality collapse mid-run is OK if documented).
+3. Assert: no throw; `deaths >= 1`; genome distance from day-0 seed above a small threshold; archive has death + heartbeat events.
+4. Keep runtime reasonable for CI (mock only; tune beats if needed).
+5. Short Persian note `docs/notes/sim-30d.md`.
+6. Tick **P5-8**, phase 5 → ۸/۸ (complete except deferred P4-5), section 8; rewrite NEXT for **P6-1**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-npm run day
 ```
 
 ## Out of scope
 
-- 30-day simulation (**P5-8**).
-- GitHub Actions `life.yml` (**P6-2**).
+- Real GPU / CellGemma in the sim.
+- `life` branch + Actions (**P6**).
 - Observer journal (**P7**).
