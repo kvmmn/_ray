@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# آشیانه روی Vercel (P8-1 … P8-3)
+# آشیانه روی Vercel (P8-1 … P8-4)
 
 ## پروژه
 
@@ -38,16 +38,17 @@
 
 اگر پلن اجازه دهد: Project → Deployment Protection → Password Protection. این لایه‌ی پلتفرم جدا از فرم ورود Nest است و ممکن است برای Hobby هزینه داشته باشد. برای گیت اپ **لازم نیست**.
 
-## دنیای تازه (P8-3)
+## دنیای تازه (P8-3) و دربان (P8-4)
 
 - صفحهٔ موبایل‌محور: `/new` (پشت گیت)
 - `POST /api/intake` با `multipart/form-data`: فیلد `title` + فایل `image`
-- فقط چک سبک: عنوان غیرخالی + فایل `image/*` تا حدود ۴ مگ (سقف بدنه‌ی Function روی Hobby). دربان کامل = **P8-4**.
-- ذخیره‌ی stub صف: ترجیحاً Vercel Blob خصوصی `ray-nest-intake`؛ بدون توکن، پوشه‌ی موقت فرایند.
+- دربان: allow-list نوع (JPEG/PNG/WebP/GIF/HEIC)، سقف حجم، اثر انگشت SHA-256 برای جلوگیری از تکرار، HEIC→PNG، حذف EXIF/GPS، sRGB، ضلع بلند ≤ ۱۰۲۴؛ اصل فایل هم کنار `surface.png` نگه داشته می‌شود.
+- سقف درخواست روی Hobby حدود **۴٫۵ مگ** (محدودیت بدنه‌ی Function). هدف معماری ۲۰ مگ است و در پیام خطا/سند آمده؛ وقتی پلتفرم اجازه داد می‌توان بالا برد.
+- ذخیره‌ی stub + اثر انگشت: Blob خصوصی `ray-nest-intake`؛ بدون توکن، پوشه‌ی موقت فرایند.
 
 | نام Env | کجا | نقش |
 | --- | --- | --- |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Env (از اتصال Blob Store به پروژه) | نوشتن stub تصویر دنیا؛ مقدار را در گیت نگذار |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Env (از اتصال Blob Store به پروژه) | نوشتن stub تصویر دنیا و اثر انگشت؛ مقدار را در گیت نگذار |
 
 Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل به `ray-nest`.
 
@@ -65,7 +66,6 @@ cd nest && npm ci && npm test && npm run build   # خروجی استاتیک د�
 
 ## بعداً
 
-- دربان کامل (**P8-4**)
 - پیش‌نمایش پیمایش و صف (**P8-5**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 

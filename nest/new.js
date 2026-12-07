@@ -4,6 +4,20 @@ const hintEl = document.getElementById("image-hint");
 const submitBtn = document.getElementById("intake-submit");
 const imageInput = document.getElementById("image");
 
+const ERROR_FA = {
+  unauthorized: "وارد نشده‌ای؛ اول رمز آشیانه را بزن.",
+  title_required: "عنوان لازم است.",
+  title_too_long: "عنوان خیلی بلند است.",
+  image_required: "تصویر لازم است.",
+  image_type: "این نوع فایل قبول نیست (JPEG، PNG، WebP، GIF، HEIC).",
+  image_too_large:
+    "حجم تصویر زیاد است (روی Hobby حدود ۴٫۵ مگ؛ هدف معماری ۲۰ مگ).",
+  image_corrupt: "تصویر خوانده نشد یا خراب است.",
+  image_duplicate: "این تصویر قبلاً فرستاده شده.",
+  persist_failed: "ذخیره نشد؛ دوباره تلاش کن.",
+  bad_multipart: "فرم درست نرسید؛ دوباره بفرست.",
+};
+
 function showStatus(message, { ok = false } = {}) {
   if (!statusEl) return;
   statusEl.hidden = false;
@@ -29,7 +43,7 @@ form?.addEventListener("submit", async (event) => {
   const title = new FormData(form).get("title");
   const file = imageInput?.files?.[0];
   if (!title || !String(title).trim()) {
-    showStatus("عنوان لازم است.");
+    showStatus(ERROR_FA.title_required);
     return;
   }
   if (!file) {
@@ -46,18 +60,15 @@ form?.addEventListener("submit", async (event) => {
     const res = await fetch("/api/intake", { method: "POST", body });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      const map = {
-        unauthorized: "وارد نشده‌ای؛ اول رمز آشیانه را بزن.",
-        title_required: "عنوان لازم است.",
-        title_too_long: "عنوان خیلی بلند است.",
-        image_required: "تصویر لازم است (فقط فایل تصویر).",
-        image_too_large: "حجم تصویر زیاد است (حداکثر حدود ۴ مگ).",
-        persist_failed: "ذخیره نشد؛ دوباره تلاش کن.",
-      };
-      showStatus(map[data.error] || "ارسال نشد.");
+      showStatus(ERROR_FA[data.error] || "ارسال نشد.");
       return;
     }
-    showStatus(`رسید · ${data.stub?.slug || data.stub?.id || ""}`, { ok: true });
+    const size = data.stub?.surface
+      ? ` · ${data.stub.surface.width}×${data.stub.surface.height}`
+      : "";
+    showStatus(`رسید · ${data.stub?.slug || data.stub?.id || ""}${size}`, {
+      ok: true,
+    });
     form.reset();
     hintEl.textContent = "";
   } catch {
