@@ -126,6 +126,33 @@ export {
   runWeeklySheetCli,
   type WeeklySheetCliOptions,
 } from "./weekly-sheet-cli";
+export {
+  KAWE_REACTION_AUTHOR_DEFAULT,
+  KAWE_REACTION_SCORE_MAX,
+  KAWE_REACTION_SCORE_MIN,
+  KAWE_REACTION_VERSION,
+  appendKaweReaction,
+  applyKaweReactionToSheet,
+  createKaweReactionId,
+  formatKaweReactionBlock,
+  listKaweReactionBlocks,
+  normalizeKaweReaction,
+  parseKaweReaction,
+  readKaweReactions,
+  searchKaweReactions,
+  writeKaweReactions,
+  type KaweReaction,
+  type KaweReactionInput,
+  type SearchKaweReactionsQuery,
+} from "./kawe-reaction";
+export {
+  KAWE_REACTION_USAGE,
+  formatKaweReactionSummary,
+  parseKaweReactionArgs,
+  runKaweReactionCli,
+  type KaweReactionCliOptions,
+  type KaweReactionCliResult,
+} from "./kawe-reaction-cli";
 export { hydrateLifeState } from "./hydrate";
 export {
   applyDeathKeeper,

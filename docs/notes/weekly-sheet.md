@@ -42,7 +42,9 @@ npm run weekly-sheet -- \
 
 ## قالب
 
-نسخه: **`p9-3`** · RTL · جداول خلاصه + روزبه‌روز + جمله‌های دفترچه + جای یادداشت کاوه (امتیاز در P9-4).
+نسخه: **`p9-3`** · RTL · جداول خلاصه + روزبه‌روز + جمله‌های دفترچه + جای یادداشت کاوه.
+
+امتیاز و برچسب واکنش کاوه: [`kawe-reaction.md`](kawe-reaction.md) (`npm run kawe-react`, P9-4).
 
 کد: `src/nest/weekly-sheet.ts` · CLI: `src/nest/weekly-sheet-cli.ts`.
 

@@ -1,41 +1,43 @@
-# Next task: P9-4 — Kawe score and reaction labels
+# Next task: P10-1 — Seven-day automatic trial on crimson-reef
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for the **first open task of phase 10** (P10-1 seven-day trial) — or the next unticked item if phase 9 still has gaps. Phase 9 ends after P9-4.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P10-2** (Kawe review of outputs). Phase 9 is complete.
 
-**Phase:** 9, Monitoring  ·  **Depends on:** P9-3 (weekly contact sheet)  ·  **Size:** medium
+**Phase:** 10, Formal birth  ·  **Depends on:** P9-4 (phase 9 done)  ·  **Size:** large
 
 ## Why
 
-The weekly sheet asks Kawe for a short reaction. Those scores/notes must be stored as searchable labels so later tuning (and the observer) can find what Kawe liked or rejected — without a paid CRM.
+Before real day 1, Ray must survive seven consecutive automated days on `crimson-reef` (mock or live stack as available) with archives, frames/gates, and failures fixed — proof the life loop holds.
 
 ## Context
 
 ```
-docs/architecture/07-quality.md        # aesthetic review + Kawe reaction
-docs/notes/weekly-sheet.md
-docs/notes/kawe-notes.md
-docs/fixtures/weekly-sheet/sheet.md
-src/nest/weekly-sheet.ts
+docs/DEVELOPMENT.md                    # P10-1 acceptance
+docs/notes/life-yml.md
+docs/notes/run-day.md
+docs/notes/quality-gates.md
+docs/notes/sim-30d.md
+.github/workflows/life.yml
+src/nest/day.ts
+src/nest/sim.ts
 ```
 
-Acceptance from DEVELOPMENT: stored and searchable.
+Acceptance from DEVELOPMENT: 7 of 7 days succeed or errors fixed.
 
 ## Steps
 
-1. Define a small schema for Kawe reactions on a weekly sheet (score + optional note + labels/tags); Persian-friendly, no secrets.
-2. Implement write + read path (file under `life/sheets/` or beside the sheet; CLI or extend `kawe-note`) so a reaction is append-only and searchable (grep/test).
-3. Document the format; add a fixture reaction next to the sample weekly sheet.
-4. Tick **P9-4**, phase 9 → ۴/۴ (complete); rewrite NEXT for **P10-1**.
+1. Define a seven-day trial harness (script and/or workflow_dispatch) that runs days 1…7 on `crimson-reef`, writing archives under a clear trial path (temp or `life` trial prefix — document which).
+2. Ensure quality gates / notify / journal paths that already exist are exercised or stubbed safely without secrets in CI.
+3. Add a test or CI job that proves seven consecutive successful mock days (or documents live requirements for Kawe).
+4. Tick **P10-1**, phase 10 → ۱/۴; rewrite NEXT for **P10-2**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: store one sample Kawe reaction linked to the weekly sheet fixture; searchable in tests
+# Plus: seven consecutive successful trial days (mock path in CI)
 ```
 
 ## Out of scope
 
-- Seven-day formal birth trial (P10-1+).
-- Paid analytics products.
+- Kawe aesthetic sign-off (P10-2), wiping trial life branch (P10-3), calendar checkpoint (P10-4).
