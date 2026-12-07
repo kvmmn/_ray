@@ -29,6 +29,6 @@
 - **P6-7:** خبر روزانه به کاوه — [`notify.md`](notify.md)
 - **P6-8:** زنده نگه‌داشتن زمان‌بند — [`scheduler-keepalive.md`](scheduler-keepalive.md)
 - **P6-9:** ممیزی اسرار — [`secrets-audit.md`](secrets-audit.md)
-- **فاز ۷:** ناظر و دفترچه (P7-1…)
+- **فاز ۷:** ناظر و دفترچه — [`observer.md`](observer.md) (P7-1…)
 
 </div>
