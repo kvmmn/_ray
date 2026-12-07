@@ -1,3 +1,4 @@
+import type { Callbacks } from "@langchain/core/callbacks/manager";
 import { END, START, StateGraph } from "@langchain/langgraph";
 import type { JsonlArchivist } from "../archive/archivist";
 import { lifeThreadConfig } from "./checkpointer";
@@ -8,6 +9,7 @@ import {
   type LifeGraphState,
 } from "./graph";
 import { hydrateLifeState } from "./hydrate";
+import { createDayTraceCallbacks } from "./langfuse";
 import {
   createDeathKeeperNode,
   createInteractionNode,
@@ -83,6 +85,13 @@ export type RunHeartbeatOptions = CreateLifeGraphOptions & {
   archivist?: JsonlArchivist;
   /** Collect quiet-day notes from this beat (also used internally). */
   quietSink?: QuietDayNote[];
+  /** Extra LangChain callbacks (tests / callers). */
+  callbacks?: Callbacks;
+  /**
+   * Langfuse tracing for this beat (P9-1).
+   * `false` disables; `true`/omit follows env; object sets session/tags.
+   */
+  langfuse?: boolean | { sessionId?: string; tags?: string[] };
 };
 
 /** One deterministic mock heartbeat advancing genome + body. */
@@ -93,8 +102,35 @@ export async function runHeartbeat(
   const before = cloneLifeState(seed);
   const quietSink: QuietDayNote[] = options.quietSink ?? [];
   const graph = createHeartbeatGraph({ ...options, quietSink });
-  const result: LifeGraphState = options.threadId
-    ? await graph.invoke(seed, lifeThreadConfig(options.threadId))
+
+  const langfuseOpt =
+    options.langfuse === false
+      ? { enabled: false as const }
+      : options.langfuse === true
+        ? { enabled: true as const }
+        : options.langfuse === undefined
+          ? {}
+          : { enabled: true as const, ...options.langfuse };
+
+  const { callbacks } = await createDayTraceCallbacks({
+    ...langfuseOpt,
+    sessionId:
+      (typeof options.langfuse === "object" && options.langfuse.sessionId) ||
+      options.threadId ||
+      "ray-beat",
+    callbacks: options.callbacks,
+  });
+
+  const config =
+    options.threadId || callbacks.length > 0
+      ? {
+          ...(options.threadId ? lifeThreadConfig(options.threadId) : {}),
+          ...(callbacks.length > 0 ? { callbacks } : {}),
+        }
+      : undefined;
+
+  const result: LifeGraphState = config
+    ? await graph.invoke(seed, config)
     : await graph.invoke(seed);
   const after = hydrateLifeState(result);
   options.archivist?.recordHeartbeat(before, after);

@@ -11,7 +11,7 @@
 1. **هرگز commit نکن** — نه `.env`، نه مقدار در کد، نه در PR، نه در چت.
 2. **هر مصرف‌کننده یک انبار پایدار دارد** — Agentها → Cursor Secrets؛ Actions → GitHub Secrets؛ Nest وب → Vercel Env؛ خود Space → تنظیمات HF Space در صورت نیاز.
 3. **همان نام در همه‌جا** مگر سرویس قرارداد دیگری بخواهد (مثلاً `HUGGING_FACE_HUB_TOKEN` فقط به‌عنوان alias خوانده می‌شود؛ canonical = `HF_TOKEN`).
-4. Nest روی Vercel (**P8-1…P8-7**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). `NEST_PASSWORD` + `BLOB_READ_WRITE_TOKEN` + `CRON_SECRET` / `GITHUB_TOKEN` برای نگهبان.
+4. Nest روی Vercel (**P8**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). `NEST_PASSWORD` + `BLOB_READ_WRITE_TOKEN` + `CRON_SECRET` / `GITHUB_TOKEN` برای نگهبان. Langfuse برای گراف زندگی است نه Nest وب (مگر بعداً UI ردگیری بخواهد).
 
 ## جدول اصلی
 
@@ -24,7 +24,7 @@
 | `HF_TOKEN` | **Vercel** Env (پروژه‌ی Nest، وقتی P8-1 ساخته شد) | فقط اگر Nest خودش Space/Hub را صدا بزند | نه هنوز | Nest سبک است؛ تماس سنگین CellGemma در Actions است — فقط اگر API نگهبان نیاز داشت |
 | `CELLGEMMA_SPACE` | **Vercel** Env | همان شرط | نه هنوز | — |
 | `GEMINI_API_KEY` | GitHub Secrets (+ در صورت نیاز Vercel) | ناظر دفترچه (P7) | بعداً | لایه‌ی رایگان Gemini |
-| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` / `LANGFUSE_HOST` | GitHub Secrets (+ Vercel اگر UI ردگیری ببیند) | مانیتورینگ (P9) | بعداً | Hobby Cloud |
+| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` / `LANGFUSE_HOST` | GitHub Secrets (+ محلی برای `npm run day`) | مانیتورینگ (P9-1…) | **نام‌ها ثابت**؛ مقدار را کاوه می‌گذارد | Hobby Cloud؛ SDK همچنین `LANGFUSE_BASE_URL` را می‌خواند — از Host کپی می‌شود. [`langfuse.md`](langfuse.md) |
 | `KAGGLE_USERNAME` / `KAGGLE_KEY` | GitHub Secrets (+ Cursor اگر Agent تست کند) | جایگزین CellGemma (P4-5) | بعداً | فقط اگر ZeroGPU کافی نبود |
 | (Space runtime) | **Hugging Face Space Secrets** | خود `spaces/cellgemma-ray` روی ZeroGPU | فقط در صورت نیاز | مدل `google/cellgemma-e4b` عمومی است؛ معمولاً Secret روی Space لازم نیست. توکن تماس‌گیرنده جداست |
 
@@ -56,9 +56,9 @@ Settings → Secrets and variables → Actions. نام‌های پیشنهادی
 | `HF_TOKEN` | تماس Space / Hub |
 | `CELLGEMMA_SPACE` | آدرس Space |
 | `GEMINI_API_KEY` | ناظر |
-| `LANGFUSE_PUBLIC_KEY` | مانیتورینگ |
+| `LANGFUSE_PUBLIC_KEY` | مانیتورینگ (P9-1؛ برای ردگیری روز در Actions) |
 | `LANGFUSE_SECRET_KEY` | مانیتورینگ |
-| `LANGFUSE_HOST` | معمولاً `https://cloud.langfuse.com` |
+| `LANGFUSE_HOST` | معمولاً `https://cloud.langfuse.com` (اختیاری؛ پیش‌فرض همین) |
 | `KAGGLE_USERNAME` / `KAGGLE_KEY` | فقط اگر مسیر Kaggle روشن شد |
 
 CI فعلی (`.github/workflows/ci.yml`) **هیچ سری نیاز ندارد** — فقط build/test/golden.

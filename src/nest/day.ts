@@ -1,3 +1,4 @@
+import type { Callbacks } from "@langchain/core/callbacks/manager";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { JsonlArchivist } from "../archive/archivist";
@@ -5,6 +6,11 @@ import type { QuietDayReason } from "../engines/gpu-budget";
 import { openLifeCheckpointer } from "./checkpointer";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import { runHeartbeat } from "./heartbeat";
+import {
+  createDayTraceCallbacks,
+  flushLangfuse,
+  isLangfuseConfigured,
+} from "./langfuse";
 import { forceQuietFromEnv } from "./nodes";
 import { createLifeState, serializeLifeState } from "./state";
 import type { LifeState } from "./types";
@@ -29,6 +35,13 @@ export type RunDayOptions = {
   stateOutPath?: string;
   /** Force quiet-day Contacts (also reads RAY_FORCE_QUIET). */
   forceQuiet?: boolean | QuietDayReason;
+  /** Extra LangChain callbacks (tests). */
+  callbacks?: Callbacks;
+  /**
+   * Langfuse day trace (P9-1). Default: on when LANGFUSE_* secrets exist.
+   * Pass `false` to force off; `true` to require env (still no-ops if missing).
+   */
+  langfuse?: boolean | { sessionId?: string; tags?: string[] };
 };
 
 export type RunDayResult = {
@@ -41,6 +54,8 @@ export type RunDayResult = {
   eventsPath: string;
   lineagePath: string;
   state: LifeState;
+  /** Whether Langfuse callbacks were attached for this day. */
+  langfuseEnabled: boolean;
 };
 
 /**
@@ -74,14 +89,45 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
 
   const forceQuiet = options.forceQuiet ?? forceQuietFromEnv() ?? undefined;
 
-  for (let i = 0; i < beats; i += 1) {
-    state = await runHeartbeat(state, {
-      archivist,
-      entryStore,
-      checkpointer,
-      threadId: checkpointer ? threadId : undefined,
-      interaction: forceQuiet ? { forceQuiet } : undefined,
-    });
+  const sessionId =
+    (typeof options.langfuse === "object" && options.langfuse.sessionId) ||
+    options.threadId ||
+    "ray-day";
+
+  const langfuseWanted =
+    options.langfuse === false
+      ? false
+      : options.langfuse === true
+        ? true
+        : options.langfuse === undefined
+          ? isLangfuseConfigured()
+          : true;
+
+  const dayTrace = await createDayTraceCallbacks({
+    enabled: langfuseWanted,
+    sessionId,
+    tags:
+      typeof options.langfuse === "object" ? options.langfuse.tags : undefined,
+    callbacks: options.callbacks,
+  });
+
+  try {
+    for (let i = 0; i < beats; i += 1) {
+      state = await runHeartbeat(state, {
+        archivist,
+        entryStore,
+        checkpointer,
+        threadId: checkpointer ? threadId : undefined,
+        interaction: forceQuiet ? { forceQuiet } : undefined,
+        // Day owns the Langfuse handler; beats only forward the shared list.
+        langfuse: false,
+        callbacks: dayTrace.callbacks,
+      });
+    }
+  } finally {
+    if (dayTrace.enabled) {
+      await flushLangfuse();
+    }
   }
 
   if (options.stateOutPath?.trim()) {
@@ -100,6 +146,7 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
     eventsPath: archivist.eventsPath,
     lineagePath: archivist.lineagePath,
     state,
+    langfuseEnabled: dayTrace.enabled,
   };
 }
 
@@ -114,7 +161,8 @@ export type DayCliOptions = {
 export const DAY_USAGE = [
   "Usage: npm run day -- [options]",
   "",
-  "Runs one local mock day (heartbeats + JSONL archive). No GPU/network.",
+  "Runs one local mock day (heartbeats + JSONL archive). No GPU.",
+  "Langfuse tracing turns on when LANGFUSE_PUBLIC_KEY + LANGFUSE_SECRET_KEY are set.",
   "",
   "Options:",
   "  --beats <n>           Heartbeats in the day (default: 6)",
@@ -175,6 +223,7 @@ export function formatDaySummary(result: RunDayResult): string {
   return (
     `day ok beats=${result.beats} deaths=${result.deaths} ` +
     `events=${result.events} medium=${result.mediumId ?? "-"} ` +
-    `turnDay=${result.day ?? "-"} archive=${result.archiveDir}`
+    `turnDay=${result.day ?? "-"} archive=${result.archiveDir}` +
+    ` langfuse=${result.langfuseEnabled ? "on" : "off"}`
   );
 }
