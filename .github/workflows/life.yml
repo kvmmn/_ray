@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: ray-life
@@ -94,6 +95,18 @@ jobs:
             --video-seconds 4 \
             --unpublish-on-fail \
             --allow-fail
+
+      - name: Notify Kawe (GitHub issue comment)
+        working-directory: code
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          npm run notify-day -- \
+            --life-dir "$GITHUB_WORKSPACE/life" \
+            --date "$DATE" \
+            --repo "$GITHUB_REPOSITORY"
 
       - name: Commit and push life memory
         working-directory: life

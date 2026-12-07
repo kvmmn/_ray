@@ -48,6 +48,27 @@ export {
   type QualityGatesCliOptions,
 } from "./quality-gates-cli";
 export {
+  DAILY_NOTIFY_ISSUE_LABEL,
+  DAILY_NOTIFY_ISSUE_TITLE,
+  ensureDailyNotifyIssue,
+  formatNotifyComment,
+  inspectLifeArtifacts,
+  lifeMediaLinks,
+  postIssueComment,
+  readGatesOk,
+  type GithubFetch,
+  type GithubIssue,
+  type NotifyLinks,
+  type NotifyPayload,
+} from "./notify";
+export {
+  NOTIFY_USAGE,
+  formatNotifySummary,
+  parseNotifyArgs,
+  runNotifyCli,
+  type NotifyCliOptions,
+} from "./notify-cli";
+export {
   DEFAULT_SIM_BEATS_PER_DAY,
   DEFAULT_SIM_DAYS,
   runSimulation,
