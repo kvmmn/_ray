@@ -7,6 +7,8 @@ import {
 } from "@langchain/langgraph";
 import type { Genome } from "../genome/types";
 import type { Body } from "../self/types";
+import type { GpuBudget, QuietDayReason } from "../engines/gpu-budget";
+import type { InteractionEngine } from "../engines/types";
 import type { EntryCheckpointStore } from "./entry-checkpoints";
 import { hydrateLifeState } from "./hydrate";
 import { lifeThreadConfig } from "./checkpointer";
@@ -60,6 +62,20 @@ export type CreateLifeGraphOptions = {
    * Heartbeat graphs create a memory store when omitted.
    */
   entryStore?: EntryCheckpointStore;
+  /** Budgeted Contact / quiet-day wiring (P6-6). */
+  interaction?: {
+    engine?: InteractionEngine;
+    budget?: GpuBudget;
+    retries?: number;
+    forceQuiet?: boolean | QuietDayReason;
+  };
+  /** Filled by heartbeat when Contact falls back to quiet day. */
+  quietSink?: Array<{
+    reason: QuietDayReason;
+    mediumId: string | null;
+    detail?: string;
+    attempts?: number;
+  }>;
 };
 
 /** Empty nest graph from P5-1 (identity only). Prefer `createHeartbeatGraph` for life. */

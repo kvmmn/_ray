@@ -1,4 +1,5 @@
 import type { DeathCause } from "../nest/death-keeper";
+import type { QuietDayReason } from "../engines/gpu-budget";
 
 /** Append-only life events (no secrets, no GPU payloads). */
 export type ArchiveEventKind =
@@ -7,7 +8,8 @@ export type ArchiveEventKind =
   | "turn_leave"
   | "contact"
   | "gene_shift"
-  | "death";
+  | "death"
+  | "quiet_day";
 
 export type ArchiveEventBase = {
   id: string;
@@ -60,13 +62,24 @@ export type DeathArchiveEvent = ArchiveEventBase & {
   rollback: "entry_checkpoint" | "soft_revive" | "unknown";
 };
 
+/** Inner Contact skipped — outer strand / self still ran (P6-6). */
+export type QuietDayArchiveEvent = ArchiveEventBase & {
+  kind: "quiet_day";
+  reason: QuietDayReason;
+  mediumId: string | null;
+  /** Sanitized detail for the observer (no secrets). */
+  detail?: string;
+  attempts?: number;
+};
+
 export type ArchiveEvent =
   | HeartbeatArchiveEvent
   | TurnEnterArchiveEvent
   | TurnLeaveArchiveEvent
   | ContactArchiveEvent
   | GeneShiftArchiveEvent
-  | DeathArchiveEvent;
+  | DeathArchiveEvent
+  | QuietDayArchiveEvent;
 
 /** Compact lineage rollup beside the JSONL log. */
 export type LineageIndex = {

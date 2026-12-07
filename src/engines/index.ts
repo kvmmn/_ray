@@ -39,6 +39,7 @@ export {
 export {
   classifyQuietReason,
   respondWithBudget,
+  shouldRetryContact,
   type BudgetedContactOk,
   type BudgetedContactQuiet,
   type BudgetedContactResult,

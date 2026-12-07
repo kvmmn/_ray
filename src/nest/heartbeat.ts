@@ -10,8 +10,8 @@ import {
 import { hydrateLifeState } from "./hydrate";
 import {
   createDeathKeeperNode,
+  createInteractionNode,
   createOrchestratorNode,
-  interactionNode,
   selfNode,
   surveyorNode,
   translatorNode,
@@ -21,7 +21,7 @@ import { cloneLifeState, createLifeState } from "./state";
 import type { LifeState } from "./types";
 
 /**
- * Full mock heartbeat (P5-3…P5-5):
+ * Full mock heartbeat (P5-3…P5-5 / P6-6):
  * START → orchestrator → turn_guide → surveyor → translator → interaction → self → death_keeper → END
  */
 export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
@@ -29,13 +29,29 @@ export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
     options.entryStore ?? new MemoryEntryCheckpointStore();
   const orchestrator = createOrchestratorNode(entryStore);
   const deathKeeper = createDeathKeeperNode(entryStore);
+  const quietSink = options.quietSink ?? [];
+
+  const interaction = createInteractionNode({
+    engine: options.interaction?.engine,
+    budget: options.interaction?.budget,
+    retries: options.interaction?.retries,
+    forceQuiet: options.interaction?.forceQuiet,
+    onQuiet: (quiet, mediumId) => {
+      quietSink.push({
+        reason: quiet.quiet,
+        mediumId,
+        detail: quiet.detail,
+        attempts: quiet.attempts,
+      });
+    },
+  });
 
   const builder = new StateGraph(LifeStateAnnotation)
     .addNode("orchestrator", orchestrator)
     .addNode("turn_guide", turnGuideNode)
     .addNode("surveyor", surveyorNode)
     .addNode("translator", translatorNode)
-    .addNode("interaction", interactionNode)
+    .addNode("interaction", interaction)
     .addNode("self", selfNode)
     .addNode("death_keeper", deathKeeper)
     .addEdge(START, "orchestrator")
@@ -54,10 +70,19 @@ export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
 
 export type HeartbeatGraph = ReturnType<typeof createHeartbeatGraph>;
 
+export type QuietDayNote = {
+  reason: import("../engines/gpu-budget").QuietDayReason;
+  mediumId: string | null;
+  detail?: string;
+  attempts?: number;
+};
+
 export type RunHeartbeatOptions = CreateLifeGraphOptions & {
   threadId?: string;
   /** When set, append JSONL facts for this beat (P5-6). */
   archivist?: JsonlArchivist;
+  /** Collect quiet-day notes from this beat (also used internally). */
+  quietSink?: QuietDayNote[];
 };
 
 /** One deterministic mock heartbeat advancing genome + body. */
@@ -66,11 +91,15 @@ export async function runHeartbeat(
   options: RunHeartbeatOptions = {},
 ): Promise<LifeState> {
   const before = cloneLifeState(seed);
-  const graph = createHeartbeatGraph(options);
+  const quietSink: QuietDayNote[] = options.quietSink ?? [];
+  const graph = createHeartbeatGraph({ ...options, quietSink });
   const result: LifeGraphState = options.threadId
     ? await graph.invoke(seed, lifeThreadConfig(options.threadId))
     : await graph.invoke(seed);
   const after = hydrateLifeState(result);
   options.archivist?.recordHeartbeat(before, after);
+  for (const note of quietSink) {
+    options.archivist?.recordQuietDay(note);
+  }
   return after;
 }

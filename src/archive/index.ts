@@ -16,6 +16,7 @@ export type {
   GeneShiftArchiveEvent,
   HeartbeatArchiveEvent,
   LineageIndex,
+  QuietDayArchiveEvent,
   TurnEnterArchiveEvent,
   TurnLeaveArchiveEvent,
 } from "./types";
