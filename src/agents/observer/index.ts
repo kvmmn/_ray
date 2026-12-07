@@ -59,3 +59,21 @@ export {
   runFactcheckCli,
   type FactcheckCliOptions,
 } from "./factcheck-cli";
+export {
+  KAWE_NOTES_HEADING,
+  KAWE_NOTE_AUTHOR_DEFAULT,
+  applyKaweNote,
+  extractKaweNotesSection,
+  formatKaweNoteBlock,
+  isKaweNotesPlaceholder,
+  listKaweNotes,
+  type ApplyKaweNoteMode,
+  type KaweNote,
+} from "./kawe-notes";
+export {
+  KAWE_NOTES_USAGE,
+  formatKaweNotesSummary,
+  parseKaweNotesArgs,
+  runKaweNotesCli,
+  type KaweNotesCliOptions,
+} from "./kawe-notes-cli";

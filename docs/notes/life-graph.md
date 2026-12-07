@@ -29,6 +29,6 @@
 - **P6-7:** خبر روزانه به کاوه — [`notify.md`](notify.md)
 - **P6-8:** زنده نگه‌داشتن زمان‌بند — [`scheduler-keepalive.md`](scheduler-keepalive.md)
 - **P6-9:** ممیزی اسرار — [`secrets-audit.md`](secrets-audit.md)
-- **فاز ۷:** ناظر — [`observer.md`](observer.md)؛ واقعیت — [`journal-factcheck.md`](journal-factcheck.md)؛ قالب — [`journal-template.md`](journal-template.md)
+- **فاز ۷:** ناظر — [`observer.md`](observer.md)؛ واقعیت — [`journal-factcheck.md`](journal-factcheck.md)؛ قالب — [`journal-template.md`](journal-template.md)؛ کاوه — [`kawe-notes.md`](kawe-notes.md)
 
 </div>

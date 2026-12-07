@@ -1,40 +1,41 @@
-# Next task: P7-4 — Kawe’s notes in the same journal
+# Next task: P7-5 — automatic journal when the model is missing
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P7-5** (auto journal when the model is missing) — next task of phase 7.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-1** (Vercel nest project) — first task of phase 8.
 
-**Phase:** 7, Observer & journal  ·  **Depends on:** P7-3 (template) — done  ·  **Size:** small–medium
+**Phase:** 7, Observer & journal  ·  **Depends on:** P7-4 (Kawe notes) — done  ·  **Size:** small–medium
 
 ## Why
 
-Kawe is also an Observer. His notes belong in the same daily page under `## یادداشت کاوه`, clearly tagged — not a separate diary. Support writing from repo (and later from the nest web UI).
+If Gemini/Gemma is down or `GEMINI_API_KEY` is unset, the day must still get a readable journal page from archive facts alone — then the model can enrich it later.
 
 ## Context
 
 ```
-docs/architecture/03-observer-journal.md
-docs/notes/journal-template.md
-src/agents/observer/page.ts
-src/agents/observer/template.ts   KAWE_NOTES_PLACEHOLDER
-life/journal/YYYY-MM-DD.md
+docs/architecture/05-daily-life.md   observer fallback
+docs/notes/observer.md
+docs/notes/kawe-notes.md
+src/agents/observer/mock.ts
+src/agents/observer/cli.ts
 ```
 
-Acceptance from DEVELOPMENT: from web and from repo (repo path first is enough if nest UI is not built yet — document the web path as follow-up to P8).
+Acceptance from DEVELOPMENT: test without a model.
 
 ## Steps
 
-1. Add a small helper / CLI to append or replace the Kawe notes section with a tagged block (e.g. author + timestamp).
-2. Keep fact-check unaffected (notes must not rewrite the facts block).
-3. Persian note `docs/notes/kawe-notes.md`; tick **P7-4**, phase 7 → ۴/۵; rewrite NEXT for **P7-5**.
+1. Define an auto/fallback Observer path that builds the narrative only from `DayBrief` (extend mock or add `createAutoObserverModel`) and is selected when live model is unavailable.
+2. Wire CLI default: no key → auto (or explicit `--auto`); keep `--mock` for tests.
+3. Unit-test: page generated with no API key; factcheck still passes.
+4. Persian note update; tick **P7-5**, phase 7 → ۵/۵ (done); rewrite NEXT for **P8-1**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: a journal page with a Kawe-tagged note section filled from the repo tooling
+# Plus: observe-day without GEMINI_API_KEY yields a valid page
 ```
 
 ## Out of scope
 
-- Full nest authenticated UI (**P8**).
-- Model-less auto journal (**P7-5**).
+- Nest on Vercel (**P8-1**).
+- Live Gemini quota policy beyond documenting fallback.

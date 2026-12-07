@@ -49,8 +49,12 @@ GEMINI_API_KEY=… npm run observe-day -- \
 
 قفل P7-3: [`journal-template.md`](journal-template.md) (`p7-3` + صفحه‌ی `.tech.md`).
 
+## یادداشت کاوه
+
+[`kawe-notes.md`](kawe-notes.md) · `npm run kawe-note`.
+
 ## خارج از این تسک
 
-یادداشت کاوه (P7-4)، دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
+دفترچه‌ی جایگزین بدون مدل (P7-5)، اتصال به `life.yml`.
 
 </div>
