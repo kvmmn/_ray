@@ -47,8 +47,8 @@
 
 commit روزانه‌ی شاخه‌ی `life` همان نبض فعالیت برای GitHub است. چک‌لیست و بازیابی کرون خاموش‌شده: [`scheduler-keepalive.md`](scheduler-keepalive.md).
 
-## خارج از این تسک
+## اسرار
 
-ممیزی اسرار (P6-9).
+ممیزی P6-9: [`secrets-audit.md`](secrets-audit.md) · چیدمان: [`secrets-layout.md`](secrets-layout.md).
 
 </div>

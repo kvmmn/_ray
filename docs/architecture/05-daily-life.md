@@ -66,7 +66,7 @@ flowchart TD
 | مصرف‌کننده | انبار |
 | --- | --- |
 | Cloud Agentها (توسعه، تماس Space) | **Cursor Secrets** روی محیط Agent |
-| زندگی روزانه / Actions | **GitHub Secrets** |
+| زندگی روزانه / Actions | **GitHub Secrets** (ممیزی: [`docs/notes/secrets-audit.md`](../notes/secrets-audit.md)) |
 | آشیانه‌ی وب (Nest) | **Vercel Environment Variables** |
 | خود Space صفر‌جی‌پی‌یو | در صورت نیاز **HF Space Secrets** (مدل عمومی معمولاً لازم ندارد) |
 
