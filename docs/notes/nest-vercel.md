@@ -89,9 +89,19 @@ Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل
 cd nest && npm ci && npm test && npm run build   # خروجی استاتیک در nest/dist
 ```
 
+## Playwright موبایل (P8-8)
+
+```bash
+cd nest && npm ci && npx playwright install chromium && npm run test:e2e
+# یا از ریشه: npm run test:nest:e2e
+```
+
+- کانفیگ: `nest/playwright.config.mjs` — viewport آیفون ۱۲ / پیکسل ۵ روی Chromium
+- مسیر: گالری → عنوان → پیش‌نمایش → تأیید → صف؛ APIها با `page.route` ماک می‌شوند (بدون رمز/Blob در CI)
+- زمان‌ها با اهداف `docs/architecture/06-world-intake.md` مقایسه می‌شوند؛ خروجی JSON در `nest/e2e-results.json` (artifact در CI)
+
 ## بعداً
 
-- تست Playwright موبایل (**P8-8**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 
 </div>
