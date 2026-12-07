@@ -11,6 +11,9 @@ engine/bin
 .env
 .env.*
 nest/dist/
+nest/e2e-results.json
+nest/test-results/
+nest/playwright-report/
 
 # OS / editor
 .DS_Store

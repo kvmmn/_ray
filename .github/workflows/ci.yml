@@ -24,6 +24,19 @@ jobs:
       - run: npm run test:nest
       - run: npm run build
       - run: npm --prefix nest run build
+      # P8-8: mobile intake Playwright smoke (Chromium only)
+      - name: Install Playwright Chromium
+        working-directory: nest
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:nest:e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nest-e2e-results
+          path: |
+            nest/e2e-results.json
+            nest/test-results/
+          if-no-files-found: ignore
 
   golden-render:
     name: World engine (golden render)

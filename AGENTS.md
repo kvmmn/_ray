@@ -40,12 +40,14 @@ Ray is a digital creature born from code. Every day it wakes up by itself, lives
 npm install
 npm run build                 # type check + build
 npm test                      # unit tests (Vitest)
+npm run test:nest             # nest node:test suite
+npm run test:nest:e2e         # Playwright mobile intake (npx --prefix nest playwright install chromium)
 pip install -r requirements.txt
 make -C engine
 python3 tools/check_golden.py # golden render test
 ```
 
-CI (`.github/workflows/ci.yml`) runs the build, unit tests and the golden render test on every pull request.
+CI (`.github/workflows/ci.yml`) runs the build, unit tests, nest tests (including Playwright mobile e2e), and the golden render test on every pull request.
 
 ## Layout
 
