@@ -1,32 +1,29 @@
-# Next task: P8-5 — navigation preview + confirm; queue order
+# Next task: P8-6 — journal and video pages on the nest
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-6** (journal + video pages) — next task of phase 8.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P8-7** (daily nest guardian: notify if a day was missed) — next task of phase 8.
 
-**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-4 (doorman) — done  ·  **Size:** medium
+**Phase:** 8, Nest web & world intake  ·  **Depends on:** P8-5 (preview + queue) — done  ·  **Size:** medium
 
 ## Why
 
-After the doorman admits a world image, Kawe should see a dry-run navigation preview (signals / suggested force rules), confirm, and place it in the intake queue with reorderable order — the phone→queue path in `docs/architecture/06-world-intake.md`.
+Kawe should read the daily journal and watch the day’s video on the phone-sized nest, behind the same password gate — closing the “home” loop in `docs/architecture/06-world-intake.md` / nest notes.
 
 ## Context
 
 ```
-docs/architecture/06-world-intake.md
-nest/api/intake.js
-nest/lib/doorman.js
-nest/lib/intake-store.js
 docs/notes/nest-vercel.md
-src/   # signal navigator / medium rules may inform the dry-run
+nest/                 # gated shell; /home /new /api/*
+life/                 # journal + frames/videos on the life branch (see P6/P7)
+docs/architecture/    # observer journal template
 ```
 
-Acceptance from DEVELOPMENT: a world from the phone reaches the queue.
+Acceptance from DEVELOPMENT: readable on a phone.
 
 ## Steps
 
-1. After successful doorman intake, show a preview step on `/new` (or `/new/preview`): dry-run navigation summary + confirm.
-2. On confirm, append to a durable queue (Blob or equivalent) with an order index; allow simple reorder (up/down or drag) for queued items.
-3. Keep glossary names; document any new Env in `secrets-layout.md` / `nest-vercel.md`.
-4. Tick **P8-5**, phase 8 → ۵/۸; rewrite NEXT for **P8-6**.
+1. Add nest pages (or `/home` sections) for journal and daily video, mobile-first, behind the gate.
+2. Wire content from the `life` branch artifacts (fetch/raw URL, Blob mirror, or documented sync) — keep secrets out of git; document any new Env.
+3. Tick **P8-6**, phase 8 → ۶/۸; rewrite NEXT for **P8-7**.
 
 ## Acceptance
 
@@ -35,11 +32,10 @@ npm test
 npm run test:nest
 npm run build
 npm --prefix nest run build
-# Plus: upload → preview → confirm → item appears in queue (manual or smoke)
+# Plus: journal + video readable on a phone-sized viewport
 ```
 
 ## Out of scope
 
-- Journal / video gallery pages — **P8-6**.
 - Nest guardian cron — **P8-7**.
 - Full Playwright mobile timing suite — **P8-8**.

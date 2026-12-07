@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# آشیانه روی Vercel (P8-1 … P8-4)
+# آشیانه روی Vercel (P8-1 … P8-5)
 
 ## پروژه
 
@@ -52,6 +52,12 @@
 
 Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل به `ray-nest`.
 
+## پیش‌نمایش و صف (P8-5)
+
+- بعد از دربان، stub با وضعیت `awaiting-confirm` و دور خشک سیگنال/قواعد (`lib/preview.js`) ذخیره می‌شود.
+- UI در `/new`: پیش‌نمایش + تأیید/رد؛ `POST /api/queue` با `action=confirm|discard|reorder`؛ `GET /api/queue` فهرست صف.
+- صف پایدار در `intake/queue.json` روی همان Blob (یا tmp محلی).
+
 ## بازآرایی / redeploy
 
 1. تغییر در `nest/` را در PR بگذار و به `main` ادغام کن.
@@ -66,7 +72,7 @@ cd nest && npm ci && npm test && npm run build   # خروجی استاتیک د�
 
 ## بعداً
 
-- پیش‌نمایش پیمایش و صف (**P8-5**)
+- صفحات دفترچه و ویدیو (**P8-6**)
 - Envهای دیگر فقط وقتی Nest واقعاً Secret لازم دارد (`secrets-layout.md`)
 
 </div>
