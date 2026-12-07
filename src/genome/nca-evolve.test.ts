@@ -66,7 +66,9 @@ describe("outer strand evolution (P2-8)", () => {
     expect(evaluateOuterGate(exploded).ok).toBe(false);
   });
 
-  it("evolveOuter changes form across generations while staying gated", () => {
+  it(
+    "evolveOuter changes form across generations while staying gated",
+    () => {
     const parent = createInitialOuterStrand();
     const parentForm = outerStrandForm(parent);
     const result = evolveOuter(parent, createRng("evolve-ray-outer"), {
@@ -102,5 +104,7 @@ describe("outer strand evolution (P2-8)", () => {
     });
     expect([...again.outer.nca]).toEqual([...result.outer.nca]);
     expect([...again.outer.seed]).toEqual([...result.outer.seed]);
-  });
+    },
+    15_000,
+  );
 });

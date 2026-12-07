@@ -13,8 +13,9 @@ _ray/
 ├── manifest/            لایه‌ی معنایی دنیا: نیروها، کهن‌الگوها، درزها (Python)
 ├── tools/               رندر، مقایسه و تست رندر طلایی
 ├── media/               ویدیو و تصویرهای پروژه (مثل ray-born.mp4)
-├── .github/workflows/   CI؛ بعداً اجرای روزانه‌ی زندگی
-├── src/                 پروتوتایپ v0: ری‌ِ تازه‌متولدشده
+├── nest/                آشیانه‌ی وب روی Vercel (P8-1) — [`docs/notes/nest-vercel.md`](../notes/nest-vercel.md)
+├── .github/workflows/   CI؛ زندگی روزانه (`life.yml`)
+├── src/                 پروتوتایپ + زندگی ری
 │   └── self/            بدن، پوسته، کانال، میدان، ضربان، رد، بیان، تست‌ها
 │       └── tendencies/  گرایش‌های ذاتی (breath، echo)
 ├── index.html           صفحه‌ی پروتوتایپ
