@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# گراف زندگی (P5-1 … P5-6)
+# گراف زندگی (P5-1 … P5-7)
 
 ## چه ساخته شد
 
@@ -15,10 +15,11 @@
 | راهبر نوبت | [`turn-guide.md`](turn-guide.md) — P5-4 |
 | نگهبان مرگ | [`death-keeper.md`](death-keeper.md) — P5-5 |
 | بایگان | [`archivist.md`](archivist.md) — P5-6 |
+| روز محلی | [`run-day.md`](run-day.md) — P5-7 |
 
 ## بعد
 
-- **P5-7:** `npm run day`
 - **P5-8:** شبیه‌سازی ۳۰ روز
+- **P6-1:** شاخه‌ی `life`
 
 </div>
