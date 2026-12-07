@@ -30,6 +30,16 @@ export {
   turnGuideNode,
 } from "./nodes";
 export {
+  NOVELTY_STAGNATION_WINDOW,
+  TURN_MAX_DAYS,
+  appendTurnNovelty,
+  decideTurnGuide,
+  isNoveltyStagnant,
+  type TurnGuideOptions,
+  type TurnGuideResult,
+  type TurnLeaveReason,
+} from "./turn-guide";
+export {
   cloneLifeState,
   createLifeState,
   lifeStateFromSnapshot,

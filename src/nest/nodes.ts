@@ -4,6 +4,7 @@ import type { Perturbation } from "../engines/types";
 import { createSelfState, step } from "../self/step";
 import type { Body } from "../self/types";
 import type { LifeGraphState } from "./graph";
+import { decideTurnGuide } from "./turn-guide";
 import type { Turn } from "./types";
 
 const HEARTBEAT_DT = 1 / 30;
@@ -39,11 +40,16 @@ export function orchestratorNode(
 }
 
 /**
- * Turn guide stub (P5-4 will own novelty / week / leave).
- * Ensures a Turn exists the same way as orchestrator if still missing.
+ * Turn guide (P5-4): stay / leave from novelty stagnation or week cap.
+ * Novelty samples are read from `Turn.novelty` (inject in tests; Surveyor later).
  */
 export function turnGuideNode(state: LifeGraphState): Partial<LifeGraphState> {
-  return orchestratorNode(state);
+  const decision = decideTurnGuide(state);
+  if (decision.action === "idle") return {};
+  return {
+    turn: decision.turn,
+    queue: decision.queue,
+  };
 }
 
 /** Surveyor stub — SignalMap not on LifeState yet; no-op. */

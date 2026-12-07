@@ -11,7 +11,7 @@ START → orchestrator → turn_guide → surveyor → translator → interactio
 | گره | کار در P5-3 |
 | --- | --- |
 | orchestrator | اگر Turn نباشد، از سر صف دنیا وارد می‌شود |
-| turn_guide | stub (سیاست تازگی در P5-4) |
+| turn_guide | **P5-4:** ماندن/ترک با تازگی و سقف هفته — [`turn-guide.md`](turn-guide.md) |
 | surveyor | stub (SignalMap هنوز روی LifeState نیست) |
 | translator | stub؛ perturbation از `mediumId` ساخته می‌شود |
 | interaction | `createMockEngine` + `applyGeneShiftsToGenome` |

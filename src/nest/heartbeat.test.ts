@@ -26,10 +26,27 @@ describe("heartbeat graph (P5-3)", () => {
     }));
 
     expect(a.turn?.mediumId).toBe("crimson-reef");
+    expect(a.turn?.day).toBe(2); // orchestrator day=1, turn_guide advances
     expect(a.genome.inner.genes).not.toEqual(seed.genome.inner.genes);
     expect(a.body.age).toBeGreaterThan(seed.body.age);
     expect(a.genome.inner.genes).toEqual(b.genome.inner.genes);
     expect(a.body).toEqual(b.body);
+  });
+
+  it("leaves a Medium on week cap during the turn_guide node", async () => {
+    const seed = createLifeState({
+      queue: ["crimson-reef", "pale-shelf"],
+      turn: {
+        mediumId: "crimson-reef",
+        enteredAt: "1970-01-01T00:00:00.000Z",
+        checkpointId: "old",
+        day: 7,
+        novelty: [0.9],
+      },
+    });
+    const out = await runHeartbeat(seed);
+    expect(out.turn).toBeNull();
+    expect(out.queue).toEqual(["pale-shelf", "crimson-reef"]);
   });
 
   it("exposes the named heartbeat node chain", () => {
