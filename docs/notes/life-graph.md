@@ -32,6 +32,6 @@
 - **فاز ۷:** ناظر — [`observer.md`](observer.md)؛ auto — [`auto-journal.md`](auto-journal.md)؛ واقعیت / قالب / کاوه
 - **فاز ۸:** آشیانه — [`nest-vercel.md`](nest-vercel.md) (تمام)
 - **فاز ۹:** مانیتورینگ — [`langfuse.md`](langfuse.md)؛ برگه‌ی هفتگی — [`weekly-sheet.md`](weekly-sheet.md)؛ واکنش کاوه — [`kawe-reaction.md`](kawe-reaction.md) (تمام)
-- **فاز ۱۰:** تولد رسمی — [`seven-day-trial.md`](seven-day-trial.md) (P10-1…)
+- **فاز ۱۰:** تولد رسمی — [`seven-day-trial.md`](seven-day-trial.md)؛ بازبینی — [`kawe-trial-review.md`](kawe-trial-review.md) (P10-2…؛ تأیید کاوه باز)
 
 </div>

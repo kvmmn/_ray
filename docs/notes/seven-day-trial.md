@@ -43,4 +43,8 @@ tmp/trial-7d/
 
 `trial-7d ok 7/7` و تست واحد بدون throw. اگر روزی fail شود، روزهای بعدی `skipped` می‌شوند و exit code ناصفر است.
 
+## بازبینی کاوه (P10-2)
+
+فیکسچر commitشده: [`docs/fixtures/trial-7d/`](../fixtures/trial-7d/) · چک‌لیست: [`kawe-trial-review.md`](kawe-trial-review.md).
+
 </div>
