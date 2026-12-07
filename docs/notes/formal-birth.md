@@ -4,48 +4,53 @@
 
 ## تصمیم
 
-کاوه در ۲۰۲۶-۱۲-۰۷ آزمایش هفت‌روزه را **تأیید** کرد ([`kawe-trial-review.md`](kawe-trial-review.md)). شاخه‌ی `life` از حافظه‌ی آزمایش پاک و برای روز ۱ آماده است (فقط اسکفولد پوشه‌ها).
+کاوه در ۲۰۲۶-۱۲-۰۷ آزمایش هفت‌روزه را **تأیید** کرد ([`kawe-trial-review.md`](kawe-trial-review.md)). شاخه‌ی `life` از حافظه‌ی آزمایش پاک و برای روز ۱ آماده شد.
+
+## وضعیت زنده (به‌روز ۲۰۲۶-۱۲-۰۷)
+
+| | |
+| --- | --- |
+| روز ۱ روی `life` | **انجام شد** — commit `life: day 2026-12-07…` (دفترچه، فریم، ویدیو، دروازه) |
+| تقویم ارزیابی | **انجام شد** — رویداد تمام‌روز **۲۰۲۷-۰۳-۰۷** روی تقویم Kawe ([`quarterly-review.md`](quarterly-review.md)) |
+| کرون Life | فعال (~۰۵:۱۷ UTC / ~۰۶:۱۷ برلین) — از فردا خودکار |
+| نگهبان Nest | cron ۰۸:۰۰ UTC در `vercel.json` |
+| Issue `Ray — daily life` | **باقی‌مانده برای کاوه** (بدون دسترسی نوشتن GitHub از Agent) |
+| Env Nest | ببین پایین |
+
+لینک‌های روز ۱:
+
+- دفترچه: https://github.com/kvmmn/_ray/blob/life/journal/2026-12-07.md
+- تصویر: https://github.com/kvmmn/_ray/blob/life/frames/2026-12-07.png
+- ویدیو: https://github.com/kvmmn/_ray/blob/life/frames/2026-12-07.mp4
+- درخت life: https://github.com/kvmmn/_ray/tree/life
 
 ## چه چیز خودکار است
 
 | لایه | چه می‌کند | کجا ببین |
 | --- | --- | --- |
-| **Life** (Actions) | هر روز ~۰۵:۱۷ UTC کرون → روز mock، فریم، ویدیو، ناظر، دروازه، خبر | Actions → [Life](https://github.com/kvmmn/_ray/actions/workflows/life.yml) · شاخه‌ی [`life`](https://github.com/kvmmn/_ray/tree/life) |
-| **نگهبان Nest** | هر روز ۰۸:۰۰ UTC اگر journal/frame همان روز نبود → کامنت Issue | Vercel Cron → `/api/guardian` · Issue `Ray — daily life` |
-| **آشیانه** | دفترچه، ویدیو، دنیای تازه، **پنل وضعیت روز** | https://ray-nest-kercel274.vercel.app/home |
-| **ردگیری Contact** | Langfuse (اگر کلیدها در GitHub Secrets باشند) | داشبورد Langfuse Hobby |
+| **Life** (Actions) | هر روز کرون → روز، فریم، ویدیو، ناظر، دروازه، خبر | Actions → [Life](https://github.com/kvmmn/_ray/actions/workflows/life.yml) |
+| **نگهبان Nest** | اگر journal/frame همان روز نبود → کامنت Issue | `/api/guardian` |
+| **آشیانه** | دفترچه، ویدیو، دنیای تازه، پنل وضعیت | https://ray-nest-kercel274.vercel.app/home |
+| **ردگیری Contact** | Langfuse اگر کلیدها باشند | داشبورد Langfuse Hobby |
 
-دستی (اولین بیدار شدن بعد از ادغام P10-3): Actions → **Life** → **Run workflow**.
+## Nest / Vercel — Env
 
-## شاخه‌ی `life`
-
-- هرگز در `main` ادغام نشود.
-- پس از P10-3: فقط `events/` · `frames/` · `journal/` · `state/` (+ `.gitkeep`) و README تولد.
-- هر روز موفق یک commit با پیشوند `life: day …`.
-
-## Nest / Vercel — Env لازم برای رصد کامل
-
-پروژه: `ray-nest` · Root=`nest`.
-
-| نام | نقش | وضعیت ممیزی P10-3 |
+| نام | نقش | وضعیت |
 | --- | --- | --- |
-| `BLOB_READ_WRITE_TOKEN` | intake | **ست شده** |
-| `LIFE_REPO` | پیش‌فرض `kvmmn/_ray` | در P10-3 به‌صورت plain ست می‌شود |
-| `LIFE_BRANCH` | پیش‌فرض `life` | در P10-3 به‌صورت plain ست می‌شود |
-| `NEST_PASSWORD` | ورود آشیانه | **کاوه باید در Vercel Env بگذارد** |
-| `GITHUB_TOKEN` | خواندن life + کامنت نگهبان | **کاوه باید PAT با `contents:read` + `issues:write` بگذارد** |
-| `CRON_SECRET` | Bearer نگهبان | معمولاً خودکار توسط Vercel Cron |
+| `BLOB_READ_WRITE_TOKEN` | intake | ست شده |
+| `LIFE_REPO` / `LIFE_BRANCH` | منبع life | ست شده (`kvmmn/_ray` / `life`) |
+| `NEST_PASSWORD` | ورود آشیانه | **کاوه** |
+| `GITHUB_TOKEN` | Contents + کامنت نگهبان/خبر | **کاوه** (PAT: `contents:read` + `issues:write`) |
+| `CRON_SECRET` | Bearer نگهبان | معمولاً خودکار Vercel |
 
-بدون `NEST_PASSWORD` ورود کار نمی‌کند؛ بدون `GITHUB_TOKEN` نگهبان نمی‌تواند روی Issue بنویسد و خلاصه‌ی خصوصی ممکن است محدود شود.
+## فقط این‌ها برای کاوه مانده
 
-پنل وضعیت روی `/home` از `/api/status` می‌خواند: آخرین دفترچه/رسانه، پرچم Env (فقط بود/نبود)، لینک Actions و شاخه‌ی life.
+1. Vercel → `ray-nest` → Env: `NEST_PASSWORD` + `GITHUB_TOKEN` → **Redeploy**.
+2. یک Issue با عنوان دقیق `Ray — daily life` بساز (یا اولین `life.yml` بعد از ست شدن توکن خودش می‌سازد) و Watch کن.
+3. Nest `/home` را با رمز باز کن و پنل وضعیت روز را ببین.
 
-## قدم کاوه بعد از ادغام
+اختیاری: `GEMINI_API_KEY` / Langfuse در GitHub Secrets برای ناظر زنده و ردگیری.
 
-1. Vercel → `ray-nest` → Env: `NEST_PASSWORD` و `GITHUB_TOKEN` را بگذار → Redeploy.
-2. Actions → Life → Run workflow (روز ۱ واقعی روی `life`).
-3. Nest `/home` را باز کن و پنل وضعیت را چک کن؛ Issue `Ray — daily life` را Watch کن.
-
-ارزیابی سه‌ماهه: [`quarterly-review.md`](quarterly-review.md) — **۲۰۲۷-۰۳-۰۷** Europe/Berlin.
+ارزیابی سه‌ماهه: [`quarterly-review.md`](quarterly-review.md) — **۲۰۲۷-۰۳-۰۷** Europe/Berlin (در تقویم ثبت شد).
 
 </div>

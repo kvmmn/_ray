@@ -461,5 +461,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P10-2: بستهٔ بازبینی کاوه + فیکسچر trial-7d؛ Q-10 awaiting Kawe؛ NEXT → P10-3 | P10-3 (پس از تأیید) |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P10-3: تأیید کاوه؛ life اسکفولد تولد؛ observe-day در life.yml؛ پنل وضعیت Nest؛ Q-11 Env؛ NEXT → P10-4 | P10-4 |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P10-4: ارزیابی سه‌ماهه ۲۰۲۷-۰۳-۰۷ + چک‌لیست؛ فاز ۱۰ تمام؛ NEXT → await Kawe | جهت کاوه / فهرست انتظار |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | ops: روز ۱ روی life seeded؛ تقویم ۲۰۲۷-۰۳-۰۷؛ Issue روزانه + Nest Env هنوز با کاوه (GitHub MCP رد شد) | توکن‌های Nest / Issue |
 
 </div>
