@@ -9,6 +9,6 @@
     "test": "node --test lib/gate.test.mjs"
   },
   "dependencies": {
-    "@vercel/edge": "^1.2.1"
+    "@vercel/functions": "^2.2.13"
   }
 }
