@@ -101,6 +101,31 @@ export {
   type ContactMetrics,
   type ContactMetricsSink,
 } from "./contact-metrics";
+export {
+  WEEKLY_SHEET_VERSION,
+  assertDate,
+  buildWeeklySheet,
+  discoverMediaLinks,
+  extractJournalSnippet,
+  listDatesInclusive,
+  loadGpuMetricsJsonl,
+  loadJournalSnippets,
+  loadWeeklyEvents,
+  renderWeeklySheetMarkdown,
+  weekEndingOn,
+  type DayGpuMetrics,
+  type WeeklyDayRow,
+  type WeeklySheet,
+  type WeeklySheetInput,
+  type WeeklySheetSummary,
+} from "./weekly-sheet";
+export {
+  WEEKLY_SHEET_USAGE,
+  formatWeeklySheetSummary,
+  parseWeeklySheetArgs,
+  runWeeklySheetCli,
+  type WeeklySheetCliOptions,
+} from "./weekly-sheet-cli";
 export { hydrateLifeState } from "./hydrate";
 export {
   applyDeathKeeper,

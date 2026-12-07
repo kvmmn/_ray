@@ -1,0 +1,9 @@
+{"at":"2026-12-01T08:02:10.000Z","spentSec":60,"wallMs":18,"ok":true,"mediumId":"crimson-reef"}
+{"at":"2026-12-02T09:02:10.000Z","spentSec":60,"wallMs":22,"ok":true,"mediumId":"crimson-reef"}
+{"at":"2026-12-02T09:05:00.000Z","spentSec":0,"wallMs":0,"ok":false,"quiet":"quota","mediumId":"crimson-reef"}
+{"at":"2026-12-03T10:02:10.000Z","spentSec":60,"wallMs":15,"ok":true,"mediumId":"pale-shelf"}
+{"at":"2026-12-04T11:02:10.000Z","spentSec":60,"wallMs":16,"ok":true,"mediumId":"pale-shelf"}
+{"at":"2026-12-04T11:03:10.000Z","spentSec":60,"wallMs":14,"ok":true,"mediumId":"pale-shelf"}
+{"at":"2026-12-05T12:12:00.000Z","spentSec":0,"wallMs":0,"ok":false,"quiet":"space_error"}
+{"at":"2026-12-06T13:02:10.000Z","spentSec":60,"wallMs":19,"ok":true,"mediumId":"crimson-reef"}
+{"at":"2026-12-07T14:02:10.000Z","spentSec":60,"wallMs":17,"ok":true,"mediumId":"crimson-reef"}

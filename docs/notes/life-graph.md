@@ -31,6 +31,6 @@
 - **P6-9:** ممیزی اسرار — [`secrets-audit.md`](secrets-audit.md)
 - **فاز ۷:** ناظر — [`observer.md`](observer.md)؛ auto — [`auto-journal.md`](auto-journal.md)؛ واقعیت / قالب / کاوه
 - **فاز ۸:** آشیانه — [`nest-vercel.md`](nest-vercel.md) (تمام)
-- **فاز ۹:** مانیتورینگ — [`langfuse.md`](langfuse.md) (P9-1…)
+- **فاز ۹:** مانیتورینگ — [`langfuse.md`](langfuse.md)؛ برگه‌ی هفتگی — [`weekly-sheet.md`](weekly-sheet.md)
 
 </div>
