@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "at": "2026-12-07T13:04:44.151Z",
+  "at": "2026-12-07T17:13:07.223Z",
   "checks": [
     {
       "id": "body.vitality",
@@ -77,17 +77,17 @@
     {
       "id": "still.exists",
       "ok": true,
-      "detail": "/tmp/ray-life-day1/frames/2026-12-07.png"
+      "detail": "/home/runner/work/_ray/_ray/life/frames/2026-12-07.png"
     },
     {
       "id": "still.luma",
       "ok": true,
-      "detail": "meanLuma=35.77 min=12"
+      "detail": "meanLuma=35.78 min=12"
     },
     {
       "id": "video.exists",
       "ok": true,
-      "detail": "/tmp/ray-life-day1/frames/2026-12-07.mp4"
+      "detail": "/home/runner/work/_ray/_ray/life/frames/2026-12-07.mp4"
     },
     {
       "id": "video.duration",
