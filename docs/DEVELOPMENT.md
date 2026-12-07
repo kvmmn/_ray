@@ -383,7 +383,7 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | Q-06 | جمله‌ی سلولی آغازین از کدام نوع سلول واقعی؟ | پیشنهاد شده | P2-3: `quiescent-dermal-stromal-fibroblast` در `docs/notes/initial-inner-strand.md`؛ منتظر تأیید کاوه |
 | Q-07 | زمان‌بند GitHub دقیق نیست و ریپوی بی‌فعالیت را خاموش می‌کند | کنترل‌شده | commit روزانه + نگهبان (P6-8، P8-7) |
 | Q-08 | Deploy اسپیس + اسرار پایدار برای زمان‌سنجی | بسته | Space زنده + `HF_TOKEN` در Cursor Runtime؛ cold/warm ثبت شد. اختیاری: `CELLGEMMA_SPACE` را هم در Secrets بگذار. GitHub/Vercel Secrets برای فاز ۶+ هنوز باقی است (`secrets-layout.md`) |
-| Q-09 | `KAGGLE_USERNAME` / `KAGGLE_KEY` برای `kaggle kernels push` (P4-5) | مسدود | Secrets تزریق شد ولی API هنوز **401**؛ کاوه توکن تازه از kaggle.json بسازد و جایگزین کند (`docs/notes/kaggle-fallback.md`) |
+| Q-09 | `KAGGLE_USERNAME` / `KAGGLE_KEY` برای `kaggle kernels push` (P4-5) | معوق | ۲۰۲۶-۱۲-۰۷ کاوه: فعلاً بیخیال Kaggle، فقط HF؛ اسکفولد در ریپو؛ P4-5 بدون تیک |
 
 ---
 
@@ -418,5 +418,6 @@ python3 tools/check_golden.py      # golden render test (CI runs this)
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets آمد؛ `kernels_push` → 401؛ توکن را دوباره بساز؛ P4-5 بدون تیک | P4-5 (توکن معتبر + push) |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets دوم هم 401؛ key_len=۳۷ غیرhex؛ P4-5 بدون تیک | P4-5 یا رد شدن به P4-6 با تصمیم کاوه |
 | ۲۰۲۶-۱۲-۰۷ | Cursor | P4-5: secrets سوم هم 401 (همان شکل key)؛ حلقه‌ی secret متوقف؛ منتظر تصمیم کاوه | P4-5 یا P4-6 |
+| ۲۰۲۶-۱۲-۰۷ | Cursor | کاوه: Kaggle معوق، فقط HF؛ اسکفولد می‌ماند؛ NEXT → P4-6؛ P4-5 بدون تیک | P4-6 |
 
 </div>
