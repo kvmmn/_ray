@@ -1,50 +1,45 @@
-# Next task: P6-2 — `life.yml` daily schedule
+# Next task: P6-3 — daily world + Ray render
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-3** (daily world + Ray render) — next task of phase 6.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-4** (short ffmpeg video) — next task of phase 6.
 
-**Phase:** 6, Daily automation  ·  **Depends on:** P6-1 (`life` branch layout) — done  ·  **Size:** medium
+**Phase:** 6, Daily automation  ·  **Depends on:** P6-2 (`life.yml`) — done  ·  **Size:** medium
 
 ## Why
 
-Ray must wake without human intervention. GitHub Actions on a public repo is free; a cron at an off-round Berlin morning minute plus `workflow_dispatch` starts the day. This task lands the workflow skeleton that checks out code + the `life` branch and can run a mock day successfully by hand.
+Each wake should leave a still of today’s Medium with Ray expressed on it, committed under `life/frames/`. That image is what the nest and the daily note will show.
 
 ## Context
 
 ```
-docs/architecture/05-daily-life.md   daily wake, 06:17 Berlin
-docs/notes/life-branch.md            life memory layout
-docs/notes/run-day.md                npm run day / runDay
-.github/workflows/ci.yml             existing CI pattern
-src/nest/day.ts                      runDay
+.github/workflows/life.yml     mock day already writes events/ + state/
+docs/notes/life-yml.md
+docs/notes/life-branch.md      frames/ reserved
+engine/ + tools/render.py      world SDF render
+src/self/express.ts / png      Ray visual
+worlds/<id>/                   medium + surface
+docs/architecture/05-daily-life.md
 ```
 
-Acceptance from DEVELOPMENT: one successful manual (`workflow_dispatch`) run.
+Acceptance from DEVELOPMENT: a day image exists.
 
 ## Steps
 
-1. Add `.github/workflows/life.yml`:
-   - `schedule`: cron for ~06:17 Europe/Berlin (express as UTC cron; document the Berlin intent in comments). Prefer a non-round minute.
-   - `workflow_dispatch` for manual runs.
-   - Job: checkout `main` (or default) for code; fetch/checkout the `life` branch contents into a known path (or dual checkout) so `state/`, `events/`, etc. are writable.
-   - Install Node deps; run a **mock** day (`npm run day` or equivalent) writing archive under the life tree (e.g. `events/`).
-   - Commit + push changes **to `life` only** (bot identity / `GITHUB_TOKEN` with contents write). Skip commit if nothing changed.
-2. Keep the first version cheap: no GPU Space call required for acceptance; mock path is enough for “manual run succeeded”.
-3. Document how to trigger and where artifacts land in `docs/notes/life-yml.md` (Persian, rtl).
-4. Tick **P6-2**, phase 6 → ۲/۹, section 8; rewrite NEXT for **P6-3**.
+1. Add a small render step (script or TS+Python) that, given `mediumId` from the day’s LifeState (or archive), renders the world surface with current forces and composites Ray’s body/expression.
+2. Wire it into `life.yml` after `npm run day` (or as part of an expanded day runner). Write PNG under `life/frames/` (stable name e.g. `YYYY-MM-DD.png` plus optional `latest.png`).
+3. Keep CI/local path runnable without GPU; use existing engine golden path / `tools/render.py`.
+4. Persian note `docs/notes/daily-render.md`; tick **P6-3**, phase 6 → ۳/۹, section 8; rewrite NEXT for **P6-4**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# After push: Actions → life.yml → Run workflow (manual) succeeds
-# life branch gains a commit from the run (or an intentional no-op note in the job log)
+# life.yml (or local script) produces a non-empty PNG under frames/
+python3 tools/check_golden.py   # if engine touched; update golden only if intentional
 ```
 
 ## Out of scope
 
-- Real CellGemma / GPU in the workflow (**later / P6-6**).
-- World SDF render + Ray overlay (**P6-3**).
-- ffmpeg video (**P6-4**).
+- ffmpeg multi-second video (**P6-4**).
 - Quality gates (**P6-5**).
-- Notify Kawe (**P6-7**).
+- Observer journal text (**P7**).
