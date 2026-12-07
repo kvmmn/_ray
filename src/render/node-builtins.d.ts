@@ -28,6 +28,10 @@ declare module "node:fs" {
     options?: { recursive?: boolean },
   ): string | undefined;
   export function mkdtempSync(prefix: string): string;
+  export function rmSync(
+    path: string,
+    options?: { recursive?: boolean; force?: boolean },
+  ): void;
 }
 
 declare module "node:path" {

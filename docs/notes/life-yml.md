@@ -26,7 +26,8 @@
 4. آرشیو → `life/events/` (`events.jsonl`، `lineage.json`).
 5. چک‌پوینت → `life/state/life-checkpoints.sqlite` (`LIFE_CHECKPOINT_RELPATH`).
 6. `npm run daily-frame` → `life/frames/YYYY-MM-DD.png` و `latest.png` ([جزئیات](daily-render.md)).
-7. اگر تغییری بود، commit و push فقط به `life`.
+7. `npm run daily-video` → `life/frames/YYYY-MM-DD.mp4` و `latest.mp4` ([جزئیات](daily-video.md)).
+8. اگر تغییری بود، commit و push فقط به `life`.
 
 ## اجرای دستی (قبول P6-2)
 
@@ -40,6 +41,6 @@
 
 ## خارج از این تسک
 
-ویدیو، دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
+دروازه‌ی کیفیت، GPU واقعی، خبر به کاوه — تسک‌های بعدی فاز ۶.
 
 </div>

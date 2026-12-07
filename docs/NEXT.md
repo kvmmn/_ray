@@ -1,44 +1,42 @@
-# Next task: P6-4 — short daily video (ffmpeg)
+# Next task: P6-5 — daily quality gates
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-5** (daily quality gates) — next task of phase 6.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P6-6** (retries / quiet day fallbacks) — next task of phase 6.
 
-**Phase:** 6, Daily automation  ·  **Depends on:** P6-3 (daily still) — done  ·  **Size:** medium
+**Phase:** 6, Daily automation  ·  **Depends on:** P6-4 (daily video) — done  ·  **Size:** medium
 
 ## Why
 
-A few seconds of motion (Ray on today’s Medium) is the daily artifact viewers and Kawe’s notification will link to. ffmpeg on Actions is free and already fits the Linux runner that builds the world engine.
+Nothing from a day should publish if the body, genome, still, or video fails the daily gate table. Bad output must be rejected with a clear reason; intentional broken fixtures prove the gate.
 
 ## Context
 
 ```
-.github/workflows/life.yml     day + daily-frame already run
+docs/architecture/07-quality.md   §۴ daily gates
 docs/notes/daily-render.md
-src/render/daily-frame.ts      still PNG
-src/self/snapshot.ts           headless Ray frames
-docs/architecture/05-daily-life.md
+docs/notes/daily-video.md
+src/render/daily-video.ts         duration + mean luma checks already
+src/nest/ + src/genome/           body / gene / NCA invariants
+.github/workflows/life.yml
 ```
 
-Acceptance from DEVELOPMENT: correct length, no black frames.
+Acceptance from DEVELOPMENT: bad output is not published; test with deliberate broken output.
 
 ## Steps
 
-1. Add a short video builder (e.g. `npm run daily-video` / `src/render/daily-video.ts`) that:
-   - Takes today’s Medium + Ray state (or regenerates N soft-clock frames onto the world background).
-   - Writes an image sequence then runs ffmpeg → a few seconds of mp4/webm under `life/frames/` (or `life/` video path documented in the note).
-2. Wire into `life.yml` after daily-frame (install ffmpeg on the runner).
-3. Assert duration ≈ target (e.g. 3–6s) and that average luma is above a black-frame threshold (unit test with a tiny fixture or ffprobe).
-4. Persian note `docs/notes/daily-video.md`; tick **P6-4**, phase 6 → ۴/۹, section 8; rewrite NEXT for **P6-5**.
+1. Implement a gate module (e.g. `src/nest/quality-gates.ts` or `src/render/quality-gates.ts`) covering the daily table rows that already have data: body unit intervals, gene vocab, outer NCA live ratio, still/video duration & non-black (reuse video helpers), optional genome-distance spike flag.
+2. Return a structured pass/fail with reasons; on fail, `life.yml` should not commit publishable frames/video (or commit only a technical failure marker under `journal/` / `events/` — document the choice).
+3. Unit tests: healthy fixture passes; deliberately black/short video or invalid body fails.
+4. Persian note `docs/notes/quality-gates.md`; tick **P6-5**, phase 6 → ۵/۹, section 8; rewrite NEXT for **P6-6**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# local or Actions: non-black video of expected duration under life frames/
 ```
 
 ## Out of scope
 
-- Quality gate publication block (**P6-5**).
-- Observer narration (**P7**).
+- GPU quiet-day path (**P6-6**).
 - Notify Kawe (**P6-7**).
+- Observer journal fact-check (**P7-2**).
