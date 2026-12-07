@@ -66,7 +66,7 @@
 | env | `HF_TOKEN` (یا `HUGGING_FACE_HUB_TOKEN`)، اختیاری `CELLGEMMA_SPACE` |
 | timeout پیش‌فرض | ۱۸۰ ثانیه / تلاش |
 | retry | ۲ بار اضافه‌تر روی ۵xx / شبکه / timeout؛ backoff دوبرابر |
-| پارس | موقت `+/-GENE` → `GeneShift`؛ سخت‌سازی در **P4-6** |
+| پارس | **P4-6:** `parseGeneShifts` / `applyGeneShiftsToInner` در `src/engines/gene-shifts.ts` (واژگان + رتبه) |
 
 ```bash
 # واحد با mock fetch (همیشه)

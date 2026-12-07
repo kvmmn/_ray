@@ -1,37 +1,33 @@
-# Next task: P4-6 — parse CellGemma output → `GeneShift[]` and apply to inner strand
+# Next task: P5-4 — turn navigator (novelty, week cap, queue)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P4-7** (daily GPU budget + quiet day).
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-5** (death keeper + checkpoint rollback).
 
-**Phase:** 4, Interaction engines  ·  **Depends on:** P4-4 (TS client + provisional parse) — done  ·  **Size:** medium
+**Phase:** 5, Life graph  ·  **Depends on:** P5-3 (heartbeat nodes + mock) — done  ·  **Size:** medium
 
 ## Why
 
-`createCellGemmaEngine` already returns a provisional `GeneShift[]`. P4-6 hardens parsing (vocab, ranks, JSON/`text` payloads) and **applies** shifts to `InnerStrand` so a Contact can change Ray’s genome deterministically.
+The heartbeat can enter a Medium, but Ray must decide whether to **stay, leave, or return** using novelty, a one-week cap, and the world queue. P5-4 replaces the `turn_guide` stub with real policy so multi-day stays and queue drains behave as in the architecture.
 
 ## Context
 
 ```
-src/engines/cellgemma.ts     provisionalParseGeneShifts (TODO → harden)
-src/engines/types.ts         GeneShift { gene, direction, rank }
-src/genome/types.ts          InnerStrand, createGenome, cloneGenome
-src/genome/vocab.ts          isKnownGene
-docs/notes/cellgemma-space.md  sample Stage-1 +/-GENE lines
+src/nest/nodes.ts            turnGuideNode stub
+src/nest/heartbeat.ts        graph wiring
+src/agents/novelty.ts        novelty helpers (P3-3)
+docs/architecture/01-agents.md  TurnGuide
+docs/DEVELOPMENT.md §2.1     Turn { novelty, day, ... }
 ```
-
-**P4-5 (Kaggle) is deferred** by Kawe (2026-12-07): rely on Hugging Face ZeroGPU for now; Kaggle scaffold may remain in-repo unticked.
 
 ## Steps
 
-1. Move/harden parser into something like `src/engines/gene-shifts.ts` (or genome module): accept raw Space JSON or plain `+/-GENE` text; validate genes via vocab; stable ranks; ignore junk tokens; dedupe.
-2. `applyGeneShifts(inner | genome, shifts) → new InnerStrand/Genome`:
-   - `direction: 1` moves/boosts gene toward front of the ranked sentence (document exact rule).
-   - `direction: -1` pushes down / toward end (or removes only if policy says so — prefer reorder, keep length band if possible).
-   - Pure function; do not mutate input; deterministic.
-3. Wire CellGemma engine to use the hardened parser (remove “provisional” wording or keep alias).
-4. Fixtures: save 1–2 real captured Stage-1 strings under e.g. `src/engines/fixtures/` (from notes / prior live runs — no secrets).
-5. Tests: parse fixtures; apply shifts; round-trip determinism; unknown genes dropped or flagged.
-6. Short Persian note `docs/notes/gene-shifts.md`.
-7. Tick **P4-6**, phase 4 → ۵/۷ (P4-5 still unticked/deferred), section 8; rewrite NEXT for **P4-7**.
+1. Implement turn-guide policy (pure + node):
+   - track novelty series on `Turn.novelty`;
+   - leave when novelty stagnates (reuse P3-3 criterion) or `day` exceeds ~7;
+   - on leave: clear/advance `turn`, pop/rotate `queue`, optional return-to-previous hook (document).
+2. Wire `turnGuideNode` to that policy; keep orchestrator for first enter.
+3. Tests: stay while novel; leave on stagnant novelty; leave on week cap; queue head advances.
+4. Short Persian note `docs/notes/turn-guide.md`.
+5. Tick **P5-4**, phase 5 → ۴/۸, section 8; rewrite NEXT for **P5-5**.
 
 ## Acceptance
 
@@ -42,6 +38,6 @@ npm run build
 
 ## Out of scope
 
-- Kaggle (**P4-5** deferred).
-- Daily GPU budget / quiet day (**P4-7**).
-- Life graph wiring (**P5**).
+- Death / time travel (**P5-5**).
+- Archivist JSONL (**P5-6**).
+- Live surveyor image pass inside the graph (stub OK if novelty is injected via Turn for tests).
