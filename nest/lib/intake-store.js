@@ -68,6 +68,7 @@ export async function persistIntakeStub({
   fingerprint,
   surface,
   original,
+  preview,
 }) {
   const stub = buildIntakeStub({
     title,
@@ -88,6 +89,17 @@ export async function persistIntakeStub({
       byteLength: original.byteLength,
     },
   });
+  if (preview) {
+    // Persist signals/rules without the large data-URL thumbnail.
+    stub.preview = {
+      kind: preview.kind,
+      version: preview.version,
+      grid: preview.grid,
+      signals: preview.signals,
+      rules: preview.rules,
+      note: preview.note,
+    };
+  }
 
   const saved =
     process.env.BLOB_READ_WRITE_TOKEN

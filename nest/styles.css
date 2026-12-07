@@ -305,3 +305,96 @@ body {
   color: color-mix(in srgb, var(--paper) 75%, transparent);
   font-size: 0.85rem;
 }
+
+.preview-panel,
+.queue-panel {
+  margin-top: 1.75rem;
+  animation: rise 0.9s ease-out 0.28s both;
+}
+
+.preview-heading {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.preview-thumb {
+  display: block;
+  width: min(100%, 11rem);
+  height: auto;
+  margin-bottom: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 20%, transparent);
+}
+
+.preview-signals {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.preview-actions button,
+.queue-actions button {
+  appearance: none;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--ember);
+  color: #1a120e;
+}
+
+.preview-actions button.ghost,
+.queue-actions button {
+  background: transparent;
+  color: color-mix(in srgb, var(--paper) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+  font-weight: 400;
+}
+
+.queue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
+  font-size: 0.9rem;
+}
+
+.queue-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.queue-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.queue-actions button {
+  padding: 0.35rem 0.55rem;
+  min-width: 2rem;
+}
+
+.queue-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

@@ -6,6 +6,7 @@ Lightweight Vercel Hobby shell for Ray.
 - P8-2: Kawe-only password gate (`NEST_PASSWORD`)
 - P8-3: mobile “دنیای تازه” upload → `/api/intake`
 - P8-4: doorman — type/size/dedupe, HEIC→PNG, strip GPS, long edge 1024
+- P8-5: dry-run navigation preview → confirm → durable queue + reorder
 
 Life / GPU / cron stay in GitHub Actions + `life` branch.
 

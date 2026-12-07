@@ -110,7 +110,8 @@ export function buildIntakeStub({
           byteLength: original.byteLength,
         }
       : null,
-    status: "queued-stub",
+    status: "awaiting-confirm",
+    preview: null,
     stored: stored || { backend: "none" },
     createdAt: now,
   };

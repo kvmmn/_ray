@@ -43,7 +43,7 @@ describe("world intake (P8-3/P8-4)", () => {
       surface: { width: 10, height: 8, byteLength: 12, contentType: "image/png" },
     });
     assert.equal(stub.kind, "world-intake-stub");
-    assert.equal(stub.status, "queued-stub");
+    assert.equal(stub.status, "awaiting-confirm");
     assert.equal(stub.fingerprint, "abc");
     assert.equal(stub.surface.width, 10);
   });

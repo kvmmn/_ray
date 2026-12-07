@@ -3,6 +3,7 @@ import { INTAKE_MAX_BYTES, slugifyTitle, validateTitle } from "../lib/intake.js"
 import { normalizeWorldImage, validateUploadMeta } from "../lib/doorman.js";
 import { fingerprintSeen } from "../lib/fingerprints.js";
 import { persistIntakeStub } from "../lib/intake-store.js";
+import { dryRunNavigationPreview } from "../lib/preview.js";
 import { hasValidSession } from "../lib/session.js";
 
 function parseMultipart(req) {
@@ -114,6 +115,15 @@ export default async function handler(req, res) {
     return;
   }
 
+  let preview;
+  try {
+    preview = await dryRunNavigationPreview(normalized.surface.buffer);
+  } catch (err) {
+    console.error("preview failed", err);
+    json(res, 500, { ok: false, error: "preview_failed" });
+    return;
+  }
+
   const slug = slugifyTitle(titleCheck.title);
   try {
     const stub = await persistIntakeStub({
@@ -122,10 +132,11 @@ export default async function handler(req, res) {
       fingerprint: normalized.fingerprint,
       surface: normalized.surface,
       original: normalized.original,
+      preview,
     });
     json(res, 200, {
       ok: true,
-      message: "رسید",
+      message: "پیش‌نمایش آماده",
       stub: {
         id: stub.id,
         title: stub.title,
@@ -135,6 +146,13 @@ export default async function handler(req, res) {
         surface: stub.surface,
         stored: stub.stored?.backend,
         createdAt: stub.createdAt,
+      },
+      preview: {
+        kind: preview.kind,
+        signals: preview.signals,
+        rules: preview.rules,
+        note: preview.note,
+        thumbnailDataUrl: preview.thumbnailDataUrl,
       },
     });
   } catch (err) {

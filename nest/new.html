@@ -6,7 +6,7 @@
     <title>دنیای تازه · آشیانه Ray</title>
     <meta
       name="description"
-      content="افزودن دنیای تازه از گالری گوشی — عنوان بگذار و بفرست."
+      content="افزودن دنیای تازه از گالری گوشی — پیش‌نمایش پیمایش و صف."
     />
     <meta name="robots" content="noindex" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,9 @@
     <main class="nest nest-intake">
       <p class="brand">Ray</p>
       <h1 class="title">دنیای تازه</h1>
-      <p class="lede">از گالری انتخاب کن، یک عنوان بگذار، بفرست. دربان نوع و حجم و GPS را پاک می‌کند و ضلع بلند را به ۱۰۲۴ می‌رساند.</p>
+      <p class="lede">
+        از گالری انتخاب کن، عنوان بگذار، بفرست. بعد پیش‌نمایش پیمایش را ببین و تأیید کن تا به صف برود.
+      </p>
 
       <form id="intake-form" class="intake-form">
         <label class="gate-label" for="title">عنوان دنیا</label>
@@ -47,9 +49,26 @@
         />
         <p id="image-hint" class="intake-hint" aria-live="polite"></p>
 
-        <button type="submit" id="intake-submit">ارسال</button>
+        <button type="submit" id="intake-submit">ارسال برای پیش‌نمایش</button>
         <p id="intake-status" class="intake-status" hidden></p>
       </form>
+
+      <section id="preview-panel" class="preview-panel" hidden>
+        <h2 class="preview-heading">پیش‌نمایش پیمایش</h2>
+        <img id="preview-thumb" class="preview-thumb" alt="" />
+        <p id="preview-meta" class="intake-hint"></p>
+        <ul id="preview-signals" class="preview-signals"></ul>
+        <div class="preview-actions">
+          <button type="button" id="preview-confirm">تأیید · برو به صف</button>
+          <button type="button" id="preview-discard" class="ghost">رد</button>
+        </div>
+      </section>
+
+      <section class="queue-panel" aria-labelledby="queue-heading">
+        <h2 id="queue-heading" class="preview-heading">صف دنیاها</h2>
+        <ol id="queue-list" class="queue-list"></ol>
+        <p id="queue-empty" class="intake-hint">صف خالی است.</p>
+      </section>
 
       <nav class="intake-nav" aria-label="nest">
         <a href="/home">بازگشت به آشیانه</a>
