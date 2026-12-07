@@ -26,10 +26,16 @@
         خانهٔ کوچک ری روی وب. زندگی روزانه‌اش در GitHub Actions می‌تپد؛ اینجا
         دفترچه و تصویر و ورود دنیا جمع می‌شوند.
       </p>
-      <p class="status">
+      <p class="status" id="nest-pulse">
         <span class="pulse" aria-hidden="true"></span>
-        nest alive · P8-7 guardian
+        <span id="nest-pulse-text">nest alive · در حال خواندن وضعیت…</span>
       </p>
+      <section class="ops-panel" id="ops-panel" aria-label="وضعیت روز" hidden>
+        <h2 class="ops-title">وضعیت روز</h2>
+        <dl class="ops-grid" id="ops-grid"></dl>
+        <ul class="ops-links" id="ops-links"></ul>
+        <p class="ops-note" id="ops-note"></p>
+      </section>
       <nav class="soon" aria-label="nest">
         <a href="/journal">دفترچه</a>
         <a href="/video">ویدیوی روز</a>

@@ -77,6 +77,22 @@ Store: `ray-nest-intake` (`store_Oo88eraEQw2E5Ic0`) · private · iad1 · وصل
 - اگر برای تاریخ UTC روز، نه journal و نه frame باشد → کامنت روی Issue `Ray — daily life`
 - جزئیات: [`nest-guardian.md`](nest-guardian.md)
 
+## پنل وضعیت روز (P10-3)
+
+- روی `/home` بعد از ورود: خلاصه‌ی آخرین دفترچه/رسانه، پرچم Env (فقط بود/نبود)، لینک Actions و شاخه‌ی `life`
+- API: `GET /api/status` (نشست لازم؛ هیچ مقدار Secret برنمی‌گردد)
+- تولد رسمی: [`formal-birth.md`](formal-birth.md)
+
+### ممیزی Env در P10-3
+
+| نام | وضعیت |
+| --- | --- |
+| `BLOB_READ_WRITE_TOKEN` | ست شده |
+| `LIFE_REPO` / `LIFE_BRANCH` | plain روی پروژه ست می‌شود (`kvmmn/_ray` / `life`) |
+| `NEST_PASSWORD` | **کاوه باید بگذارد** |
+| `GITHUB_TOKEN` | **کاوه باید بگذارد** (contents + issues) |
+| `CRON_SECRET` | معمولاً خودکار برای Cron |
+
 ## بازآرایی / redeploy
 
 1. تغییر در `nest/` را در PR بگذار و به `main` ادغام کن.

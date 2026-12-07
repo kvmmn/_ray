@@ -1,41 +1,40 @@
-# Next task: P10-3 — Wipe trial life branch and start day 1
+# Next task: P10-4 — Quarterly evaluation checkpoint in the calendar
 
-> Any agent: this is the only task to do now **after Kawe confirms** the P10-2 review packet (`docs/notes/kawe-trial-review.md`). If the decision row is still empty, stop and write the question in DEVELOPMENT §7 — do not wipe `life`.
+> Any agent: do exactly this task. Phase 10 final item after formal birth (P10-3).
 
-**Phase:** 10, Formal birth  ·  **Depends on:** P10-2 packet + **Kawe sign-off**  ·  **Size:** medium (destructive to trial memory)
+**Phase:** 10, Formal birth  ·  **Depends on:** P10-3  ·  **Size:** small (docs + calendar note)
 
 ## Why
 
-Trial archives proved the loop. Real birth needs a clean `life` branch day 1 — not mixed with mock trial noise.
+Formal day 1 has started. Kawe needs a fixed three-month look-back so Ray’s first season is reviewed on purpose, not forgotten.
 
 ## Context
 
 ```
-docs/notes/kawe-trial-review.md        # must show Kawe decision = تأیید
-docs/notes/life-branch.md
-docs/notes/seven-day-trial.md
-docs/notes/life-yml.md
-.github/workflows/life.yml
+docs/notes/formal-birth.md
+docs/DEVELOPMENT.md          # phase 10 / P10-4
+docs/notes/kawe-trial-review.md
+# Optional: Google Calendar / GitHub Issue milestone — Kawe’s channel
 ```
 
-Acceptance from DEVELOPMENT: Kawe confirmation.
+Acceptance from DEVELOPMENT: ثبت (recorded).
 
 ## Steps
 
-1. Verify `docs/notes/kawe-trial-review.md` decision row is filled with Kawe’s تأیید (or equivalent explicit approval in-repo). If not, stop.
-2. Document and perform a safe reset of trial content on the `life` branch (scaffold folders only / clear events-journal-frames as Kawe agreed) — never delete `main`.
-3. Record that formal day 1 may begin (life.yml / first real wake).
-4. Tick **P10-3**, phase 10 → ۳/۴; rewrite NEXT for **P10-4**.
+1. Pick a concrete date ≈ three months after formal birth (P10-3 / ۲۰۲۶-۱۲-۰۷ → ~۲۰۲۷-۰۳-۰۷ Europe/Berlin) and write it in a short Persian note under `docs/notes/` (e.g. `quarterly-review.md`).
+2. Record what to review then (aesthetics, GPU budget, journal quality, Nest/Vercel health, death/revive count) — checklist only, no new runtime.
+3. Tick **P10-4**, mark phase 10 complete (۴/۴); rewrite NEXT for the first backlog / post-phase item Kawe wants, or a short “phase 10 done — await Kawe” stub if the waitlist has no next id.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: life branch reset per Kawe; day-1 ready note in docs
+# Plus: quarterly date + checklist committed in docs
 ```
 
 ## Out of scope
 
-- Three-month calendar checkpoint (P10-4).
-- Inventing Kawe’s approval.
+- Building a new dashboard product.
+- Changing type contracts.
+- Running paid services.
