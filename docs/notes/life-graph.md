@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# گراف زندگی (P5-1 … P5-4)
+# گراف زندگی (P5-1 … P5-5)
 
 ## چه ساخته شد
 
@@ -13,10 +13,11 @@
 | چک‌پوینت | [`checkpointer.md`](checkpointer.md) — P5-2 |
 | ضربان | [`heartbeat.md`](heartbeat.md) — P5-3 |
 | راهبر نوبت | [`turn-guide.md`](turn-guide.md) — P5-4 |
+| نگهبان مرگ | [`death-keeper.md`](death-keeper.md) — P5-5 |
 
 ## بعد
 
-- **P5-5:** نگهبان مرگ و time travel
 - **P5-6:** بایگان / JSONL
+- **P5-7:** `npm run day`
 
 </div>

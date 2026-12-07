@@ -1,5 +1,6 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
 import { lifeThreadConfig } from "./checkpointer";
+import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import {
   LifeStateAnnotation,
   type CreateLifeGraphOptions,
@@ -7,8 +8,9 @@ import {
 } from "./graph";
 import { hydrateLifeState } from "./hydrate";
 import {
+  createDeathKeeperNode,
+  createOrchestratorNode,
   interactionNode,
-  orchestratorNode,
   selfNode,
   surveyorNode,
   translatorNode,
@@ -18,24 +20,31 @@ import { createLifeState } from "./state";
 import type { LifeState } from "./types";
 
 /**
- * Full mock heartbeat (P5-3):
- * START → orchestrator → turn_guide → surveyor → translator → interaction → self → END
+ * Full mock heartbeat (P5-3…P5-5):
+ * START → orchestrator → turn_guide → surveyor → translator → interaction → self → death_keeper → END
  */
 export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
+  const entryStore =
+    options.entryStore ?? new MemoryEntryCheckpointStore();
+  const orchestrator = createOrchestratorNode(entryStore);
+  const deathKeeper = createDeathKeeperNode(entryStore);
+
   const builder = new StateGraph(LifeStateAnnotation)
-    .addNode("orchestrator", orchestratorNode)
+    .addNode("orchestrator", orchestrator)
     .addNode("turn_guide", turnGuideNode)
     .addNode("surveyor", surveyorNode)
     .addNode("translator", translatorNode)
     .addNode("interaction", interactionNode)
     .addNode("self", selfNode)
+    .addNode("death_keeper", deathKeeper)
     .addEdge(START, "orchestrator")
     .addEdge("orchestrator", "turn_guide")
     .addEdge("turn_guide", "surveyor")
     .addEdge("surveyor", "translator")
     .addEdge("translator", "interaction")
     .addEdge("interaction", "self")
-    .addEdge("self", END);
+    .addEdge("self", "death_keeper")
+    .addEdge("death_keeper", END);
 
   return options.checkpointer
     ? builder.compile({ checkpointer: options.checkpointer })

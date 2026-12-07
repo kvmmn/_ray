@@ -5,17 +5,18 @@
 ## زنجیره
 
 ```
-START → orchestrator → turn_guide → surveyor → translator → interaction → self → END
+START → orchestrator → turn_guide → surveyor → translator → interaction → self → death_keeper → END
 ```
 
-| گره | کار در P5-3 |
+| گره | کار |
 | --- | --- |
-| orchestrator | اگر Turn نباشد، از سر صف دنیا وارد می‌شود |
-| turn_guide | **P5-4:** ماندن/ترک با تازگی و سقف هفته — [`turn-guide.md`](turn-guide.md) |
+| orchestrator | ورود از صف + اسنپ‌شات ورود (P5-5) |
+| turn_guide | **P5-4:** ماندن/ترک — [`turn-guide.md`](turn-guide.md) |
 | surveyor | stub (SignalMap هنوز روی LifeState نیست) |
 | translator | stub؛ perturbation از `mediumId` ساخته می‌شود |
 | interaction | `createMockEngine` + `applyGeneShiftsToGenome` |
 | self | یک `step` با RNG سیدشده روی Body |
+| death_keeper | **P5-5:** مرگ و rollback — [`death-keeper.md`](death-keeper.md) |
 
 بدون شبکه و بدون GPU. خروجی قطعی است.
 
