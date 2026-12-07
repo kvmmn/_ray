@@ -1,43 +1,41 @@
-# Next task: P10-1 — Seven-day automatic trial on crimson-reef
+# Next task: P10-2 — Kawe review of trial outputs
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P10-2** (Kawe review of outputs). Phase 9 is complete.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P10-3** (wipe trial life branch / start day 1). Phase 10 is in progress (1/4 after P10-1).
 
-**Phase:** 10, Formal birth  ·  **Depends on:** P9-4 (phase 9 done)  ·  **Size:** large
+**Phase:** 10, Formal birth  ·  **Depends on:** P10-1 (seven-day trial)  ·  **Size:** medium (mostly Kawe + light tooling)
 
 ## Why
 
-Before real day 1, Ray must survive seven consecutive automated days on `crimson-reef` (mock or live stack as available) with archives, frames/gates, and failures fixed — proof the life loop holds.
+The seven-day mock trial proves the loop. Kawe must look at the outputs (journal snippets, frames if any, trial report, weekly sheet / reactions) and confirm or request tuning before real day 1.
 
 ## Context
 
 ```
-docs/DEVELOPMENT.md                    # P10-1 acceptance
-docs/notes/life-yml.md
-docs/notes/run-day.md
-docs/notes/quality-gates.md
-docs/notes/sim-30d.md
-.github/workflows/life.yml
-src/nest/day.ts
-src/nest/sim.ts
+docs/notes/seven-day-trial.md
+docs/fixtures/weekly-sheet/
+docs/notes/kawe-reaction.md
+docs/architecture/07-quality.md
+tmp/trial-7d/ or CI artifact from P10-1
 ```
 
-Acceptance from DEVELOPMENT: 7 of 7 days succeed or errors fixed.
+Acceptance from DEVELOPMENT: Kawe confirmation.
 
 ## Steps
 
-1. Define a seven-day trial harness (script and/or workflow_dispatch) that runs days 1…7 on `crimson-reef`, writing archives under a clear trial path (temp or `life` trial prefix — document which).
-2. Ensure quality gates / notify / journal paths that already exist are exercised or stubbed safely without secrets in CI.
-3. Add a test or CI job that proves seven consecutive successful mock days (or documents live requirements for Kawe).
-4. Tick **P10-1**, phase 10 → ۱/۴; rewrite NEXT for **P10-2**.
+1. Produce a short review packet (paths + checklist) Kawe can open: trial-report, sample day archives, how to re-run `npm run trial-7d`.
+2. Record Kawe’s decision in-repo (decision note or checklist tick) — if blocked, list concrete fixes as follow-ups without inventing Kawe’s opinion.
+3. Tick **P10-2** only when the packet exists and the docs state what Kawe must confirm; if Kawe has not signed off in-chat/repo, leave a clear “awaiting Kawe” note in DEVELOPMENT risks and still ship the packet.
+4. Rewrite NEXT for **P10-3**.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: seven consecutive successful trial days (mock path in CI)
+npm run trial-7d -- --trial-dir tmp/trial-7d --beats 2
+# Plus: review packet / checklist committed for Kawe
 ```
 
 ## Out of scope
 
-- Kawe aesthetic sign-off (P10-2), wiping trial life branch (P10-3), calendar checkpoint (P10-4).
+- Deleting the trial life branch (P10-3), calendar three-month checkpoint (P10-4).

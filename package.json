@@ -19,6 +19,7 @@
     "kawe-note": "node scripts/kawe-note.mjs",
     "kawe-react": "node scripts/kawe-react.mjs",
     "weekly-sheet": "node scripts/weekly-sheet.mjs",
+    "trial-7d": "node scripts/trial-7d.mjs",
     "test:nest": "npm --prefix nest test",
     "test:nest:e2e": "npm --prefix nest run test:e2e"
   },
