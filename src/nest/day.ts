@@ -1,9 +1,10 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { JsonlArchivist } from "../archive/archivist";
 import { openLifeCheckpointer } from "./checkpointer";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import { runHeartbeat } from "./heartbeat";
-import { createLifeState } from "./state";
+import { createLifeState, serializeLifeState } from "./state";
 import type { LifeState } from "./types";
 
 /** Default slow-clock beats in one local day (architecture: start with 6). */
@@ -22,6 +23,8 @@ export type RunDayOptions = {
   threadId?: string;
   /** Seed LifeState (tests); otherwise created fresh. */
   seed?: LifeState;
+  /** Optional path to write final LifeState JSON (for quality gates). */
+  stateOutPath?: string;
 };
 
 export type RunDayResult = {
@@ -74,6 +77,11 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
     });
   }
 
+  if (options.stateOutPath?.trim()) {
+    mkdirSync(dirname(options.stateOutPath), { recursive: true });
+    writeFileSync(options.stateOutPath, serializeLifeState(state));
+  }
+
   const lineage = archivist.getLineage();
   return {
     beats,
@@ -92,6 +100,7 @@ export type DayCliOptions = {
   beats: number;
   archiveDir: string;
   checkpointPath?: string;
+  stateOutPath?: string;
   help: boolean;
 };
 
@@ -105,6 +114,7 @@ export const DAY_USAGE = [
   "  --archive-dir <path>  Output dir for events.jsonl + lineage.json",
   "                        (default: tmp/day)",
   "  --checkpoint <path>   Optional SQLite checkpointer file",
+  "  --state-out <path>    Write final LifeState JSON (quality gates)",
   "  -h, --help            Show this help",
 ].join("\n");
 
@@ -112,6 +122,7 @@ export function parseDayArgs(argv: string[]): DayCliOptions {
   let beats = DEFAULT_DAY_BEATS;
   let archiveDir = "tmp/day";
   let checkpointPath: string | undefined;
+  let stateOutPath: string | undefined;
   let help = false;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -141,10 +152,16 @@ export function parseDayArgs(argv: string[]): DayCliOptions {
       checkpointPath = raw;
       continue;
     }
+    if (arg === "--state-out") {
+      const raw = argv[++i];
+      if (!raw) throw new Error("--state-out requires a path");
+      stateOutPath = raw;
+      continue;
+    }
     throw new Error(`Unknown argument: ${arg}`);
   }
 
-  return { beats, archiveDir, checkpointPath, help };
+  return { beats, archiveDir, checkpointPath, stateOutPath, help };
 }
 
 export function formatDaySummary(result: RunDayResult): string {

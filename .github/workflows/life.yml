@@ -60,11 +60,13 @@ jobs:
           mkdir -p \
             "$GITHUB_WORKSPACE/life/events" \
             "$GITHUB_WORKSPACE/life/state" \
-            "$GITHUB_WORKSPACE/life/frames"
+            "$GITHUB_WORKSPACE/life/frames" \
+            "$GITHUB_WORKSPACE/life/journal"
           npm run day -- \
             --beats 6 \
             --archive-dir "$GITHUB_WORKSPACE/life/events" \
-            --checkpoint "$GITHUB_WORKSPACE/life/state/life-checkpoints.sqlite"
+            --checkpoint "$GITHUB_WORKSPACE/life/state/life-checkpoints.sqlite" \
+            --state-out "$GITHUB_WORKSPACE/life/state/life-state.json"
 
       - name: Render daily frame (world + Ray)
         working-directory: code
@@ -79,6 +81,19 @@ jobs:
           npm run daily-video -- \
             --archive-dir "$GITHUB_WORKSPACE/life/events" \
             --out-dir "$GITHUB_WORKSPACE/life/frames"
+
+      - name: Daily quality gates
+        working-directory: code
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          npm run quality-gates -- \
+            --state "$GITHUB_WORKSPACE/life/state/life-state.json" \
+            --frames-dir "$GITHUB_WORKSPACE/life/frames" \
+            --date "$DATE" \
+            --report "$GITHUB_WORKSPACE/life/journal/${DATE}.gates.json" \
+            --video-seconds 4 \
+            --unpublish-on-fail \
+            --allow-fail
 
       - name: Commit and push life memory
         working-directory: life
