@@ -27,6 +27,7 @@
 - **P6-5:** دروازه‌های کیفیت روزانه — [`quality-gates.md`](quality-gates.md)
 - **P6-6:** تلاش دوباره و روز آرام — [`quiet-day.md`](quiet-day.md)
 - **P6-7:** خبر روزانه به کاوه — [`notify.md`](notify.md)
-- **P6-8:** زنده نگه‌داشتن زمان‌بند
+- **P6-8:** زنده نگه‌داشتن زمان‌بند — [`scheduler-keepalive.md`](scheduler-keepalive.md)
+- **P6-9:** ممیزی اسرار
 
 </div>
