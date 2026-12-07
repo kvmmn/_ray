@@ -130,15 +130,48 @@ describe("respondWithBudget (P4-7)", () => {
       ok: false,
       quiet: "quota",
       detail: "daily GPU budget exhausted",
+      attempts: 0,
+      spentSec: 0,
     });
     expect(respond).not.toHaveBeenCalled();
     expect(budget.spent()).toBe(60);
   });
 
-  it("turns engine failures into quiet day and still records spend", async () => {
+  it("retries once on retryable failure then quiets, spending twice", async () => {
+    let calls = 0;
+    const engine: InteractionEngine = {
+      id: "flaky",
+      respond: async () => {
+        calls += 1;
+        throw new CellGemmaRequestError("transient", { retryable: true });
+      },
+    };
+    const budget = new GpuBudget({
+      now: () => Date.parse("2026-12-07T12:00:00Z"),
+    });
+    const result = await respondWithBudget(
+      engine,
+      sampleGenome(),
+      perturbation,
+      budget,
+      { retries: 1 },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.quiet).toBe("space_error");
+      expect(result.attempts).toBe(2);
+      expect(result.spentSec).toBe(120);
+    }
+    expect(calls).toBe(2);
+    expect(budget.spent()).toBe(120);
+  });
+
+  it("does not retry non-retryable errors", async () => {
+    let calls = 0;
     const engine: InteractionEngine = {
       id: "fail",
       respond: async () => {
+        calls += 1;
         throw new CellGemmaRequestError("Space exploded", {
           retryable: false,
         });
@@ -152,12 +185,16 @@ describe("respondWithBudget (P4-7)", () => {
       sampleGenome(),
       perturbation,
       budget,
+      { retries: 1 },
     );
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.quiet).toBe("space_error");
       expect(result.detail).toMatch(/exploded/);
+      expect(result.attempts).toBe(1);
+      expect(result.spentSec).toBe(60);
     }
+    expect(calls).toBe(1);
     expect(budget.spent()).toBe(60);
   });
 

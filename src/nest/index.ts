@@ -75,8 +75,10 @@ export {
 } from "./entry-checkpoints";
 export {
   createDeathKeeperNode,
+  createInteractionNode,
   createOrchestratorNode,
   deathKeeperNode,
+  forceQuietFromEnv,
   interactionNode,
   orchestratorNode,
   perturbationFromTurn,
@@ -84,6 +86,7 @@ export {
   surveyorNode,
   translatorNode,
   turnGuideNode,
+  type InteractionNodeOptions,
 } from "./nodes";
 export {
   NOVELTY_STAGNATION_WINDOW,

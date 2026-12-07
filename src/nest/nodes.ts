@@ -1,6 +1,11 @@
 import { applyGeneShiftsToGenome } from "../engines/gene-shifts";
+import { GpuBudget, type QuietDayReason } from "../engines/gpu-budget";
 import { createMockEngine } from "../engines/mock";
-import type { Perturbation } from "../engines/types";
+import {
+  respondWithBudget,
+  type BudgetedContactQuiet,
+} from "../engines/respond-with-budget";
+import type { InteractionEngine, Perturbation } from "../engines/types";
 import { createSelfState, step } from "../self/step";
 import type { Body } from "../self/types";
 import { applyDeathKeeper } from "./death-keeper";
@@ -95,23 +100,105 @@ export function translatorNode(_state: LifeGraphState): Partial<LifeGraphState> 
   return {};
 }
 
-/**
- * Interaction: mock CellGemma → GeneShift[] → apply to inner strand.
- * No GPU / network.
- */
-export async function interactionNode(
-  state: LifeGraphState,
-): Promise<Partial<LifeGraphState>> {
-  const perturbation = perturbationFromTurn(state.turn);
-  if (perturbation.intensity <= 0) return {};
+export type InteractionNodeOptions = {
+  /** Default: deterministic mock (offline heartbeats). */
+  engine?: InteractionEngine;
+  /** Shared daily GPU budget; when omitted, a fresh uncapped budget is used. */
+  budget?: GpuBudget;
+  /** Extra Contact attempts after first failure (default 1). */
+  retries?: number;
+  /**
+   * Force quiet day without calling the engine
+   * (`true` → `space_error`, or an explicit QuietDayReason).
+   */
+  forceQuiet?: boolean | QuietDayReason;
+  /** Observer hook when inner Contact is skipped (P6-6). */
+  onQuiet?: (quiet: BudgetedContactQuiet, mediumId: string | null) => void;
+};
 
-  const engine = createMockEngine({ id: "heartbeat-mock" });
-  const shifts = await engine.respond(state.genome, perturbation);
-  if (shifts.length === 0) return {};
-
-  const genome = applyGeneShiftsToGenome(state.genome, shifts);
-  return { genome };
+function resolveForceQuiet(
+  force: boolean | QuietDayReason | undefined,
+): QuietDayReason | null {
+  if (force === undefined || force === false) return null;
+  if (force === true) return "space_error";
+  return force;
 }
+
+/** Env override: RAY_FORCE_QUIET=1|quota|space_error|config|timeout */
+export function forceQuietFromEnv(
+  env: Record<string, string | undefined> = process.env,
+): QuietDayReason | null {
+  const raw = env.RAY_FORCE_QUIET?.trim().toLowerCase();
+  if (!raw) return null;
+  if (raw === "1" || raw === "true" || raw === "yes") return "space_error";
+  if (
+    raw === "quota" ||
+    raw === "space_error" ||
+    raw === "config" ||
+    raw === "timeout"
+  ) {
+    return raw;
+  }
+  return "space_error";
+}
+
+/**
+ * Interaction: budgeted CellGemma (or mock) → GeneShift[] → inner strand.
+ * On quiet day: no GeneShift; outer/self still run downstream.
+ */
+export function createInteractionNode(options: InteractionNodeOptions = {}) {
+  const engine = options.engine ?? createMockEngine({ id: "heartbeat-mock" });
+  const retries = options.retries ?? 1;
+
+  return async function interactionNode(
+    state: LifeGraphState,
+  ): Promise<Partial<LifeGraphState>> {
+    const perturbation = perturbationFromTurn(state.turn);
+    if (perturbation.intensity <= 0) return {};
+
+    const forced =
+      resolveForceQuiet(options.forceQuiet) ?? forceQuietFromEnv();
+    if (forced) {
+      const quiet: BudgetedContactQuiet = {
+        ok: false,
+        quiet: forced,
+        detail: "forced quiet day",
+        attempts: 0,
+        spentSec: 0,
+      };
+      options.onQuiet?.(quiet, state.turn?.mediumId ?? null);
+      return {};
+    }
+
+    const budget =
+      options.budget ??
+      new GpuBudget({
+        // Offline mock path: effectively unlimited so gene shifts still apply.
+        capSec: 1_000_000,
+        reserveSec: 60,
+      });
+
+    const result = await respondWithBudget(
+      engine,
+      state.genome,
+      perturbation,
+      budget,
+      { retries },
+    );
+
+    if (!result.ok) {
+      options.onQuiet?.(result, state.turn?.mediumId ?? null);
+      return {};
+    }
+    if (result.shifts.length === 0) return {};
+
+    const genome = applyGeneShiftsToGenome(state.genome, result.shifts);
+    return { genome };
+  };
+}
+
+/** Default interaction node (mock engine, unlimited budget). */
+export const interactionNode = createInteractionNode();
 
 /**
  * Self: one seeded slow-clock step on Body (membrane tendencies).

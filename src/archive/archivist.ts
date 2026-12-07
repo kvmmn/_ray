@@ -9,7 +9,8 @@ import {
   writeLineageIndex,
 } from "./jsonl";
 import { eventsFromHeartbeatDiff } from "./record";
-import type { ArchiveEvent, LineageIndex } from "./types";
+import type { QuietDayReason } from "../engines/gpu-budget";
+import type { ArchiveEvent, LineageIndex, QuietDayArchiveEvent } from "./types";
 
 export type JsonlArchivistOptions = {
   /** Directory that will hold `events.jsonl` + `lineage.json`. */
@@ -47,6 +48,26 @@ export class JsonlArchivist {
     const events = eventsFromHeartbeatDiff(before, after);
     for (const event of events) this.append(event);
     return events;
+  }
+
+  /** Record that inner Contact fell back to quiet day (P6-6). */
+  recordQuietDay(input: {
+    reason: QuietDayReason;
+    mediumId?: string | null;
+    detail?: string;
+    attempts?: number;
+  }): QuietDayArchiveEvent {
+    const event: QuietDayArchiveEvent = {
+      id: `quiet_day-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      at: new Date().toISOString(),
+      kind: "quiet_day",
+      reason: input.reason,
+      mediumId: input.mediumId ?? null,
+      ...(input.detail ? { detail: input.detail } : {}),
+      ...(input.attempts !== undefined ? { attempts: input.attempts } : {}),
+    };
+    this.append(event);
+    return event;
   }
 
   readEvents(): ArchiveEvent[] {

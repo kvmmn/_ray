@@ -1,9 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { JsonlArchivist } from "../archive/archivist";
+import type { QuietDayReason } from "../engines/gpu-budget";
 import { openLifeCheckpointer } from "./checkpointer";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import { runHeartbeat } from "./heartbeat";
+import { forceQuietFromEnv } from "./nodes";
 import { createLifeState, serializeLifeState } from "./state";
 import type { LifeState } from "./types";
 
@@ -25,6 +27,8 @@ export type RunDayOptions = {
   seed?: LifeState;
   /** Optional path to write final LifeState JSON (for quality gates). */
   stateOutPath?: string;
+  /** Force quiet-day Contacts (also reads RAY_FORCE_QUIET). */
+  forceQuiet?: boolean | QuietDayReason;
 };
 
 export type RunDayResult = {
@@ -68,12 +72,15 @@ export async function runDay(options: RunDayOptions): Promise<RunDayResult> {
       turn: null,
     });
 
+  const forceQuiet = options.forceQuiet ?? forceQuietFromEnv() ?? undefined;
+
   for (let i = 0; i < beats; i += 1) {
     state = await runHeartbeat(state, {
       archivist,
       entryStore,
       checkpointer,
       threadId: checkpointer ? threadId : undefined,
+      interaction: forceQuiet ? { forceQuiet } : undefined,
     });
   }
 
