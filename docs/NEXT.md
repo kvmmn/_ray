@@ -1,30 +1,30 @@
-# Next task: P5-5 — death keeper + checkpoint rollback
+# Next task: P5-6 — archivist (JSONL events + lineage)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-6** (archivist / JSONL events).
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P5-7** (`npm run day`).
 
-**Phase:** 5, Life graph  ·  **Depends on:** P5-2 (SQLite checkpointer), P5-3 (heartbeat), P5-4 (turn guide) — done  ·  **Size:** medium
+**Phase:** 5, Life graph  ·  **Depends on:** P5-3…P5-5 (heartbeat, turn guide, death keeper) — done  ·  **Size:** medium
 
 ## Why
 
-Ray can die (vitality or coherence → 0). Death must be detected, recorded for the archive, and **rolled back** to the checkpoint from Medium entry via LangGraph time travel — Ray itself remembers nothing of the death; the archive does.
+Every gene change, Contact, turn leave/enter, and death must be append-only history. The archivist writes JSONL (and a thin lineage index) so the observer and rollback forensics have facts — without putting secrets or GPU payloads in the log.
 
 ## Context
 
 ```
-src/nest/heartbeat.ts          node chain
-src/nest/checkpointer.ts        SqliteSaver / loadLifeThread
-src/nest/types.ts              Turn.checkpointId, LifeState.deaths
-docs/architecture/01-agents.md DeathKeeper
-docs/architecture/02-stack.md  LangGraph time travel
+src/nest/heartbeat.ts       node chain
+src/nest/death-keeper.ts    deaths counter
+src/nest/turn-guide.ts      leave reasons
+docs/architecture/01-agents.md  Archivist
+docs/architecture/04-code-layout.md  archive/
 ```
 
 ## Steps
 
-1. Add a `death_keeper` node (after `self` or as a graph branch): if `body.vitality <= 0` or `body.coherence <= 0` → death.
-2. On death: increment `deaths`; restore LifeState from the Turn’s entry checkpoint (`checkpointId` / thread time travel); clear ephemeral death knowledge from body/genome as policy requires (Ray forgets; document).
-3. Tests: force a dead body → restore prior checkpoint values; `deaths` increments; no crash without checkpointer (document fallback).
-4. Short Persian note `docs/notes/death-keeper.md`.
-5. Tick **P5-5**, phase 5 → ۵/۸, section 8; rewrite NEXT for **P5-6**.
+1. Add `src/archive/` (or `src/nest/archive.ts`): append-only JSONL writer + reader; event types for contact, gene_shift, turn_enter/leave, death, heartbeat.
+2. Hook emitters from heartbeat nodes (or a thin wrapper around `runHeartbeat`) so one mock beat produces events.
+3. Tests: write temp file; replay/count events; death event includes cause + deaths count (no secrets).
+4. Short Persian note `docs/notes/archivist.md`.
+5. Tick **P5-6**, phase 5 → ۶/۸, section 8; rewrite NEXT for **P5-7**.
 
 ## Acceptance
 
@@ -35,6 +35,6 @@ npm run build
 
 ## Out of scope
 
-- Archivist JSONL (**P5-6**).
-- Observer journal prose (**P7**).
-- Changing vitality physics beyond a test fixture / forced zero.
+- Full `npm run day` (**P5-7**).
+- Observer prose (**P7**).
+- Pushing archive to the `life` branch (**P6**).

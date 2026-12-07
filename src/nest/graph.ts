@@ -7,6 +7,7 @@ import {
 } from "@langchain/langgraph";
 import type { Genome } from "../genome/types";
 import type { Body } from "../self/types";
+import type { EntryCheckpointStore } from "./entry-checkpoints";
 import { hydrateLifeState } from "./hydrate";
 import { lifeThreadConfig } from "./checkpointer";
 import { createLifeState } from "./state";
@@ -54,6 +55,11 @@ export function nestIdentity(_state: LifeGraphState): Partial<LifeGraphState> {
 export type CreateLifeGraphOptions = {
   /** When set, each node writes a SQLite (or other) checkpoint. */
   checkpointer?: BaseCheckpointSaver;
+  /**
+   * Pre-Medium-entry snapshots for DeathKeeper rollback (P5-5).
+   * Heartbeat graphs create a memory store when omitted.
+   */
+  entryStore?: EntryCheckpointStore;
 };
 
 /** Empty nest graph from P5-1 (identity only). Prefer `createHeartbeatGraph` for life. */

@@ -3,7 +3,10 @@ import { createMockEngine } from "../engines/mock";
 import type { Perturbation } from "../engines/types";
 import { createSelfState, step } from "../self/step";
 import type { Body } from "../self/types";
+import { applyDeathKeeper } from "./death-keeper";
+import type { EntryCheckpointStore } from "./entry-checkpoints";
 import type { LifeGraphState } from "./graph";
+import { cloneLifeState } from "./state";
 import { decideTurnGuide } from "./turn-guide";
 import type { Turn } from "./types";
 
@@ -21,23 +24,53 @@ export function perturbationFromTurn(turn: Turn | null): Perturbation {
 
 /**
  * Orchestrator: open a Turn from the queue head when Ray has none.
- * Real scheduling / multi-beat days come in later phases.
+ * When an entry store is provided, snapshot pre-entry LifeState for DeathKeeper.
  */
-export function orchestratorNode(
-  state: LifeGraphState,
-): Partial<LifeGraphState> {
-  if (state.turn) return {};
-  const head = state.queue[0];
-  if (!head) return {};
-  const turn: Turn = {
-    mediumId: head,
-    enteredAt: "1970-01-01T00:00:00.000Z",
-    checkpointId: "turn-enter",
-    day: 1,
-    novelty: [],
+export function createOrchestratorNode(store?: EntryCheckpointStore | null) {
+  return function orchestratorNode(
+    state: LifeGraphState,
+  ): Partial<LifeGraphState> {
+    if (state.turn) return {};
+    const head = state.queue[0];
+    if (!head) return {};
+
+    const checkpointId = store
+      ? store.save(cloneLifeState({ ...state, turn: null }))
+      : "turn-enter";
+
+    const turn: Turn = {
+      mediumId: head,
+      enteredAt: "1970-01-01T00:00:00.000Z",
+      checkpointId,
+      day: 1,
+      novelty: [],
+    };
+    return { turn };
   };
-  return { turn };
 }
+
+/** Default orchestrator without an entry store (empty / unit graphs). */
+export const orchestratorNode = createOrchestratorNode(null);
+
+/** DeathKeeper graph node — rolls back on vitality/coherence collapse. */
+export function createDeathKeeperNode(store?: EntryCheckpointStore | null) {
+  return function deathKeeperNode(
+    state: LifeGraphState,
+  ): Partial<LifeGraphState> {
+    const result = applyDeathKeeper(state, store ?? null);
+    if (!result.died) return {};
+    const next = result.state;
+    return {
+      body: next.body,
+      genome: next.genome,
+      turn: next.turn,
+      queue: next.queue,
+      deaths: next.deaths,
+    };
+  };
+}
+
+export const deathKeeperNode = createDeathKeeperNode(null);
 
 /**
  * Turn guide (P5-4): stay / leave from novelty stagnation or week cap.

@@ -21,6 +21,20 @@ export {
 } from "./heartbeat";
 export { hydrateLifeState } from "./hydrate";
 export {
+  applyDeathKeeper,
+  deathCause,
+  isDead,
+  type DeathCause,
+  type DeathKeeperResult,
+} from "./death-keeper";
+export {
+  MemoryEntryCheckpointStore,
+  type EntryCheckpointStore,
+} from "./entry-checkpoints";
+export {
+  createDeathKeeperNode,
+  createOrchestratorNode,
+  deathKeeperNode,
   interactionNode,
   orchestratorNode,
   perturbationFromTurn,
