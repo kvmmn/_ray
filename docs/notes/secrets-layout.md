@@ -104,5 +104,6 @@ HF Space ZeroGPU  (spaces/cellgemma-ray)  ← runtime جدا؛ وزن مدل آ�
 - معماری روزانه (محل اجرا): `docs/architecture/05-daily-life.md`
 - محدودیت‌ها: `docs/constraints.md`
 - Q-08 در `docs/DEVELOPMENT.md` §۷
+- ممیزی نشتی ریپو (P6-9): [`secrets-audit.md`](secrets-audit.md)
 
 </div>

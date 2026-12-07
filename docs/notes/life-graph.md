@@ -28,6 +28,7 @@
 - **P6-6:** تلاش دوباره و روز آرام — [`quiet-day.md`](quiet-day.md)
 - **P6-7:** خبر روزانه به کاوه — [`notify.md`](notify.md)
 - **P6-8:** زنده نگه‌داشتن زمان‌بند — [`scheduler-keepalive.md`](scheduler-keepalive.md)
-- **P6-9:** ممیزی اسرار
+- **P6-9:** ممیزی اسرار — [`secrets-audit.md`](secrets-audit.md)
+- **فاز ۷:** ناظر و دفترچه (P7-1…)
 
 </div>

@@ -1,41 +1,46 @@
-# Next task: P6-9 — secrets stay out of the repo
+# Next task: P7-1 — observer agent (Gemma / Gemini free tier)
 
-> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P7-1** (observer agent) — first task of phase 7.
+> Any agent: this is the only task to do now. When done, follow step 5 of `AGENTS.md` and rewrite this file for **P7-2** (fact-check journal numbers) — next task of phase 7.
 
-**Phase:** 6, Daily automation  ·  **Depends on:** P6-8 (scheduler keep-alive) — done  ·  **Size:** small
+**Phase:** 7, Observer & journal  ·  **Depends on:** P6-9 (secrets audit) — done  ·  **Size:** medium
 
 ## Why
 
-Daily life and future observer/GPU paths need keys in GitHub Secrets / Cursor Secrets only. Confirm nothing secret is committed, and document the checklist so Kawe can re-run the search anytime.
+Each day needs a short written journal page from the Observer. Start with a free Gemma path via Gemini API (or a Space fallback), producing one page from a day’s archive events — no paid services without Kawe’s decision.
 
 ## Context
 
 ```
-docs/notes/secrets-layout.md
-docs/constraints.md
+docs/architecture/03-observer-journal.md
+docs/architecture/01-agents.md
 docs/architecture/05-daily-life.md
-.github/workflows/life.yml
-.github/workflows/ci.yml
+docs/notes/secrets-layout.md
+docs/notes/secrets-audit.md
+src/archive/          events JSONL from life days
+life/journal/         destination for pages (on life branch)
+Q-05 in DEVELOPMENT.md
 ```
 
-Acceptance from DEVELOPMENT: search audit — no keys in code.
+Acceptance from DEVELOPMENT: one journal page from one day’s events.
 
 ## Steps
 
-1. Search the tree for common leak patterns (`HF_TOKEN=`, `sk-`, `ghp_`, `AKIA`, private key headers, `.env` committed, etc.). Fix any real leak; never print secret values.
-2. Write Persian note `docs/notes/secrets-audit.md` with the commands used, results, and what still belongs only in GitHub/Cursor Secrets for phase 6+.
-3. Tick **P6-9**, phase 6 → ۹/۹ (done), section 8; rewrite NEXT for **P7-1**.
+1. Sketch a minimal Observer client (`src/agents/observer/` or similar) that reads archive events for a date and calls Gemma via Gemini free tier when `GEMINI_API_KEY` is set; document Space fallback if used.
+2. Emit one Markdown journal page (draft template ok; full template is **P7-3**). Do not commit real API keys.
+3. Unit-test with a fixture / mock model so CI needs no secret; optional live smoke only when key present.
+4. Persian note `docs/notes/observer.md`; tick **P7-1**, phase 7 → ۱/۵; rewrite NEXT for **P7-2**. Update Q-05 if you learn free-tier limits.
 
 ## Acceptance
 
 ```bash
 npm test
 npm run build
-# Plus: documented search with zero committed secrets
+# Plus: one generated journal page from fixture events (mock ok in CI)
 ```
 
 ## Out of scope
 
-- Populating every GitHub Secret value (Kawe’s dashboard).
-- Observer / Gemma wiring (**P7**).
-- Nest Vercel env (**P8**).
+- Hard fact-check of every number (**P7-2**).
+- Final journal template polish (**P7-3**).
+- Kawe’s own notes UI (**P7-4**).
+- Auto-fallback journal without model (**P7-5**).
