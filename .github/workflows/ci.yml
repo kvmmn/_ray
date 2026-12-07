@@ -19,8 +19,11 @@ jobs:
       # daily-video unit test needs ffmpeg/ffprobe (P6-4)
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm ci
+      - run: npm --prefix nest ci
       - run: npm test
+      - run: npm run test:nest
       - run: npm run build
+      - run: npm --prefix nest run build
 
   golden-render:
     name: World engine (golden render)

@@ -11,7 +11,7 @@
 1. **هرگز commit نکن** — نه `.env`، نه مقدار در کد، نه در PR، نه در چت.
 2. **هر مصرف‌کننده یک انبار پایدار دارد** — Agentها → Cursor Secrets؛ Actions → GitHub Secrets؛ Nest وب → Vercel Env؛ خود Space → تنظیمات HF Space در صورت نیاز.
 3. **همان نام در همه‌جا** مگر سرویس قرارداد دیگری بخواهد (مثلاً `HUGGING_FACE_HUB_TOKEN` فقط به‌عنوان alias خوانده می‌شود؛ canonical = `HF_TOKEN`).
-4. Nest روی Vercel ساخته شد (**P8-1**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). Envهای حساس هنوز برای P8-2+‌اند.
+4. Nest روی Vercel (**P8-1/P8-2**): پروژه‌ی `ray-nest` / Root=`nest` — [`nest-vercel.md`](nest-vercel.md). رمز ورود = `NEST_PASSWORD` فقط در Vercel Env.
 
 ## جدول اصلی
 
@@ -67,9 +67,13 @@ CI فعلی (`.github/workflows/ci.yml`) **هیچ سری نیاز ندارد** �
 
 پروژه: **`ray-nest`** (`prj_rZDHF2mgh8iPPYkgu00FWz6SBhm7`) · Root Directory: `nest` · URL: https://ray-nest-kercel274.vercel.app
 
+| نام | هدف | وضعیت |
+| --- | --- | --- |
+| `NEST_PASSWORD` | ورود اپ (P8-2)؛ کوکی `ray_nest_session` | **الان لازم** — کاوه در Vercel Env می‌گذارد |
+
 1. Project → Settings → Environment Variables.
-2. برای Production / Preview فقط نام‌های لازم Nest را بگذار (رمز ورود = P8-2؛ نه همه‌ی GPU secrets مگر Nest واقعاً بخواند).
-3. نام‌های محتمل آینده: رمز Nest، `GEMINI_API_KEY` اگر ناظر از Nest صدا زده شود، Langfuse، و در صورت نیاز `HF_TOKEN` + `CELLGEMMA_SPACE`.
+2. برای Production / Preview فقط نام‌های لازم Nest را بگذار (نه همه‌ی GPU secrets مگر Nest واقعاً بخواند).
+3. نام‌های محتمل آینده: `GEMINI_API_KEY` اگر ناظر از Nest صدا زده شود، Langfuse، و در صورت نیاز `HF_TOKEN` + `CELLGEMMA_SPACE`.
 4. **هرگز** مقدار را در ریپو یا چت نگذار؛ داشبورد Vercel یا `vercel env add`.
 
 `bind-app-secrets` برای اپ publishشده‌ی Cursor جداست و نام‌های رزرو (`VERCEL_*`, `NEXT_PUBLIC_*`, …) را قبول نمی‌کند — برای Nest روی Vercel از Env خود Vercel استفاده کن.

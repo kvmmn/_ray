@@ -1,9 +1,14 @@
 {
   "name": "ray-nest",
   "private": true,
-  "version": "0.0.1",
-  "description": "Ray nest (Vercel Hobby shell) — P8-1",
+  "version": "0.0.2",
+  "type": "module",
+  "description": "Ray nest (Vercel Hobby shell) — P8-2 gated",
   "scripts": {
-    "build": "mkdir -p dist && cp index.html styles.css main.js dist/"
+    "build": "mkdir -p dist && cp index.html home.html styles.css main.js gate.js dist/",
+    "test": "node --test lib/gate.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^2.2.13"
   }
 }
