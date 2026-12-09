@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "at": "2026-12-09T19:06:44.988Z",
+  "checks": [
+    {
+      "id": "body.vitality",
+      "ok": true,
+      "detail": "vitality=0.6219656567962115"
+    },
+    {
+      "id": "body.warmth",
+      "ok": true,
+      "detail": "warmth=0.48"
+    },
+    {
+      "id": "body.tension",
+      "ok": true,
+      "detail": "tension=0.14591035495781077"
+    },
+    {
+      "id": "body.curiosity",
+      "ok": true,
+      "detail": "curiosity=0.55"
+    },
+    {
+      "id": "body.coherence",
+      "ok": true,
+      "detail": "coherence=0.7174099984032991"
+    },
+    {
+      "id": "body.x",
+      "ok": true,
+      "detail": "x=0.508601506102233"
+    },
+    {
+      "id": "body.y",
+      "ok": true,
+      "detail": "y=0.5142876473841717"
+    },
+    {
+      "id": "body.vitality_coherence_finite",
+      "ok": true,
+      "detail": "vitality=0.6219656567962115 coherence=0.7174099984032991"
+    },
+    {
+      "id": "body.scale",
+      "ok": true,
+      "detail": "scale=1.020408221704606"
+    },
+    {
+      "id": "body.form",
+      "ok": true,
+      "detail": "form.length=12"
+    },
+    {
+      "id": "inner.vocab",
+      "ok": true,
+      "detail": "all 8 genes known"
+    },
+    {
+      "id": "inner.length",
+      "ok": true,
+      "detail": "geneCount=8 band=[1,200]"
+    },
+    {
+      "id": "outer.gate",
+      "ok": true,
+      "warning": true,
+      "detail": "stub outer 4x4 — full NCA gate skipped"
+    },
+    {
+      "id": "genome.distance",
+      "ok": true,
+      "warning": true,
+      "detail": "no previous genome to compare"
+    },
+    {
+      "id": "still.exists",
+      "ok": true,
+      "detail": "/home/runner/work/_ray/_ray/life/frames/2026-12-09.png"
+    },
+    {
+      "id": "still.luma",
+      "ok": true,
+      "detail": "meanLuma=35.78 min=12"
+    },
+    {
+      "id": "video.exists",
+      "ok": true,
+      "detail": "/home/runner/work/_ray/_ray/life/frames/2026-12-09.mp4"
+    },
+    {
+      "id": "video.duration",
+      "ok": true,
+      "detail": "duration=4.000s expected≈4s"
+    }
+  ],
+  "unpublished": []
+}
