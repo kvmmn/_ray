@@ -1,11 +1,11 @@
 {
-  "eventCount": 228,
+  "eventCount": 247,
   "deaths": 0,
-  "lastEventId": "heartbeat-mxrhu63x-8eylk6",
+  "lastEventId": "heartbeat-mxswlumg-lcr2fo",
   "kinds": {
-    "turn_enter": 12,
-    "contact": 72,
-    "gene_shift": 72,
-    "heartbeat": 72
+    "turn_enter": 13,
+    "contact": 78,
+    "gene_shift": 78,
+    "heartbeat": 78
   }
 }
