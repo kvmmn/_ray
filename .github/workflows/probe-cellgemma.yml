@@ -1,0 +1,55 @@
+# One-shot manual/branch probe for R0-2: compare CellGemma Stage-1 prompts
+# using the repository HF_TOKEN secret (never printed or committed here).
+name: CellGemma Prompt Probe (R0-2)
+
+on:
+  push:
+    branches:
+      - feat/R0-live-architecture-rfc
+    paths:
+      - .github/workflows/probe-cellgemma.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cellgemma-prompt-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Live 4-call prompt probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run R0-2 prompt probe
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "ERROR: HF_TOKEN secret is empty or unavailable."
+            exit 1
+          fi
+          mkdir -p tmp
+          python3 tools/probe_cellgemma_prompts.py \
+            --out-json tmp/cellgemma-prompt-probe.json \
+            --out-md tmp/cellgemma-prompt-probe.md
+
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cellgemma-prompt-probe
+          path: |
+            tmp/cellgemma-prompt-probe.json
+            tmp/cellgemma-prompt-probe.md
+          retention-days: 14
