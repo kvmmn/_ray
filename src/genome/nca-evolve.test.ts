@@ -4,7 +4,9 @@ import { createInitialOuterStrand } from "./nca-initial";
 import {
   evaluateOuterGate,
   evolveOuter,
+  measureOuterMorphology,
   mutateOuterStrand,
+  scoreOuterFitness,
   selectOuterStrand,
 } from "./nca-evolve";
 import { formMae, outerStrandForm } from "./nca";
@@ -104,6 +106,96 @@ describe("outer strand evolution (P2-8)", () => {
     });
     expect([...again.outer.nca]).toEqual([...result.outer.nca]);
     expect([...again.outer.seed]).toEqual([...result.outer.seed]);
+    },
+    15_000,
+  );
+
+  it("measureOuterMorphology returns bounded descriptors", () => {
+    const morph = measureOuterMorphology(createInitialOuterStrand());
+    for (const value of [
+      morph.aliveMass,
+      morph.roughness,
+      morph.compactness,
+      morph.eccentricity,
+      morph.internalVariance,
+    ]) {
+      expect(Number.isFinite(value)).toBe(true);
+      expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThanOrEqual(1);
+    }
+    expect(morph.meanForm).toBeGreaterThan(0);
+  });
+
+  it("scoreOuterFitness returns -Infinity for failed gate and favors target match", () => {
+    const parent = createInitialOuterStrand();
+    const okGate = evaluateOuterGate(parent);
+    const failGate = { ...okGate, ok: false, reason: "empty" as const };
+    const morphA = {
+      aliveMass: 0.4,
+      meanForm: 0.45,
+      roughness: 0.85,
+      compactness: 0.25,
+      eccentricity: 0.5,
+      internalVariance: 0.4,
+    };
+    const morphB = {
+      aliveMass: 0.4,
+      meanForm: 0.45,
+      roughness: 0.1,
+      compactness: 0.9,
+      eccentricity: 0.1,
+      internalVariance: 0.4,
+    };
+    const stressed = { tension: 0.9, coherence: 0.2, noveltyWeight: 0 };
+    expect(scoreOuterFitness(morphA, failGate, parent, parent, stressed)).toBe(
+      -Infinity,
+    );
+    expect(scoreOuterFitness(morphA, okGate, parent, parent, stressed)).toBeGreaterThan(
+      scoreOuterFitness(morphB, okGate, parent, parent, stressed),
+    );
+  });
+
+  it(
+    "target-coupled evolveOuter separates high-tension vs high-coherence morphologies",
+    () => {
+      const parent = createInitialOuterStrand();
+      const mutate = {
+        weightFraction: 0.22,
+        weightNoise: 0.5,
+        seedNudgeChance: 0.8,
+        seedNudgeRadius: 4,
+      };
+      const stressed = evolveOuter(parent, createRng("evolve-target-couple"), {
+        generations: 10,
+        population: 10,
+        mutate,
+        target: {
+          tension: 0.95,
+          coherence: 0.15,
+          curiosity: 0.85,
+          noveltyWeight: 0.1,
+        },
+      });
+      const calm = evolveOuter(parent, createRng("evolve-target-couple"), {
+        generations: 10,
+        population: 10,
+        mutate,
+        target: {
+          tension: 0.05,
+          coherence: 0.95,
+          curiosity: 0.05,
+          noveltyWeight: 0.1,
+        },
+      });
+
+      expect(stressed.gate.ok).toBe(true);
+      expect(calm.gate.ok).toBe(true);
+
+      const stressedMorph = measureOuterMorphology(stressed.outer);
+      const calmMorph = measureOuterMorphology(calm.outer);
+
+      expect(stressedMorph.roughness).toBeGreaterThan(calmMorph.roughness);
+      expect(calmMorph.compactness).toBeGreaterThan(stressedMorph.compactness);
     },
     15_000,
   );

@@ -4,6 +4,7 @@ import { createLifeState } from "./state";
 import { turnGuideNode } from "./nodes";
 import {
   TURN_MAX_DAYS,
+  advanceTurnDay,
   appendTurnNovelty,
   decideTurnGuide,
   isNoveltyStagnant,
@@ -29,19 +30,56 @@ describe("turn guide policy (P5-4)", () => {
     expect(isNoveltyStagnant([0.9, 0.8, 0.7])).toBe(false);
   });
 
-  it("stays and advances day while novelty is fresh", () => {
+  it("stays without advancing day while novelty is fresh", () => {
     const state = createLifeState({
       queue: ["crimson-reef", "pale-shelf"],
       turn: turn({
         mediumId: "crimson-reef",
         day: 2,
         novelty: [0.8, 0.7],
+        visited: [{ x: 0.3, y: 0.4, kind: "calm_region", weight: 0.9 }],
+        entryProgramScores: {
+          proliferation: 0.1,
+          stress: 0.2,
+          motility: 0.3,
+          metabolism: 0.4,
+          apoptosis: 0.05,
+          differentiation: 0.5,
+        },
       }),
     });
     const decision = decideTurnGuide(state);
     expect(decision.action).toBe("stay");
-    expect(decision.turn?.day).toBe(3);
+    expect(decision.turn?.day).toBe(2);
+    expect(decision.turn?.visited).toEqual(state.turn?.visited);
+    expect(decision.turn?.entryProgramScores).toEqual(
+      state.turn?.entryProgramScores,
+    );
     expect(decision.queue).toEqual(["crimson-reef", "pale-shelf"]);
+  });
+
+  it("advances calendar day explicitly via advanceTurnDay without mutating input", () => {
+    const original = turn({
+      mediumId: "crimson-reef",
+      day: 1,
+      novelty: [0.5],
+      visited: [{ x: 0.2, y: 0.8, kind: "sharp_edge", weight: 0.6 }],
+      entryProgramScores: {
+        proliferation: 0.2,
+        stress: 0.1,
+        motility: 0.3,
+        metabolism: 0.4,
+        apoptosis: 0.1,
+        differentiation: 0.5,
+      },
+    });
+    const next = advanceTurnDay(original);
+    expect(next.day).toBe(2);
+    expect(original.day).toBe(1);
+    next.visited![0]!.weight = 0;
+    expect(original.visited![0]!.weight).toBe(0.6);
+    next.entryProgramScores!.stress = 1;
+    expect(original.entryProgramScores!.stress).toBe(0.1);
   });
 
   it("leaves on stagnant novelty and rotates queue for return-later", () => {

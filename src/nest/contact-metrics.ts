@@ -123,8 +123,13 @@ export async function recordContactMetrics(
       statusMessage: attrs.statusMessage,
     });
     obs.end();
-  } catch {
-    /* never break life for telemetry */
+  } catch (err) {
+    /* never break life for telemetry, but surface the failure loudly in logs */
+    console.warn(
+      `[langfuse] failed to emit ray.contact span: ${
+        err instanceof Error ? err.message : String(err)
+      }`,
+    );
   }
 }
 

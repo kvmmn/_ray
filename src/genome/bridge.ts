@@ -152,7 +152,45 @@ export const PROGRAM_MARKER_GENES: Readonly<Record<GeneProgram, readonly string[
     ],
   };
 
+/**
+ * Pathway-level HGNC gene-family patterns (R3-1).
+ * Complements `PROGRAM_MARKER_GENES` so real CellGemma Stage-1 gene outputs
+ * map cleanly onto programs without double-counting within the same program.
+ */
+export const PROGRAM_FAMILY_PATTERNS: Readonly<Record<GeneProgram, RegExp>> = {
+  proliferation:
+    /^(RPL|RPS|EIF|CDK|CCN|MCM|PCNA|MKI67|TOP2A|MYC|E2F|AURK|BUB|CDC|PLK|EGFR|ERBB2|MET|PDGF|FGF|IGF1|YAP1|WWTR1)/,
+  stress:
+    /^(HSP|DNAJ|MT1|MT2A|ATF|DDIT|XBP1|FOS|JUN|NFKB|RELA|HIF1A|EPAS1|NFE2L2|HMOX|NQO1|SOD|GPX|TXN|PRDX|GADD45|ISG|IFIT|IFI|MX1|STAT1|TNF|IL6|CCL|CXCL|SERPINE1)/,
+  motility:
+    /^(ACTB|ACTG|ACTA|MYH|MYL|TUB|TMSB|ARPC|CFL|PFN|VIM|FN1|ITG|MMP|PLAU|CD44|RHO|RAC|CDC42|ROCK|SRC|PTK2|AXL|CXCR4)/,
+  metabolism:
+    /^(MT-|NDUF|COX|ATP5|UQCR|SDH|GAPDH|LDHA|PKM|ALDO|ENO|PGK|HK|PFK|IDH|MDH|CS$|OGDH|SLC2A|P4HB)/,
+  apoptosis:
+    /^(CASP|BAX|BAK|BID|BBC3|PMAIP1|TP53|FAS|TNFRSF|BCL2|MCL1|XIAP|BIRC|MDM2|CDKN1A|CDKN2A|APAF1|CYCS|AIFM)/,
+  differentiation:
+    /^(COL|LAMA|LAMB|LAMC|FBN|ELN|LOX|TGFB|SMAD|BMP|WNT|NOTCH|JAG|HES|CDH|CTNNB|TAGLN|THY1|PDGFRA|POSTN|DCN|LUM|SPARC|BGN)/,
+};
+
+const MARKER_SETS: Readonly<Record<GeneProgram, ReadonlySet<string>>> = {
+  proliferation: new Set(PROGRAM_MARKER_GENES.proliferation),
+  stress: new Set(PROGRAM_MARKER_GENES.stress),
+  motility: new Set(PROGRAM_MARKER_GENES.motility),
+  metabolism: new Set(PROGRAM_MARKER_GENES.metabolism),
+  apoptosis: new Set(PROGRAM_MARKER_GENES.apoptosis),
+  differentiation: new Set(PROGRAM_MARKER_GENES.differentiation),
+};
+
 export type ProgramScores = Record<GeneProgram, number>;
+
+export type Stage1BridgeCoverage = {
+  matched: number;
+  total: number;
+  ratio: number;
+  matchedGenes: string[];
+  unmatchedGenes: string[];
+  byProgram: Record<GeneProgram, string[]>;
+};
 
 /** Unit body traits produced by the bridge (hue/scale not bridged yet). */
 export type BridgedBodyTraits = Pick<
@@ -168,6 +206,63 @@ const UNIT_TRAITS = [
   "coherence",
 ] as const satisfies readonly (keyof BridgedBodyTraits)[];
 
+/** Return every gene program matched by an HGNC symbol (exact marker or family). */
+export function geneProgramsForSymbol(symbol: string): GeneProgram[] {
+  const normalized = symbol.trim().toUpperCase();
+  if (!normalized) return [];
+
+  const matched: GeneProgram[] = [];
+  for (const program of GENE_PROGRAMS) {
+    if (
+      MARKER_SETS[program].has(normalized) ||
+      PROGRAM_FAMILY_PATTERNS[program].test(normalized)
+    ) {
+      matched.push(program);
+    }
+  }
+  return matched;
+}
+
+/** Measure how well a list of HGNC symbols (e.g. Stage-1 output) maps through the bridge. */
+export function stage1BridgeCoverage(
+  genes: readonly string[],
+): Stage1BridgeCoverage {
+  const matchedGenes: string[] = [];
+  const unmatchedGenes: string[] = [];
+  const byProgram: Record<GeneProgram, string[]> = {
+    proliferation: [],
+    stress: [],
+    motility: [],
+    metabolism: [],
+    apoptosis: [],
+    differentiation: [],
+  };
+
+  for (const raw of genes) {
+    const symbol = raw.trim().toUpperCase();
+    const programs = geneProgramsForSymbol(symbol);
+    if (programs.length === 0) {
+      unmatchedGenes.push(symbol);
+      continue;
+    }
+    matchedGenes.push(symbol);
+    for (const program of programs) {
+      byProgram[program].push(symbol);
+    }
+  }
+
+  const total = genes.length;
+  const matched = matchedGenes.length;
+  return {
+    matched,
+    total,
+    ratio: total === 0 ? 0 : matched / total,
+    matchedGenes,
+    unmatchedGenes,
+    byProgram,
+  };
+}
+
 function rankWeight(index: number, length: number): number {
   if (length <= 0) return 0;
   return (length - index) / length;
@@ -182,18 +277,40 @@ export function programScores(inner: InnerStrand): ProgramScores {
     if (!indexByGene.has(symbol)) indexByGene.set(symbol, i);
   }
 
+  const weighted = {
+    proliferation: 0,
+    stress: 0,
+    motility: 0,
+    metabolism: 0,
+    apoptosis: 0,
+    differentiation: 0,
+  };
+  const hits = {
+    proliferation: 0,
+    stress: 0,
+    motility: 0,
+    metabolism: 0,
+    apoptosis: 0,
+    differentiation: 0,
+  };
+
+  for (const [symbol, at] of indexByGene) {
+    const weight = rankWeight(at, genes.length);
+    for (const program of GENE_PROGRAMS) {
+      if (
+        MARKER_SETS[program].has(symbol) ||
+        PROGRAM_FAMILY_PATTERNS[program].test(symbol)
+      ) {
+        weighted[program] += weight;
+        hits[program] += 1;
+      }
+    }
+  }
+
   const scores = {} as ProgramScores;
   for (const program of GENE_PROGRAMS) {
-    const markers = PROGRAM_MARKER_GENES[program];
-    let weighted = 0;
-    let hit = 0;
-    for (const marker of markers) {
-      const at = indexByGene.get(marker);
-      if (at === undefined) continue;
-      weighted += rankWeight(at, genes.length);
-      hit += 1;
-    }
-    scores[program] = hit === 0 ? 0 : soften(weighted / hit);
+    const hit = hits[program];
+    scores[program] = hit === 0 ? 0 : soften(weighted[program] / hit);
   }
   return scores;
 }

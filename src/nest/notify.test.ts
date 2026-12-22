@@ -44,6 +44,19 @@ describe("formatNotifyComment", () => {
 });
 
 describe("inspectLifeArtifacts", () => {
+  it("ignores quiet_day markers from other dates", () => {
+    const dir = mkdtempSync(join(tmpdir(), "ray-notify-"));
+    mkdirSync(join(dir, "frames"), { recursive: true });
+    mkdirSync(join(dir, "events"), { recursive: true });
+    mkdirSync(join(dir, "journal"), { recursive: true });
+    writeFileSync(
+      join(dir, "events", "events.jsonl"),
+      `${JSON.stringify({ kind: "quiet_day", at: "2026-12-06T06:00:00.000Z", reason: "quota" })}\n`,
+    );
+    const arts = inspectLifeArtifacts(dir, "2026-12-07");
+    expect(arts.quietDay).toBe(false);
+  });
+
   it("detects frames and quiet_day marker", () => {
     const dir = mkdtempSync(join(tmpdir(), "ray-notify-"));
     mkdirSync(join(dir, "frames"), { recursive: true });
@@ -52,7 +65,7 @@ describe("inspectLifeArtifacts", () => {
     writeFileSync(join(dir, "frames", "2026-12-07.png"), "x");
     writeFileSync(
       join(dir, "events", "events.jsonl"),
-      `${JSON.stringify({ kind: "quiet_day", reason: "quota" })}\n`,
+      `${JSON.stringify({ kind: "quiet_day", at: "2026-12-07T06:00:00.000Z", reason: "quota" })}\n`,
     );
     writeFileSync(
       join(dir, "journal", "2026-12-07.gates.json"),

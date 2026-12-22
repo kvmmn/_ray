@@ -6,11 +6,47 @@ import {
   formatMissedDayComment,
   runGuardianCheck,
   utcDateString,
+  yesterdayUtcDateString,
 } from "./guardian.js";
 
 describe("nest guardian (P8-7)", () => {
   it("formats UTC dates as YYYY-MM-DD", () => {
     assert.equal(utcDateString(new Date("2026-12-07T15:30:00.000Z")), "2026-12-07");
+  });
+
+  it("computes yesterday UTC across day, month, leap-year, and year boundaries", () => {
+    assert.equal(
+      yesterdayUtcDateString(new Date("2026-12-22T08:00:00.000Z")),
+      "2026-12-21",
+    );
+    assert.equal(
+      yesterdayUtcDateString(new Date("2027-01-01T00:00:00.000Z")),
+      "2026-12-31",
+    );
+    assert.equal(
+      yesterdayUtcDateString(new Date("2026-03-01T08:00:00.000Z")),
+      "2026-02-28",
+    );
+    assert.equal(
+      yesterdayUtcDateString(new Date("2024-03-01T08:00:00.000Z")),
+      "2024-02-29",
+    );
+  });
+
+  it("defaults runGuardianCheck expectedDate to yesterday UTC", async () => {
+    const result = await runGuardianCheck({
+      now: new Date("2026-12-22T08:00:00.000Z"),
+      listings: {
+        journalDates: ["2026-12-21"],
+        frameDates: ["2026-12-21"],
+      },
+      dryRun: true,
+      env: { LIFE_REPO: "kvmmn/_ray", LIFE_BRANCH: "life" },
+    });
+    assert.equal(result.evaluation.expectedDate, "2026-12-21");
+    assert.equal(result.evaluation.present, true);
+    assert.equal(result.evaluation.missed, false);
+    assert.equal(result.comment, null);
   });
 
   it("marks a day missed when journal and frame are absent", () => {

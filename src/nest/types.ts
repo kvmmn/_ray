@@ -1,9 +1,18 @@
-import type { Genome } from "../genome/types";
+import type { SignalKind } from "../agents/types";
+import type { GeneProgram, Genome } from "../genome/types";
 import type { Body } from "../self/types";
+
+/** Decaying self-trace site used for NASA self-interference novelty tracking. */
+export type VisitedSite = {
+  x: number;
+  y: number;
+  kind: SignalKind;
+  weight: number;
+};
 
 /**
  * One stay inside a Medium (docs/DEVELOPMENT.md §2.1).
- * `checkpointId` will later point at a LangGraph checkpoint (P5-2+).
+ * `checkpointId` points at the pre-entry checkpoint saved on disk (or in memory for tests).
  */
 export type Turn = {
   mediumId: string;
@@ -11,6 +20,10 @@ export type Turn = {
   checkpointId: string;
   day: number;
   novelty: number[];
+  /** Optional decaying self-trace sites visited during this Turn. */
+  visited?: VisitedSite[];
+  /** Optional entry program scores baseline for end-of-turn epigenome marks. */
+  entryProgramScores?: Record<GeneProgram, number>;
 };
 
 /**

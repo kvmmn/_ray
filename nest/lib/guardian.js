@@ -19,6 +19,14 @@ export function utcDateString(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
 
+/** UTC calendar date YYYY-MM-DD for the previous completed UTC day. */
+export function yesterdayUtcDateString(date = new Date()) {
+  const prev = new Date(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() - 1),
+  );
+  return utcDateString(prev);
+}
+
 /**
  * A day is present if journal markdown or a dated still frame exists.
  * (Video-only without still still counts if png exists; journal alone is enough.)
@@ -46,7 +54,7 @@ export function formatMissedDayComment({
 }) {
   const lifeTree = `https://github.com/${repo}/tree/${branch}`;
   const lines = [
-    `⚠️ نگهبان آشیانه: برای روز \`${date}\` (UTC) هنوز ثبت زندگی روی شاخه‌ی \`${branch}\` دیده نشد.`,
+    `⚠️ نگهبان آشیانه: برای روز کامل‌شده‌ی \`${date}\` (UTC) هنوز ثبت زندگی روی شاخه‌ی \`${branch}\` دیده نشد.`,
     "",
     `- دفترچه (\`journal/${date}.md\`): ${hasJournal ? "هست" : "نیست"}`,
     `- فریم (\`frames/${date}.png\`): ${hasFrame ? "هست" : "نیست"}`,
@@ -158,7 +166,8 @@ export async function postIssueComment(
 /**
  * Inspect life-branch listings and optionally post a missed-day notify.
  * @param {object} options
- * @param {string} [options.expectedDate] UTC YYYY-MM-DD (default: today UTC)
+ * @param {string} [options.expectedDate] UTC YYYY-MM-DD (default: yesterday UTC)
+ * @param {Date} [options.now] reference clock when expectedDate is omitted
  * @param {boolean} [options.dryRun] skip GitHub comment
  * @param {boolean} [options.notifyOnMiss] default true
  * @param {typeof fetch} [options.fetchImpl]
@@ -169,7 +178,8 @@ export async function runGuardianCheck(options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
   const { repo, branch, token: listToken } = lifeConfig(env);
   const notifyToken = env.GITHUB_TOKEN || env.GH_TOKEN || listToken;
-  const expectedDate = options.expectedDate || utcDateString();
+  const expectedDate =
+    options.expectedDate || yesterdayUtcDateString(options.now);
   const dryRun = Boolean(options.dryRun);
   const notifyOnMiss = options.notifyOnMiss !== false;
 

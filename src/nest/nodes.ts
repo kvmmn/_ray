@@ -31,11 +31,20 @@ export function perturbationFromTurn(turn: Turn | null): Perturbation {
   };
 }
 
+export type OrchestratorNodeOptions = {
+  /** Clock used for `Turn.enteredAt` ISO-8601 timestamps (defaults to `() => new Date()`). */
+  now?: () => Date;
+};
+
 /**
  * Orchestrator: open a Turn from the queue head when Ray has none.
  * When an entry store is provided, snapshot pre-entry LifeState for DeathKeeper.
  */
-export function createOrchestratorNode(store?: EntryCheckpointStore | null) {
+export function createOrchestratorNode(
+  store?: EntryCheckpointStore | null,
+  options: OrchestratorNodeOptions = {},
+) {
+  const now = options.now ?? (() => new Date());
   return function orchestratorNode(
     state: LifeGraphState,
   ): Partial<LifeGraphState> {
@@ -49,7 +58,7 @@ export function createOrchestratorNode(store?: EntryCheckpointStore | null) {
 
     const turn: Turn = {
       mediumId: head,
-      enteredAt: "1970-01-01T00:00:00.000Z",
+      enteredAt: now().toISOString(),
       checkpointId,
       day: 1,
       novelty: [],
@@ -250,7 +259,9 @@ export function createInteractionNode(options: InteractionNodeOptions = {}) {
 
     if (result.shifts.length === 0) return {};
 
-    const genome = applyGeneShiftsToGenome(state.genome, result.shifts);
+    const genome = applyGeneShiftsToGenome(state.genome, result.shifts, {
+      maxGenes: 200,
+    });
     return { genome };
   };
 }

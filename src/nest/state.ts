@@ -3,6 +3,8 @@ import {
   createGenome,
   type Genome,
 } from "../genome";
+import { createInitialInnerStrand } from "../genome/initial-inner";
+import { createInitialOuterStrand } from "../genome/nca-initial";
 import { birthBody } from "../self/body";
 import type { Body } from "../self/types";
 import type { LifeState, Turn } from "./types";
@@ -25,36 +27,35 @@ export type LifeStateSnapshot = {
   deaths: number;
 };
 
-const STARTER_GENES = [
-  "ACTB",
-  "GAPDH",
-  "TP53",
-  "VIM",
-  "COL1A1",
-  "FN1",
-  "MYC",
-  "HSPA1A",
-] as const;
+function cloneTurn(turn: Turn): Turn {
+  const out: Turn = {
+    ...turn,
+    novelty: [...turn.novelty],
+  };
+  if (turn.visited !== undefined) {
+    out.visited = turn.visited.map((v) => ({ ...v }));
+  }
+  if (turn.entryProgramScores !== undefined) {
+    out.entryProgramScores = { ...turn.entryProgramScores };
+  }
+  return out;
+}
 
-/** Fresh LifeState for an empty graph run (P5-1). */
+/** Fresh LifeState seeded with Ray's real 190-gene fibroblast strand and 32×32 NCA. */
 export function createLifeState(
   overrides: Partial<LifeState> = {},
 ): LifeState {
   const genome =
     overrides.genome ??
     createGenome({
-      inner: { genes: [...STARTER_GENES] },
-      outer: {
-        nca: new Float32Array([0.1, -0.2, 0.3, 0.4]),
-        seed: new Uint8Array(16).fill(2),
-        shape: [4, 4],
-      },
+      inner: createInitialInnerStrand(),
+      outer: createInitialOuterStrand(),
     });
 
   return {
     body: overrides.body ?? birthBody(),
     genome,
-    turn: overrides.turn ?? null,
+    turn: overrides.turn ? cloneTurn(overrides.turn) : null,
     queue: overrides.queue ? [...overrides.queue] : [],
     deaths: overrides.deaths ?? 0,
   };
@@ -64,12 +65,7 @@ export function cloneLifeState(state: LifeState): LifeState {
   return {
     body: { ...state.body, form: [...state.body.form] },
     genome: cloneGenome(state.genome),
-    turn: state.turn
-      ? {
-          ...state.turn,
-          novelty: [...state.turn.novelty],
-        }
-      : null,
+    turn: state.turn ? cloneTurn(state.turn) : null,
     queue: [...state.queue],
     deaths: state.deaths,
   };
@@ -90,12 +86,7 @@ export function lifeStateToSnapshot(state: LifeState): LifeStateSnapshot {
       },
       version: state.genome.version,
     },
-    turn: state.turn
-      ? {
-          ...state.turn,
-          novelty: [...state.turn.novelty],
-        }
-      : null,
+    turn: state.turn ? cloneTurn(state.turn) : null,
     queue: [...state.queue],
     deaths: state.deaths,
   };
@@ -116,12 +107,7 @@ export function lifeStateFromSnapshot(snap: LifeStateSnapshot): LifeState {
       },
       version: snap.genome.version,
     }),
-    turn: snap.turn
-      ? {
-          ...snap.turn,
-          novelty: [...snap.turn.novelty],
-        }
-      : null,
+    turn: snap.turn ? cloneTurn(snap.turn) : null,
     queue: [...snap.queue],
     deaths: snap.deaths,
   };

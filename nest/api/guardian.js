@@ -1,7 +1,7 @@
 import {
   authorizeGuardianRequest,
   runGuardianCheck,
-  utcDateString,
+  yesterdayUtcDateString,
 } from "../lib/guardian.js";
 
 function json(res, status, body) {
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
 
   try {
     const result = await runGuardianCheck({
-      expectedDate: dateParam || utcDateString(),
+      expectedDate: dateParam || yesterdayUtcDateString(),
       dryRun,
     });
     json(res, result.ok ? 200 : 503, result);

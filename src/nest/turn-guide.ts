@@ -45,24 +45,44 @@ export function isNoveltyStagnant(
   return recent.every((s) => Number.isFinite(s) && s < threshold);
 }
 
+function cloneTurn(turn: Turn): Turn {
+  const next: Turn = {
+    ...turn,
+    novelty: [...turn.novelty],
+  };
+  if (turn.visited !== undefined) {
+    next.visited = turn.visited.map((v) => ({ ...v }));
+  }
+  if (turn.entryProgramScores !== undefined) {
+    next.entryProgramScores = { ...turn.entryProgramScores };
+  }
+  return next;
+}
+
+/** Advance a Turn's calendar day by 1 (called once per daily wake, never per beat). */
+export function advanceTurnDay(turn: Turn): Turn {
+  const next = cloneTurn(turn);
+  next.day = turn.day + 1;
+  return next;
+}
+
 /** Append one novelty sample (Surveyor/Translator later; tests inject directly). */
 export function appendTurnNovelty(turn: Turn, score: number): Turn {
   const clamped = Number.isFinite(score)
     ? Math.min(1, Math.max(0, score))
     : 0;
-  return {
-    ...turn,
-    novelty: [...turn.novelty, clamped],
-  };
+  const next = cloneTurn(turn);
+  next.novelty = [...turn.novelty, clamped];
+  return next;
 }
 
 /**
- * Pure TurnGuide policy (P5-4).
+ * Pure TurnGuide policy (P5-4 / R1-1).
  *
  * - No turn → idle (orchestrator opens Turns).
  * - `day >= maxDays` → leave (week cap).
  * - Stagnant novelty series → leave.
- * - Else stay and advance `day` by 1.
+ * - Else stay WITHOUT incrementing `turn.day` (calendar day advances once per daily wake).
  *
  * On leave: drop the current medium from the queue head if it matches,
  * then append it at the end (return-to-previous later via queue).
@@ -81,10 +101,7 @@ export function decideTurnGuide(
     return { turn: null, queue, action: "idle" };
   }
 
-  const turn = {
-    ...state.turn,
-    novelty: [...state.turn.novelty],
-  };
+  const turn = cloneTurn(state.turn);
 
   if (turn.day >= maxDays) {
     return leave(turn, queue, "week_cap");
@@ -100,7 +117,7 @@ export function decideTurnGuide(
   }
 
   return {
-    turn: { ...turn, day: turn.day + 1 },
+    turn,
     queue,
     action: "stay",
   };

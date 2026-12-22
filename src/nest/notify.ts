@@ -108,7 +108,21 @@ export function inspectLifeArtifacts(
   let quietDay = false;
   if (existsSync(eventsPath)) {
     const text = new TextDecoder("utf-8").decode(readFileSync(eventsPath));
-    quietDay = text.includes('"kind":"quiet_day"');
+    for (const line of text.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      try {
+        const ev = JSON.parse(trimmed) as { kind?: string; at?: string };
+        if (ev.kind !== "quiet_day") continue;
+        // Only count quiet_day events for the requested date (legacy rows without `at` still match).
+        if (!ev.at || ev.at.slice(0, 10) === date) {
+          quietDay = true;
+          break;
+        }
+      } catch {
+        /* ignore malformed lines */
+      }
+    }
   }
   return {
     hasStill: existsSync(join(frames, `${date}.png`)),

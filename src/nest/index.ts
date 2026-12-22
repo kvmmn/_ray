@@ -16,6 +16,7 @@ export {
 export {
   DAY_USAGE,
   DEFAULT_DAY_BEATS,
+  berlinDateStamp,
   formatDaySummary,
   parseDayArgs,
   runDay,
@@ -180,6 +181,7 @@ export {
   type DeathKeeperResult,
 } from "./death-keeper";
 export {
+  FileEntryCheckpointStore,
   MemoryEntryCheckpointStore,
   type EntryCheckpointStore,
 } from "./entry-checkpoints";
@@ -201,6 +203,7 @@ export {
 export {
   NOVELTY_STAGNATION_WINDOW,
   TURN_MAX_DAYS,
+  advanceTurnDay,
   appendTurnNovelty,
   decideTurnGuide,
   isNoveltyStagnant,
@@ -217,4 +220,4 @@ export {
   serializeLifeState,
   type LifeStateSnapshot,
 } from "./state";
-export type { LifeState, Turn } from "./types";
+export type { LifeState, Turn, VisitedSite } from "./types";

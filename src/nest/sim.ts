@@ -6,6 +6,7 @@ import { applyDeathKeeper } from "./death-keeper";
 import { MemoryEntryCheckpointStore } from "./entry-checkpoints";
 import { runHeartbeat } from "./heartbeat";
 import { cloneLifeState, createLifeState } from "./state";
+import { advanceTurnDay } from "./turn-guide";
 import type { LifeState } from "./types";
 
 export const DEFAULT_SIM_DAYS = 30;
@@ -83,6 +84,12 @@ export async function runSimulation(
   let totalBeats = 0;
 
   for (let day = 1; day <= days; day += 1) {
+    if (day > 1 && state.turn) {
+      state = {
+        ...state,
+        turn: advanceTurnDay(state.turn),
+      };
+    }
     for (let beat = 1; beat <= beatsPerDay; beat += 1) {
       if (
         forceDeathOnDay !== null &&

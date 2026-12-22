@@ -56,10 +56,14 @@ export {
   bridgeBodyErrorAgainstBirth,
   bridgedTraitKeys,
   DEFAULT_BRIDGE,
+  PROGRAM_FAMILY_PATTERNS,
   PROGRAM_MARKER_GENES,
+  geneProgramsForSymbol,
   programScores,
+  stage1BridgeCoverage,
   type BridgedBodyTraits,
   type ProgramScores,
+  type Stage1BridgeCoverage,
 } from "./bridge";
 export {
   geneVocabularySize,
@@ -101,6 +105,7 @@ export {
   initialOuterForm,
 } from "./nca-initial";
 export {
+  DEFAULT_NOVELTY_WEIGHT,
   OUTER_EMPTY_ALIVE_MAX,
   OUTER_EMPTY_FORM_MAX,
   OUTER_EXPLODED_ALIVE_MIN,
@@ -108,11 +113,15 @@ export {
   OUTER_WEIGHT_CLIP,
   evaluateOuterGate,
   evolveOuter,
+  measureOuterMorphology,
   mutateOuterStrand,
+  scoreOuterFitness,
   selectOuterStrand,
   type EvolveOuterOptions,
   type EvolveOuterResult,
+  type EvolveTarget,
   type MutateOuterOptions,
   type OuterGateReason,
   type OuterGateResult,
+  type OuterMorphology,
 } from "./nca-evolve";

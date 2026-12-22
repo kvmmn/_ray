@@ -3,6 +3,10 @@ import { cloneGenome } from "../genome/types";
 import { isKnownGene } from "../genome/vocab";
 import type { GeneShift } from "./types";
 
+/** Recommended upper/lower gene-count bounds for Ray's inner strand. */
+export const INNER_STRAND_MAX_GENES = 200;
+export const INNER_STRAND_MIN_GENES = 100;
+
 export type ParseGeneShiftsOptions = {
   /** Drop genes not in CellGemma vocab (default true). */
   requireKnown?: boolean;

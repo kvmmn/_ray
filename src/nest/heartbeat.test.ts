@@ -18,15 +18,21 @@ describe("heartbeat graph (P5-3)", () => {
       deaths: 0,
       turn: null,
     });
-    const a = await runHeartbeat(seed);
-    const b = await runHeartbeat(createLifeState({
-      queue: ["crimson-reef"],
-      deaths: 0,
-      turn: null,
-    }));
+    const fixedNow = () => new Date("2026-12-22T06:00:00.000Z");
+    const a = await runHeartbeat(seed, { now: fixedNow });
+    const b = await runHeartbeat(
+      createLifeState({
+        queue: ["crimson-reef"],
+        deaths: 0,
+        turn: null,
+      }),
+      { now: fixedNow },
+    );
 
     expect(a.turn?.mediumId).toBe("crimson-reef");
-    expect(a.turn?.day).toBe(2); // orchestrator day=1, turn_guide advances
+    expect(a.turn?.day).toBe(1); // orchestrator opens day=1; turn_guide stays on day=1
+    expect(a.turn?.enteredAt).toBe("2026-12-22T06:00:00.000Z");
+    expect(a.turn?.enteredAt).not.toBe("1970-01-01T00:00:00.000Z");
     expect(a.genome.inner.genes).not.toEqual(seed.genome.inner.genes);
     expect(a.body.age).toBeGreaterThan(seed.body.age);
     expect(a.genome.inner.genes).toEqual(b.genome.inner.genes);

@@ -22,14 +22,21 @@ import {
 import { cloneLifeState, createLifeState } from "./state";
 import type { LifeState } from "./types";
 
+export type CreateHeartbeatGraphOptions = CreateLifeGraphOptions & {
+  /** Clock used for `Turn.enteredAt` ISO-8601 timestamps (defaults to `() => new Date()`). */
+  now?: () => Date;
+};
+
 /**
  * Full mock heartbeat (P5-3…P5-5 / P6-6):
  * START → orchestrator → turn_guide → surveyor → translator → interaction → self → death_keeper → END
  */
-export function createHeartbeatGraph(options: CreateLifeGraphOptions = {}) {
+export function createHeartbeatGraph(
+  options: CreateHeartbeatGraphOptions = {},
+) {
   const entryStore =
     options.entryStore ?? new MemoryEntryCheckpointStore();
-  const orchestrator = createOrchestratorNode(entryStore);
+  const orchestrator = createOrchestratorNode(entryStore, { now: options.now });
   const deathKeeper = createDeathKeeperNode(entryStore);
   const quietSink = options.quietSink ?? [];
 
@@ -79,7 +86,7 @@ export type QuietDayNote = {
   attempts?: number;
 };
 
-export type RunHeartbeatOptions = CreateLifeGraphOptions & {
+export type RunHeartbeatOptions = CreateHeartbeatGraphOptions & {
   threadId?: string;
   /** When set, append JSONL facts for this beat (P5-6). */
   archivist?: JsonlArchivist;

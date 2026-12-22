@@ -61,13 +61,25 @@ function hydrateBody(raw: unknown): Body {
 function hydrateTurn(raw: unknown): Turn | null {
   if (raw == null) return null;
   const t = raw as Turn;
-  return {
+  const turn: Turn = {
     mediumId: String(t.mediumId),
     enteredAt: String(t.enteredAt),
     checkpointId: String(t.checkpointId),
     day: Number(t.day),
     novelty: Array.isArray(t.novelty) ? t.novelty.map(Number) : [],
   };
+  if (Array.isArray(t.visited)) {
+    turn.visited = t.visited.map((v) => ({
+      x: Number(v.x),
+      y: Number(v.y),
+      kind: v.kind,
+      weight: Number(v.weight),
+    }));
+  }
+  if (t.entryProgramScores && typeof t.entryProgramScores === "object") {
+    turn.entryProgramScores = { ...t.entryProgramScores };
+  }
+  return turn;
 }
 
 function reviveFloat32(value: unknown): Float32Array {

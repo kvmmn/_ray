@@ -6,6 +6,8 @@ import {
   applyGeneShiftsToGenome,
   applyGeneShiftsToInner,
   extractStage1Text,
+  INNER_STRAND_MAX_GENES,
+  INNER_STRAND_MIN_GENES,
   parseGeneShifts,
 } from "./gene-shifts";
 
@@ -99,5 +101,28 @@ describe("applyGeneShifts (P4-6)", () => {
     expect(a.inner.genes).not.toEqual(genome.inner.genes);
     expect(a.outer.nca).not.toBe(genome.outer.nca);
     expect([...a.outer.nca]).toEqual([...genome.outer.nca]);
+  });
+
+  it("caps inner strand length at INNER_STRAND_MAX_GENES while inserting new ups at top", () => {
+    expect(INNER_STRAND_MAX_GENES).toBe(200);
+    expect(INNER_STRAND_MIN_GENES).toBe(100);
+
+    const baseGenes = [
+      "VIM",
+      ...Array.from({ length: INNER_STRAND_MAX_GENES - 1 }, (_, i) => `G${i}`),
+    ];
+    const shifts = parseGeneShifts("+MYC +GAPDH +ACTB -VIM", { requireKnown: true });
+    const uncapped = applyGeneShiftsToInner({ genes: baseGenes }, shifts);
+    const capped = applyGeneShiftsToInner(
+      { genes: baseGenes },
+      shifts,
+      { maxGenes: INNER_STRAND_MAX_GENES },
+    );
+
+    expect(uncapped.genes.length).toBe(INNER_STRAND_MAX_GENES + 3);
+    expect(uncapped.genes[uncapped.genes.length - 1]).toBe("VIM");
+    expect(capped.genes.length).toBe(INNER_STRAND_MAX_GENES);
+    expect(capped.genes.slice(0, 3)).toEqual(["MYC", "GAPDH", "ACTB"]);
+    expect(capped.genes).not.toContain("VIM");
   });
 });

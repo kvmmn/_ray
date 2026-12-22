@@ -29,8 +29,14 @@ async function main() {
       checkpointPath: options.checkpointPath
         ? resolve(process.cwd(), options.checkpointPath)
         : undefined,
+      stateInPath: options.stateInPath
+        ? resolve(process.cwd(), options.stateInPath)
+        : undefined,
       stateOutPath: options.stateOutPath
         ? resolve(process.cwd(), options.stateOutPath)
+        : undefined,
+      entryCheckpointsPath: options.entryCheckpointsPath
+        ? resolve(process.cwd(), options.entryCheckpointsPath)
         : undefined,
     });
 
