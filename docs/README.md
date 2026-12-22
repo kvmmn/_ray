@@ -23,6 +23,7 @@
 5. [زندگی خودکار روزانه](architecture/05-daily-life.md)
 6. [ورود دنیای تازه](architecture/06-world-intake.md)
 7. [کیفیت و تست](architecture/07-quality.md)
+8. [بازآفرینی معماری زنده و تجسم فیزیکی (RFC موج R0)](architecture/08-live-refactor-rfc.md)
 
 ## توسعه
 
