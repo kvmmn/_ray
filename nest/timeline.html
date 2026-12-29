@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>داستان تحول ری · Ray</title>
+    <meta
+      name="description"
+      content="نمای ساده، خوانا و تصویری از تحولات پروژه ری (Ray) از روز اول تا امروز."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./timeline.css" />
+  </head>
+  <body class="tl-body">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <main class="tl-page">
+      <header class="tl-hero">
+        <div class="tl-top">
+          <a class="tl-back" href="/home">← بازگشت به آشیانه</a>
+          <div class="tl-actions">
+            <span class="tl-pill"><span class="pulse" aria-hidden="true"></span> <span id="live-status">در حال خواندن زندگی زنده…</span></span>
+            <button type="button" id="print-report-btn" class="tl-print-btn">گزارش / چاپ PDF</button>
+          </div>
+        </div>
+        <p class="brand tl-brand">Ray</p>
+        <h1 class="tl-title">داستان و گزارش زندهٔ ری</h1>
+        <p class="tl-lead">
+          نمای کامل تحول پروژه از ۱۹ نوامبر ۲۰۲۶ تا امروز، همراه با گزارش واقعی و به‌روز از تمام روزهایی که ری بیدار شده، تصویرش را ساخته و دفترچه‌اش نوشته شده است.
+        </p>
+      </header>
+
+      <section class="tl-kpis" aria-label="آمار کلی پروژه">
+        <article class="tl-kpi" style="--accent: var(--ember)">
+          <div class="tl-kpi-num">۴۰ روز</div>
+          <div class="tl-kpi-label">از اولین ثبت کد تا امروز</div>
+        </article>
+        <article class="tl-kpi" style="--accent: var(--moss-bright)">
+          <div class="tl-kpi-num" id="kpi-life-days">۱۵+</div>
+          <div class="tl-kpi-label">روز ثبت‌شده از زندگی ری</div>
+        </article>
+        <article class="tl-kpi" style="--accent: var(--gold)">
+          <div class="tl-kpi-num">۸۹</div>
+          <div class="tl-kpi-label">commit روی شاخهٔ <code>main</code></div>
+        </article>
+        <article class="tl-kpi" style="--accent: var(--sky)">
+          <div class="tl-kpi-num">Gemini</div>
+          <div class="tl-kpi-label">ناظر زنده از ۲۹ دسامبر</div>
+        </article>
+      </section>
+
+      <section class="tl-card tl-report-card" aria-labelledby="report-heading">
+        <div class="tl-sec-head">
+          <div>
+            <h2 id="report-heading">گزارش زندهٔ اتفاقات خودِ ری</h2>
+            <span class="tl-muted" id="life-count-badge">مستقیماً از شاخهٔ <code>life</code> خوانده می‌شود</span>
+          </div>
+          <select id="rep-date-select" class="tl-select" aria-label="انتخاب روز"></select>
+        </div>
+
+        <div class="tl-strip-legend">
+          <span><i class="dot dot-both"></i> تصویر + دفترچه</span>
+          <span><i class="dot dot-frame"></i> فقط تصویر</span>
+          <span class="tl-muted">روی هر روز بزن تا گزارشش باز شود</span>
+        </div>
+        <div id="life-strip" class="tl-day-strip" aria-label="تقویم روزهای زندگی ری"></div>
+
+        <div class="tl-report-grid">
+          <div class="tl-media-box">
+            <img id="rep-img" class="tl-rep-img" alt="تصویر روز ری" hidden />
+            <div id="rep-img-fallback" class="tl-img-fallback">در حال بارگذاری تصویر روز…</div>
+            <div class="tl-media-links">
+              <a id="rep-video-link" href="https://github.com/kvmmn/_ray/tree/life/frames" target="_blank" rel="noreferrer">ویدیوی روز ←</a>
+              <a id="rep-gh-link" href="https://github.com/kvmmn/_ray/tree/life" target="_blank" rel="noreferrer">منبع در گیتهاب ←</a>
+            </div>
+          </div>
+
+          <div class="tl-rep-body">
+            <div class="tl-rep-top">
+              <span class="tl-date" id="rep-date" style="--tone: var(--sky)">2026-12-29</span>
+              <span class="tl-phase" id="rep-model">در حال خواندن…</span>
+            </div>
+            <p class="tl-rep-summary" id="rep-summary">در حال دریافت گزارش زندهٔ ری از شاخهٔ life…</p>
+
+            <div class="tl-rep-stats">
+              <div class="tl-stat"><span>دنیا</span><strong id="rep-medium">—</strong></div>
+              <div class="tl-stat"><span>ضربان</span><strong id="rep-beats">—</strong></div>
+              <div class="tl-stat"><span>تماس</span><strong id="rep-contacts">—</strong></div>
+              <div class="tl-stat"><span>جابه‌جایی ژن</span><strong id="rep-shifts">—</strong></div>
+              <div class="tl-stat"><span>مرگ</span><strong id="rep-deaths">—</strong></div>
+              <div class="tl-stat"><span>روز آرام</span><strong id="rep-quiet">—</strong></div>
+            </div>
+
+            <div class="tl-hl-wrap" hidden>
+              <h3>برجستگی‌های آن روز</h3>
+              <ul id="rep-highlights" class="tl-hl-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tl-card" aria-labelledby="arch-heading">
+        <div class="tl-sec-head">
+          <h2 id="arch-heading">نقشهٔ سادهٔ سیستم ری (چطور کار می‌کند؟)</h2>
+          <div class="tl-legend">
+            <span><i class="dot dot-live"></i> زنده و فعال</span>
+            <span><i class="dot dot-branch"></i> آماده روی شاخهٔ R0</span>
+            <span><i class="dot dot-mock"></i> در صف اتصال</span>
+          </div>
+        </div>
+        <div class="tl-svg-wrap">
+          <svg class="tl-arch-svg" viewBox="0 0 860 220" role="img" aria-label="دیاگرام معماری ساده ری">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(232,226,214,0.45)" />
+              </marker>
+            </defs>
+
+            <!-- Connectors -->
+            <path d="M 162 84 L 204 84" stroke="rgba(232,226,214,0.35)" stroke-width="2" marker-end="url(#arrow)" />
+            <path d="M 352 84 L 394 84" stroke="rgba(232,226,214,0.35)" stroke-width="2" marker-end="url(#arrow)" />
+            <path d="M 542 84 L 584 84" stroke="rgba(232,226,214,0.35)" stroke-width="2" marker-end="url(#arrow)" />
+            <path d="M 732 84 L 774 84" stroke="rgba(232,226,214,0.35)" stroke-width="2" marker-end="url(#arrow)" />
+            <path d="M 658 124 L 658 158 L 278 158 L 278 124" fill="none" stroke="rgba(217,155,67,0.48)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)" />
+            <text x="468" y="177" text-anchor="middle" fill="rgba(232,226,214,0.68)" font-size="11.5">ادامهٔ حافظه از دیروز (روی شاخهٔ R0 ساخته شده)</text>
+
+            <!-- Node 1: Nest -->
+            <g transform="translate(18, 44)">
+              <rect width="144" height="80" rx="14" fill="rgba(61,90,69,0.28)" stroke="#6ea57b" stroke-width="1.5" />
+              <circle cx="126" cy="18" r="4.5" fill="#6ea57b" />
+              <text x="72" y="34" text-anchor="middle" fill="#e8e2d6" font-size="14" font-weight="700">آشیانه (Nest)</text>
+              <text x="72" y="54" text-anchor="middle" fill="rgba(232,226,214,0.72)" font-size="11">ورسل · ورود با رمز</text>
+              <text x="72" y="70" text-anchor="middle" fill="#9cd3a8" font-size="10.5">زنده و امن</text>
+            </g>
+
+            <!-- Node 2: World / Life -->
+            <g transform="translate(208, 44)">
+              <rect width="144" height="80" rx="14" fill="rgba(61,90,69,0.24)" stroke="#6ea57b" stroke-width="1.5" />
+              <circle cx="126" cy="18" r="4.5" fill="#6ea57b" />
+              <text x="72" y="34" text-anchor="middle" fill="#e8e2d6" font-size="14" font-weight="700">چرخهٔ روزانه</text>
+              <text x="72" y="54" text-anchor="middle" fill="rgba(232,226,214,0.72)" font-size="11">GitHub Actions</text>
+              <text x="72" y="70" text-anchor="middle" fill="#9cd3a8" font-size="10.5">روزانه اجرا می‌شود</text>
+            </g>
+
+            <!-- Node 3: CellGemma -->
+            <g transform="translate(398, 44)">
+              <rect width="144" height="80" rx="14" fill="rgba(196,92,38,0.16)" stroke="#e08952" stroke-width="1.5" stroke-dasharray="5 3" />
+              <circle cx="126" cy="18" r="4.5" fill="#e08952" />
+              <text x="72" y="34" text-anchor="middle" fill="#e8e2d6" font-size="14" font-weight="700">CellGemma</text>
+              <text x="72" y="54" text-anchor="middle" fill="rgba(232,226,214,0.72)" font-size="11">HF ZeroGPU خصوصی</text>
+              <text x="72" y="70" text-anchor="middle" fill="#f3b086" font-size="10.5">کلید آماده · وصل نشده</text>
+            </g>
+
+            <!-- Node 4: Body + Render -->
+            <g transform="translate(588, 44)">
+              <rect width="144" height="80" rx="14" fill="rgba(217,155,67,0.16)" stroke="#d99b43" stroke-width="1.5" />
+              <circle cx="126" cy="18" r="4.5" fill="#d99b43" />
+              <text x="72" y="34" text-anchor="middle" fill="#e8e2d6" font-size="14" font-weight="700">ژنوم و بدن</text>
+              <text x="72" y="54" text-anchor="middle" fill="rgba(232,226,214,0.72)" font-size="11">NCA + رندر C++</text>
+              <text x="72" y="70" text-anchor="middle" fill="#ecc481" font-size="10.5">ارتقا روی R0</text>
+            </g>
+
+            <!-- Node 5: Observer -->
+            <g transform="translate(778, 44)">
+              <rect width="74" height="80" rx="14" fill="rgba(91,155,213,0.22)" stroke="#7cb6ea" stroke-width="1.5" />
+              <circle cx="60" cy="16" r="4" fill="#7cb6ea" />
+              <text x="37" y="38" text-anchor="middle" fill="#e8e2d6" font-size="12.5" font-weight="700">ناظر</text>
+              <text x="37" y="56" text-anchor="middle" fill="rgba(232,226,214,0.75)" font-size="9.5">Gemini</text>
+              <text x="37" y="70" text-anchor="middle" fill="#a8d1f5" font-size="9.5">زنده!</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="tl-charts" aria-label="نمودارهای پیشرفت پروژه">
+        <article class="tl-card">
+          <div class="tl-sec-head">
+            <h2>حجم کار هر فاز روی <code>main</code></h2>
+            <span class="tl-muted">تعداد تسک‌های ثبت‌شده</span>
+          </div>
+          <div class="tl-bars" role="img" aria-label="نمودار میله‌ای تعداد تسک‌های فاز ۱ تا ۱۰">
+            <div class="tl-bar-col"><span class="tl-bar-val">۴</span><div class="tl-bar" style="--h: 44%; --tone: var(--ember)"></div><span class="tl-bar-lbl">P1</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۷</span><div class="tl-bar" style="--h: 78%; --tone: var(--ember)"></div><span class="tl-bar-lbl">P2</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۶</span><div class="tl-bar" style="--h: 67%; --tone: var(--gold)"></div><span class="tl-bar-lbl">P3</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۷</span><div class="tl-bar" style="--h: 78%; --tone: var(--gold)"></div><span class="tl-bar-lbl">P4</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۸</span><div class="tl-bar" style="--h: 89%; --tone: var(--moss-bright)"></div><span class="tl-bar-lbl">P5</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۹</span><div class="tl-bar" style="--h: 100%; --tone: var(--moss-bright)"></div><span class="tl-bar-lbl">P6</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۵</span><div class="tl-bar" style="--h: 56%; --tone: var(--sky)"></div><span class="tl-bar-lbl">P7</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۸</span><div class="tl-bar" style="--h: 89%; --tone: var(--sky)"></div><span class="tl-bar-lbl">P8</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۴</span><div class="tl-bar" style="--h: 44%; --tone: var(--plum)"></div><span class="tl-bar-lbl">P9</span></div>
+            <div class="tl-bar-col"><span class="tl-bar-val">۴</span><div class="tl-bar" style="--h: 44%; --tone: var(--plum)"></div><span class="tl-bar-lbl">P10</span></div>
+          </div>
+          <p class="tl-chart-note">
+            فازهای ۱ تا ۶ هستهٔ وجود و چرخهٔ روزانه را ساختند؛ فازهای ۷ تا ۱۰ دفترچه، آشیانهٔ وب و تولد رسمی را کامل کردند.
+          </p>
+        </article>
+
+        <article class="tl-card">
+          <div class="tl-sec-head">
+            <h2>تصویر وضعیت امروز</h2>
+            <span class="tl-muted">۲۹ دسامبر ۲۰۲۶</span>
+          </div>
+          <div class="tl-meter-row">
+            <div class="tl-meter-head"><span>زنده و تأییدشده (آشیانه، امنیت، ناظر Gemini، کرون)</span><strong>۵</strong></div>
+            <div class="tl-track"><div class="tl-fill" style="width: 63%; background: var(--moss-bright)"></div></div>
+          </div>
+          <div class="tl-meter-row">
+            <div class="tl-meter-head"><span>ساخته‌شده روی شاخهٔ <code>R0</code> (در انتظار ادغام)</span><strong>۲</strong></div>
+            <div class="tl-track"><div class="tl-fill" style="width: 35%; background: var(--gold)"></div></div>
+          </div>
+          <div class="tl-meter-row">
+            <div class="tl-meter-head"><span>در صف (اتصال زندهٔ CellGemma و Langfuse)</span><strong>۲</strong></div>
+            <div class="tl-track"><div class="tl-fill" style="width: 28%; background: var(--ember)"></div></div>
+          </div>
+          <div class="tl-milestone-box">
+            <strong>ایستگاه بعدی:</strong> بیدار کردن Space خصوصی <code>CellGemma</code>، ادغام موج ۱ و اتصال واقعی کل چرخه پیش از ارزیابی سه‌ماهه در <strong>۷ مارس ۲۰۲۷</strong>.
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="chapters-heading">
+        <div class="tl-sec-head">
+          <h2 id="chapters-heading">۶ فصل ساده از مسیر ری</h2>
+          <span class="tl-muted">روی هر فصل بزن تا جزئیاتش باز شود</span>
+        </div>
+
+        <div class="tl-timeline">
+          <details class="tl-chapter" style="--tone: var(--ember)">
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۱۹ نوامبر – ۶ دسامبر</span>
+                  <span class="tl-phase">شروع و دنیای اول</span>
+                </div>
+                <h3>۱. جرقه، بیانیهٔ هنری و موتور دنیای C++</h3>
+                <p>ایدهٔ ری روی کاغذ آمد، معماری طراحی شد و اولین دنیا (<code>crimson-reef</code>) با تست رندر طلایی ساخته شد.</p>
+              </div>
+              <span class="tl-badge b-done">روی main</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>شروع:</b> پروتوتایپ اولیه با Vite و TypeScript.</div>
+              <div class="tl-chip"><b>طراحی:</b> مستندات کامل، پوستر توضیحی و برنامهٔ توسعه.</div>
+              <div class="tl-chip"><b>دنیا:</b> موتور رندر C++ و دنیای <code>crimson-reef</code>.</div>
+            </div>
+          </details>
+
+          <details class="tl-chapter" style="--tone: var(--plum)">
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۶ دسامبر</span>
+                  <span class="tl-phase">فازهای ۱ تا ۳</span>
+                </div>
+                <h3>۲. ساخت «خود» ری، ژنوم دو‌رشته‌ای و پیمایش</h3>
+                <p>ری صاحب بدن، ساعت قطعی، ژنوم درون/بیرون، اپی‌ژنوم و قدرت تشخیص نشانه‌های دنیا شد.</p>
+              </div>
+              <span class="tl-badge b-done">روی main</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>خودِ ری:</b> اجرای بدون مرورگر، ذخیرهٔ JSON و تست‌های طلایی.</div>
+              <div class="tl-chip"><b>ژنوم:</b> رشتهٔ درونی، NCA بیرونی، پل و اپی‌ژنوم.</div>
+              <div class="tl-chip"><b>دنیاها:</b> پیمایش سیگنال‌ها و دنیای دوم <code>pale-shelf</code>.</div>
+            </div>
+          </details>
+
+          <details class="tl-chapter" style="--tone: var(--moss-bright)">
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۶–۷ دسامبر</span>
+                  <span class="tl-phase">فازهای ۴ تا ۷</span>
+                </div>
+                <h3>۳. CellGemma، چرخهٔ روزانه و قالب دفترچه</h3>
+                <p>ربات روزانهٔ <code>life.yml</code>، گراف زندگی، ذخیره روی شاخهٔ <code>life</code> و ویدیوی روزانه آماده شدند.</p>
+              </div>
+              <span class="tl-badge b-done">روی main</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>CellGemma:</b> Space روی ZeroGPU رایگان و کلاینت TypeScript.</div>
+              <div class="tl-chip"><b>زندگی:</b> LangGraph، چک‌پوینت، نگهبان مرگ و آرشیو JSONL.</div>
+              <div class="tl-chip"><b>رسانه:</b> تصویر، ویدیوی کوتاه، دروازهٔ کیفیت و قالب دفترچه.</div>
+            </div>
+          </details>
+
+          <details class="tl-chapter" style="--tone: var(--sky)" open>
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۷ دسامبر</span>
+                  <span class="tl-phase">فازهای ۸ تا ۱۰</span>
+                </div>
+                <h3>۴. آشیانهٔ وب روی موبایل و تولد رسمی روز ۱</h3>
+                <p>سایت <code>ray-nest.vercel.app</code> راه‌اندازی شد، آزمایش ۷‌روزه تأیید شد و زندگی رسمی شروع شد.</p>
+              </div>
+              <span class="tl-badge b-done">تکمیل شده</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>آشیانه:</b> ورود با رمز، آپلود موبایل، دفترچه و ویدیو.</div>
+              <div class="tl-chip"><b>نگهبان:</b> بررسی خودکار روزانه با Vercel Cron.</div>
+              <div class="tl-chip"><b>تولد:</b> آغاز شاخهٔ <code>life</code> و قرار ارزیابی <code>2027-03-07</code>.</div>
+            </div>
+          </details>
+
+          <details class="tl-chapter" style="--tone: var(--gold)">
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۲۲ دسامبر</span>
+                  <span class="tl-phase">فاز ۱۱ · موج ۱</span>
+                </div>
+                <h3>۵. بازآفرینی معماری زنده (شاخهٔ R0)</h3>
+                <p>شکاف‌های حالت آزمایشی پیدا شد و زیرساخت حافظهٔ پیوسته و رندر فیزیکی جدید ساخته شد.</p>
+              </div>
+              <span class="tl-badge b-branch">در انتظار ادغام</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>پیوستگی:</b> ادامه از حالت دیروز و چک‌پوینت روی دیسک.</div>
+              <div class="tl-chip"><b>ژنوم واقعی:</b> ۱۹۰ ژن + NCA ۳۲×۳۲ با پل جدید.</div>
+              <div class="tl-chip"><b>رندر فیزیکی:</b> موتور C++ جدید (<code>ray-organism</code>).</div>
+            </div>
+          </details>
+
+          <details class="tl-chapter" style="--tone: var(--moss-bright)" open>
+            <summary>
+              <div>
+                <div class="tl-ch-meta">
+                  <span class="tl-date">۲۲–۲۹ دسامبر</span>
+                  <span class="tl-phase">امنیت و روشن شدن ناظر</span>
+                </div>
+                <h3>۶. امن‌سازی کامل کلیدها و اولین دفترچهٔ زنده با Gemini</h3>
+                <p>همهٔ کلیدها تازه و امن شدند، خطای ورسل روی <code>life</code> قطع شد و اولین دفترچهٔ هوشمند نوشته شد.</p>
+              </div>
+              <span class="tl-badge b-live">همین امروز</span>
+            </summary>
+            <div class="tl-ch-body">
+              <div class="tl-chip"><b>امنیت:</b> ۰ نشتی در تاریخچه؛ کلیدهای ورسل <code>sensitive</code> شدند.</div>
+              <div class="tl-chip"><b>کلیدها:</b> <code>HF_TOKEN</code> معتبر و محدود + <code>GEMINI_API_KEY</code>.</div>
+              <div class="tl-chip"><b>نتیجه:</b> مدل به <code>gemini-3.5-flash-lite</code> رفت و <code>life.yml</code> کامل سبز شد.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer class="tl-foot">
+        <span>منبع: تاریخچهٔ واقعی گیت ریپوی <code>kvmmn/_ray</code> (<code>main</code>، <code>life</code> و <code>feat/R0-live-architecture-rfc</code>)</span>
+        <a href="/home">← برگشت به آشیانه</a>
+      </footer>
+    </main>
+    <script type="module" src="./timeline.js"></script>
+  </body>
+</html>

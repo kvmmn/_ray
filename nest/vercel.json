@@ -8,7 +8,8 @@
     { "source": "/home", "destination": "/home.html" },
     { "source": "/new", "destination": "/new.html" },
     { "source": "/journal", "destination": "/journal.html" },
-    { "source": "/video", "destination": "/video.html" }
+    { "source": "/video", "destination": "/video.html" },
+    { "source": "/timeline", "destination": "/timeline.html" }
   ],
   "crons": [
     {
